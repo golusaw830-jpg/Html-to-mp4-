@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 1 - Scene 6</title>
+  <style>
+    /* Reset and responsive 9:16 frame (renders at exact 1080x1920 in html_to_mp4 & fits mobile preview) */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #0D0714;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Slow solemn upward tilt following the rising smoke into twilight sky */
+    @keyframes solemnTiltUp {
+      0% {
+        transform: scale(1.06) translate(0px, -25px);
+      }
+      100% {
+        transform: scale(1.02) translate(0px, 35px);
+      }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 1050px;
+      animation: solemnTiltUp 4.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    /* Flickering sacred funeral pyre flames */
+    @keyframes flameDanceOuter {
+      0%, 100% {
+        transform: scaleY(1) scaleX(1) skewX(0deg);
+      }
+      35% {
+        transform: scaleY(1.09) scaleX(0.96) skewX(-3deg);
+      }
+      70% {
+        transform: scaleY(0.94) scaleX(1.04) skewX(3deg);
+      }
+    }
+
+    @keyframes flameDanceInner {
+      0%, 100% {
+        transform: scaleY(1) skewX(0deg);
+      }
+      50% {
+        transform: scaleY(1.14) skewX(4deg);
+      }
+    }
+
+    .pyre-flames-outer {
+      transform-origin: 540px 1440px;
+      animation: flameDanceOuter 1.3s ease-in-out infinite;
+    }
+
+    .pyre-flames-inner {
+      transform-origin: 540px 1440px;
+      animation: flameDanceInner 0.9s ease-in-out infinite;
+    }
+
+    /* Warm firelight glow pulse */
+    @keyframes fireGlowPulse {
+      0%, 100% {
+        opacity: 0.45;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.72;
+        transform: scale(1.06);
+      }
+    }
+
+    .fire-halo {
+      transform-origin: 540px 1340px;
+      animation: fireGlowPulse 1.8s ease-in-out infinite;
+    }
+
+    /* Rising golden-grey smoke plumes */
+    @keyframes smokePlumeRise {
+      0% {
+        transform: translateY(20px) scale(0.95);
+        opacity: 0.35;
+      }
+      50% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(-65px) scale(1.08);
+        opacity: 0.25;
+      }
+    }
+
+    .smoke-column {
+      transform-origin: 540px 1080px;
+      animation: smokePlumeRise 4.2s ease-in-out infinite alternate;
+    }
+
+    /* Floating glowing embers rising into twilight */
+    @keyframes emberFloat1 {
+      0% {
+        transform: translate(0px, 0px);
+        opacity: 0;
+      }
+      25% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-35px, -380px);
+        opacity: 0;
+      }
+    }
+
+    @keyframes emberFloat2 {
+      0% {
+        transform: translate(0px, 0px);
+        opacity: 0;
+      }
+      30% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate(42px, -420px);
+        opacity: 0;
+      }
+    }
+
+    .ember-1 { animation: emberFloat1 3.4s ease-out infinite; }
+    .ember-2 { animation: emberFloat2 3.8s ease-out infinite 0.7s; }
+    .ember-3 { animation: emberFloat1 3.1s ease-out infinite 1.4s; }
+    .ember-4 { animation: emberFloat2 4.0s ease-out infinite 2.1s; }
+    .ember-5 { animation: emberFloat1 3.6s ease-out infinite 0.4s; }
+
+    /* River water ripples shimmering with fire reflection */
+    @keyframes riverShimmer {
+      0%, 100% {
+        transform: translateX(0px) scaleX(1);
+        opacity: 0.55;
+      }
+      50% {
+        transform: translateX(16px) scaleX(1.05);
+        opacity: 0.85;
+      }
+    }
+
+    .river-reflection {
+      transform-origin: 540px 1680px;
+      animation: riverShimmer 2.4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Solemn Twilight Dusk Sky Gradient -->
+        <linearGradient id="duskSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#130B24" />
+          <stop offset="38%" stop-color="#31173B" />
+          <stop offset="72%" stop-color="#7C2D12" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+
+        <!-- Sacred River Gradient -->
+        <linearGradient id="riverWaterGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1E1B4B" />
+          <stop offset="45%" stop-color="#0F172A" />
+          <stop offset="100%" stop-color="#050811" />
+        </linearGradient>
+
+        <!-- Pyre Fire Gradients -->
+        <linearGradient id="outerFlameGrad" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#DC2626" />
+          <stop offset="50%" stop-color="#F97316" />
+          <stop offset="100%" stop-color="#FACC15" />
+        </linearGradient>
+
+        <linearGradient id="innerFlameGrad" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#F59E0B" />
+          <stop offset="55%" stop-color="#FEF08A" />
+          <stop offset="100%" stop-color="#FFFBEB" />
+        </linearGradient>
+
+        <radialGradient id="fireHaloGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#F97316" stop-opacity="0.7" />
+          <stop offset="55%" stop-color="#DC2626" stop-opacity="0.25" />
+          <stop offset="100%" stop-color="#31173B" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="smokeGrad" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#FDBA74" stop-opacity="0.65" />
+          <stop offset="45%" stop-color="#94A3B8" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#475569" stop-opacity="0" />
+        </linearGradient>
+
+        <!-- Ornate Amar Chitra Katha Border Gradient -->
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <!-- CAMERA RIG START -->
+      <g class="camera-rig">
+        <!-- 1. Twilight Sky -->
+        <rect x="-60" y="-60" width="1200" height="2040" fill="url(#duskSkyGrad)" />
+
+        <!-- Early Evening Stars -->
+        <g fill="#FEF3C7" opacity="0.75">
+          <circle cx="190" cy="210" r="3" />
+          <circle cx="340" cy="150" r="2.5" />
+          <circle cx="850" cy="180" r="3.5" />
+          <circle cx="920" cy="310" r="2" />
+          <circle cx="150" cy="360" r="2.5" />
+        </g>
+
+        <!-- Distant Horizon Mountains & Temple Silhouettes of Dharmasthala -->
+        <path d="M-60,1260 Q180,1110 420,1210 Q680,1090 940,1190 Q1040,1160 1140,1220 L1140,1480 L-60,1480 Z"
+          fill="#1F1024" />
+        <!-- Distant Temple Spire Silhouette -->
+        <path d="M160,1180 L185,1040 L210,1180 Z" fill="#1F1024" />
+        <path d="M860,1170 L880,1060 L900,1170 Z" fill="#1F1024" />
+
+        <!-- 2. RISING GOLDEN SMOKE PLUMES INTO SKY -->
+        <g class="smoke-column">
+          <path d="M470,1260 C410,1120 430,960 490,820 C540,700 450,540 510,360 C560,220 640,340 600,500 C560,660 650,800 610,960 C580,1080 620,1190 590,1260 Z"
+            fill="url(#smokeGrad)" />
+          <path d="M510,1240 C480,1080 550,940 520,780 C495,640 580,480 545,300"
+            fill="none" stroke="#FDE68A" stroke-width="6" stroke-linecap="round" opacity="0.35" />
+        </g>
+
+        <!-- Warm Radiant Firelight Halo -->
+        <circle class="fire-halo" cx="540" cy="1330" r="360" fill="url(#fireHaloGrad)" />
+
+        <!-- 3. CREMATION GROUND BANK & SACRED RIVER -->
+        <!-- Riverbank Earth -->
+        <path d="M-60,1390 Q320,1360 540,1375 Q780,1360 1140,1395 L1140,1570 L-60,1570 Z"
+          fill="#291512" stroke="#1A110B" stroke-width="5" />
+
+        <!-- Sacred River in Foreground -->
+        <rect x="-60" y="1540" width="1200" height="440" fill="url(#riverWaterGrad)" stroke="#1A110B" stroke-width="5" />
+
+        <!-- Shimmering Fire Reflection on River Ripples -->
+        <g class="river-reflection">
+          <ellipse cx="540" cy="1615" rx="180" ry="16" fill="#F97316" opacity="0.65" />
+          <ellipse cx="540" cy="1665" rx="145" ry="12" fill="#FACC15" opacity="0.55" />
+          <ellipse cx="540" cy="1715" rx="110" ry="10" fill="#F97316" opacity="0.45" />
+          <ellipse cx="540" cy="1765" rx="75" ry="8" fill="#FDE047" opacity="0.35" />
+        </g>
+
+        <!-- 4. THREE GRIEVING SUITORS STANDING IN SILHOUETTE / DIM FIRELIGHT WATCHING PYRE -->
+        <!-- Suitor 1 (Left: Ochre-Brown Attire) -->
+        <g stroke="#1A110B" stroke-width="4" stroke-linejoin="round">
+          <path d="M185,1275 C205,1260 245,1260 265,1275 L275,1475 L175,1475 Z" fill="#78350F" />
+          <!-- Head bowed in grief -->
+          <circle cx="225" cy="1235" r="26" fill="#9A552A" />
+          <circle cx="212" cy="1212" r="10" fill="#111827" />
+          <!-- Hands folded in prayer / grief -->
+          <path d="M225,1315 L248,1335 L235,1350" fill="none" stroke="#9A552A" stroke-width="10" stroke-linecap="round" />
+        </g>
+
+        <!-- Suitor 2 (Right-Inner: Pitambara Yellow Attire) -->
+        <g stroke="#1A110B" stroke-width="4" stroke-linejoin="round">
+          <path d="M795,1275 C815,1260 855,1260 875,1275 L885,1475 L785,1475 Z" fill="#A16207" />
+          <circle cx="835" cy="1235" r="26" fill="#9A552A" />
+          <circle cx="848" cy="1212" r="10" fill="#111827" />
+        </g>
+
+        <!-- Suitor 3 (Right-Outer: Saffron-White Attire) -->
+        <g stroke="#1A110B" stroke-width="4" stroke-linejoin="round">
+          <path d="M895,1285 C915,1270 955,1270 975,1285 L985,1485 L885,1485 Z" fill="#9A3412" />
+          <circle cx="935" cy="1245" r="25" fill="#9A552A" />
+          <circle cx="946" cy="1222" r="10" fill="#111827" />
+        </g>
+
+        <!-- 5. SACRED FUNERAL PYRE (CHITA) & BLAZING FLAMES -->
+        <g>
+          <!-- Stacked Sacred Sandalwood Logs -->
+          <g fill="#451A03" stroke="#1A110B" stroke-width="5" stroke-linejoin="round">
+            <rect x="375" y="1435" width="330" height="26" rx="10" />
+            <rect x="395" y="1412" width="290" height="25" rx="10" />
+            <rect x="415" y="1390" width="250" height="24" rx="10" />
+            <!-- Cross log ends -->
+            <circle cx="420" cy="1424" r="13" fill="#78350F" />
+            <circle cx="660" cy="1424" r="13" fill="#78350F" />
+            <circle cx="460" cy="1402" r="12" fill="#78350F" />
+            <circle cx="620" cy="1402" r="12" fill="#78350F" />
+          </g>
+
+          <!-- Outer Blazing Orange-Red Flames -->
+          <path class="pyre-flames-outer"
+            d="M395,1415 C375,1335 415,1265 445,1215 C440,1265 465,1275 475,1225 C490,1140 525,1075 540,1015 C555,1075 590,1140 605,1225 C615,1275 640,1265 635,1215 C665,1265 705,1335 685,1415 Z"
+            fill="url(#outerFlameGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+
+          <!-- Inner Radiant Golden-White Flames -->
+          <path class="pyre-flames-inner"
+            d="M445,1415 C435,1355 465,1300 490,1255 C495,1290 515,1285 520,1235 C530,1180 540,1145 540,1115 C540,1145 550,1180 560,1235 C565,1285 585,1290 590,1255 C615,1300 645,1355 635,1415 Z"
+            fill="url(#innerFlameGrad)" />
+        </g>
+
+        <!-- 6. RISING GLOWING EMBERS / SPARKS -->
+        <g fill="#FEF08A">
+          <circle class="ember-1" cx="460" cy="1220" r="6" />
+          <circle class="ember-2" cx="610" cy="1200" r="7" fill="#F97316" />
+          <circle class="ember-3" cx="535" cy="1120" r="5.5" />
+          <circle class="ember-4" cx="490" cy="1180" r="6.5" fill="#FACC15" />
+          <circle class="ember-5" cx="580" cy="1160" r="5" />
+        </g>
+      </g>
+      <!-- CAMERA RIG END -->
+
+      <!-- 7. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

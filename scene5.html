@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 1 - Scene 5</title>
+  <style>
+    /* Reset and responsive 9:16 frame (renders at exact 1080x1920 in html_to_mp4 & fits mobile preview) */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #09060E;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Dramatic sudden push-in with shock impact */
+    @keyframes tragicZoom {
+      0% {
+        transform: scale(1) translate(0px, 0px);
+      }
+      18% {
+        transform: scale(1.06) translate(-12px, 10px);
+      }
+      22% {
+        transform: scale(1.07) translate(8px, 16px);
+      }
+      100% {
+        transform: scale(1.12) translate(0px, 28px);
+      }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 1280px;
+      animation: tragicZoom 4.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Venomous black cobra lunging forward */
+    @keyframes cobraStrike {
+      0% {
+        transform: translate(-45px, -35px) rotate(-10deg) scale(0.94);
+      }
+      25% {
+        transform: translate(18px, 22px) rotate(4deg) scale(1.04);
+      }
+      100% {
+        transform: translate(6px, 12px) rotate(1deg) scale(1);
+      }
+    }
+
+    .cobra-group {
+      transform-origin: 290px 1040px;
+      animation: cobraStrike 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Flickering forked snake tongue */
+    @keyframes tongueFlick {
+      0%, 100% {
+        transform: scaleX(0.75);
+      }
+      50% {
+        transform: scaleX(1.25);
+      }
+    }
+
+    .snake-tongue {
+      transform-origin: 418px 1110px;
+      animation: tongueFlick 0.35s ease-in-out infinite;
+    }
+
+    /* Glowing green venom drops */
+    @keyframes venomDrip {
+      0%, 100% {
+        transform: translateY(0px);
+        opacity: 0.75;
+      }
+      50% {
+        transform: translateY(16px);
+        opacity: 1;
+      }
+    }
+
+    .venom-drop {
+      animation: venomDrip 1.1s ease-in-out infinite;
+    }
+
+    /* Mandakini collapsing gently onto the stone courtyard */
+    @keyframes mandakiniFall {
+      0% {
+        transform: rotate(-18deg) translate(-20px, -45px);
+      }
+      35% {
+        transform: rotate(0deg) translate(0px, 0px);
+      }
+      100% {
+        transform: rotate(2deg) translate(6px, 8px);
+      }
+    }
+
+    .mandakini-fallen {
+      transform-origin: 620px 1520px;
+      animation: mandakiniFall 2.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+
+    /* Lamp flame flickering out into thin smoke */
+    @keyframes diyaExtinguish {
+      0% {
+        transform: scale(1);
+        opacity: 0.9;
+      }
+      30% {
+        transform: scale(1.25) skewX(-12deg);
+        opacity: 1;
+      }
+      55% {
+        transform: scale(0.35);
+        opacity: 0.4;
+      }
+      100% {
+        transform: scale(0);
+        opacity: 0;
+      }
+    }
+
+    .diya-flame {
+      transform-origin: 830px 1565px;
+      animation: diyaExtinguish 2.5s ease-out forwards;
+    }
+
+    @keyframes smokeRise {
+      0% {
+        transform: translateY(15px) scaleY(0.4);
+        opacity: 0;
+      }
+      45% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(-65px) scaleY(1.25);
+        opacity: 0.25;
+      }
+    }
+
+    .extinguished-smoke {
+      transform-origin: 830px 1560px;
+      animation: smokeRise 3.8s ease-out forwards;
+    }
+
+    /* Dark tragic shadow vignette pulse */
+    @keyframes shadowCloseIn {
+      0% {
+        opacity: 0.35;
+      }
+      100% {
+        opacity: 0.72;
+      }
+    }
+
+    .tragedy-vignette {
+      animation: shadowCloseIn 3.5s ease-in-out forwards;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Ominous Twilight / Eclipse Sky -->
+        <linearGradient id="tragicSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#12091C" />
+          <stop offset="45%" stop-color="#281438" />
+          <stop offset="80%" stop-color="#451A2B" />
+          <stop offset="100%" stop-color="#140A12" />
+        </linearGradient>
+
+        <linearGradient id="darkSandstoneGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#6B3A26" />
+          <stop offset="60%" stop-color="#4A2518" />
+          <stop offset="100%" stop-color="#29120B" />
+        </linearGradient>
+
+        <linearGradient id="darkCourtyardGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#522B1D" />
+          <stop offset="55%" stop-color="#361A12" />
+          <stop offset="100%" stop-color="#1A0B07" />
+        </linearGradient>
+
+        <!-- Venomous Black Cobra Gradients -->
+        <linearGradient id="cobraBodyGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#334155" />
+          <stop offset="45%" stop-color="#0F172A" />
+          <stop offset="100%" stop-color="#020617" />
+        </linearGradient>
+
+        <linearGradient id="cobraHoodInner" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7F1D1D" />
+          <stop offset="50%" stop-color="#450A0A" />
+          <stop offset="100%" stop-color="#1E1B4B" />
+        </linearGradient>
+
+        <radialGradient id="venomGlowGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#4ADE80" stop-opacity="0.85" />
+          <stop offset="60%" stop-color="#16A34A" stop-opacity="0.3" />
+          <stop offset="100%" stop-color="#16A34A" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Mandakini Skin, Emerald Silk Saree & Gold Jewelry (Locked Character Sheet) -->
+        <linearGradient id="mandakiniPaleSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E7B388" />
+          <stop offset="65%" stop-color="#D19464" />
+          <stop offset="100%" stop-color="#A6683D" />
+        </linearGradient>
+
+        <linearGradient id="emeraldSareeGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2A9D8F" />
+          <stop offset="50%" stop-color="#1E756B" />
+          <stop offset="100%" stop-color="#0F3D38" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+
+        <!-- Ornate Amar Chitra Katha Border Gradient -->
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <!-- CAMERA RIG START -->
+      <g class="camera-rig">
+        <!-- 1. Ominous Darkened Sky -->
+        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#tragicSkyGrad)" />
+
+        <!-- Darkened Temple Pillars & Arch in Shadow -->
+        <g stroke="#120906" stroke-width="5" stroke-linejoin="round" opacity="0.88">
+          <path d="M40,260 L1040,260 L1040,420 Q920,340 820,410 Q680,310 540,395 Q400,310 260,410 Q160,340 40,420 Z"
+            fill="url(#darkSandstoneGrad)" />
+          <rect x="35" y="380" width="95" height="1520" fill="url(#darkSandstoneGrad)" />
+          <rect x="950" y="380" width="95" height="1520" fill="url(#darkSandstoneGrad)" />
+        </g>
+
+        <!-- Courtyard Stone Floor -->
+        <rect x="-80" y="1320" width="1240" height="680" fill="url(#darkCourtyardGrad)" stroke="#120906" stroke-width="5" />
+        <g stroke="#1F0D08" stroke-width="3" opacity="0.6">
+          <line x1="0" y1="1450" x2="1080" y2="1450" />
+          <line x1="0" y1="1620" x2="1080" y2="1620" />
+          <line x1="540" y1="1320" x2="540" y2="1920" />
+        </g>
+
+        <!-- 2. SPILLED FLOWER BASKET & SCATTERED MARIGOLDS ON GROUND -->
+        <g>
+          <!-- Overturned Brass Basket -->
+          <path d="M235,1630 L275,1525 L325,1545 L285,1650 Z"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <!-- Scattered Flowers on Courtyard Floor -->
+          <circle cx="330" cy="1645" r="13" fill="#F97316" stroke="#1A110B" stroke-width="3" />
+          <circle cx="368" cy="1668" r="14" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+          <circle cx="315" cy="1682" r="12" fill="#FACC15" stroke="#1A110B" stroke-width="3" />
+          <circle cx="410" cy="1695" r="13" fill="#F97316" stroke="#1A110B" stroke-width="3" />
+          <circle cx="355" cy="1715" r="11" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        </g>
+
+        <!-- 3. MANDAKINI LYING UNCONSCIOUS ON THE COURTYARD FLOOR (Locked Character Sheet) -->
+        <g class="mandakini-fallen">
+          <!-- Soft Shadow under fallen body -->
+          <ellipse cx="640" cy="1685" rx="310" ry="48" fill="#090403" opacity="0.7" />
+
+          <!-- Flowing Emerald Silk Saree draped across the floor -->
+          <path d="M515,1545 C590,1520 760,1535 905,1595 C935,1625 920,1675 875,1685 C730,1695 570,1685 480,1655 Z"
+            fill="url(#emeraldSareeGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <!-- Gold Zari Border along Saree -->
+          <path d="M875,1585 C905,1615 895,1665 855,1682"
+            fill="none" stroke="#FFD166" stroke-width="14" stroke-linecap="round" />
+          <path d="M525,1625 Q695,1645 865,1635"
+            fill="none" stroke="#FFD166" stroke-width="6" />
+
+          <!-- Crimson Silk Choli (Blouse) -->
+          <path d="M465,1515 C500,1490 555,1498 585,1530 L560,1615 L455,1595 Z"
+            fill="#991B1B" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+
+          <!-- Royal Gold Necklaces resting on shoulder -->
+          <path d="M465,1515 Q495,1565 535,1535" fill="none" stroke="url(#goldCrownGrad)" stroke-width="8" stroke-linecap="round" />
+          <circle cx="498" cy="1556" r="9" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+
+          <!-- Mandakini's Outstretched Arm with Snakebite Mark on Wrist -->
+          <path d="M475,1565 C425,1605 375,1635 335,1645"
+            fill="none" stroke="url(#mandakiniPaleSkin)" stroke-width="22" stroke-linecap="round" />
+          <path d="M475,1565 C425,1605 375,1635 335,1645"
+            fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+          <!-- Gold Bangles -->
+          <rect x="368" y="1622" width="18" height="12" rx="4" transform="rotate(-22 377 1628)"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3" />
+          <!-- Twin Crimson Snakebite Fang Marks + Green Venom Glow on Hand -->
+          <circle cx="348" cy="1640" r="22" fill="url(#venomGlowGrad)" />
+          <circle cx="344" cy="1638" r="3.5" fill="#DC2626" />
+          <circle cx="353" cy="1643" r="3.5" fill="#DC2626" />
+
+          <!-- Mandakini's Head resting peacefully with Eyes Closed -->
+          <g transform="rotate(-38 435 1510)">
+            <!-- Long Black Hair & Jasmine Gajra trailing on floor -->
+            <path d="M385,1485 C315,1505 265,1555 245,1605 C275,1595 305,1580 335,1555 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="5" />
+            <circle cx="325" cy="1535" r="7" fill="#FFFBEB" stroke="#1A110B" stroke-width="2" />
+            <circle cx="295" cy="1558" r="7" fill="#FFFBEB" stroke="#1A110B" stroke-width="2" />
+
+            <!-- Graceful Face -->
+            <path d="M392,1455 L488,1455 L484,1520 C480,1550 456,1568 440,1568 C424,1568 400,1550 396,1520 Z"
+              fill="url(#mandakiniPaleSkin)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+
+            <!-- Hair Framing Forehead -->
+            <path d="M386,1482 C384,1428 422,1410 440,1428 C458,1410 496,1428 494,1482 C478,1455 458,1445 440,1442 C422,1445 402,1455 386,1482 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="5" />
+
+            <!-- Gold Maang Tikka & Crimson Bindi -->
+            <line x1="440" y1="1428" x2="440" y2="1452" stroke="#FFD166" stroke-width="4" />
+            <circle cx="440" cy="1456" r="7.5" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3" />
+            <circle cx="440" cy="1474" r="4.5" fill="#E63946" />
+
+            <!-- Gold Jhumka -->
+            <circle cx="492" cy="1508" r="9" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3" />
+            <path d="M484,1517 L500,1517 L503,1532 L481,1532 Z" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3" />
+
+            <!-- Closed Eyelids (Lifeless / Unconscious) -->
+            <path d="M406,1498 Q418,1506 430,1498" fill="none" stroke="#1A110B" stroke-width="4" stroke-linecap="round" />
+            <path d="M450,1498 Q462,1506 474,1498" fill="none" stroke="#1A110B" stroke-width="4" stroke-linecap="round" />
+
+            <!-- Nose & Gold Nath -->
+            <path d="M440,1496 L436,1518 L444,1520" fill="none" stroke="#8C5230" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="431" cy="1519" r="6.5" fill="none" stroke="#FFD166" stroke-width="3" />
+
+            <!-- Still, Pale Lips -->
+            <path d="M427,1538 Q440,1535 453,1538" fill="none" stroke="#7F1D1D" stroke-width="4" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- 4. VENOMOUS BLACK COBRA (KAALSARP) STRIKING OUT OF SHADOWS -->
+        <g class="cobra-group">
+          <!-- Eerie Green Venom Aura around Cobra Head -->
+          <circle cx="365" cy="1070" r="145" fill="url(#venomGlowGrad)" />
+
+          <!-- Coiled Muscular Black Serpent Body emerging from Pillar Shadow -->
+          <path d="M40,1360 C130,1340 190,1270 155,1195 C120,1120 195,1035 280,1045 C330,1050 355,1065 375,1085"
+            fill="none" stroke="url(#cobraBodyGrad)" stroke-width="46" stroke-linecap="round" />
+          <path d="M40,1360 C130,1340 190,1270 155,1195 C120,1120 195,1035 280,1045 C330,1050 355,1065 375,1085"
+            fill="none" stroke="#020617" stroke-width="6" stroke-linecap="round" />
+
+          <!-- Serpent Belly Scales & Crimson Stripes -->
+          <path d="M162,1180 Q180,1170 192,1185 M175,1135 Q195,1130 205,1145 M205,1095 Q222,1095 230,1112 M245,1068 Q260,1072 265,1090"
+            fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round" />
+
+          <!-- Flared King Cobra Hood -->
+          <path d="M275,1035 C285,965 355,955 390,1015 C415,1060 390,1125 335,1130 C295,1132 268,1085 275,1035 Z"
+            fill="url(#cobraBodyGrad)" stroke="#020617" stroke-width="6" stroke-linejoin="round" />
+          <!-- Inner Crimson/Spectral Hood Markings -->
+          <path d="M298,1042 C306,992 350,985 372,1025 C386,1055 368,1102 332,1106 Z"
+            fill="url(#cobraHoodInner)" />
+          <!-- Traditional Cobra Spectacle Mark -->
+          <path d="M312,1032 Q335,1015 352,1038" fill="none" stroke="#FFD166" stroke-width="4" stroke-linecap="round" />
+
+          <!-- Cobra Head, Glowing Red Eyes & Razor Fangs -->
+          <path d="M335,1035 L418,1065 L408,1105 L342,1095 Z"
+            fill="#0F172A" stroke="#020617" stroke-width="5" stroke-linejoin="round" />
+          <!-- Glowing Red Eye -->
+          <ellipse cx="378" cy="1062" rx="10" ry="6" fill="#EF4444" stroke="#020617" stroke-width="2" />
+          <line x1="378" y1="1057" x2="378" y2="1067" stroke="#FEF08A" stroke-width="2.5" />
+
+          <!-- Curved Razor Fangs dripping with Green Venom -->
+          <path d="M398,1092 Q405,1116 396,1126 Q390,1112 390,1092 Z" fill="#F8FAFC" stroke="#020617" stroke-width="2" />
+          <path d="M412,1095 Q419,1118 410,1128 Q404,1114 404,1095 Z" fill="#F8FAFC" stroke="#020617" stroke-width="2" />
+
+          <!-- Dripping Venom Droplet -->
+          <path class="venom-drop" d="M404,1132 C404,1132 411,1144 411,1149 C411,1153 408,1156 404,1156 C400,1156 397,1153 397,1149 C397,1144 404,1132 404,1132 Z"
+            fill="#4ADE80" stroke="#064E3B" stroke-width="1.5" />
+
+          <!-- Flickering Forked Red Tongue -->
+          <path class="snake-tongue" d="M414,1098 L452,1112 L468,1104 M452,1112 L466,1122"
+            fill="none" stroke="#EF4444" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+
+        <!-- 5. SYMBOLIC EXTINGUISHED BRASS DIYA (LAMP OF LIFE GOING OUT) -->
+        <g>
+          <!-- Brass Diya Base on Courtyard Floor -->
+          <path d="M785,1585 L875,1585 L858,1612 L802,1612 Z"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" stroke-linejoin="round" />
+          <rect x="815" y="1612" width="30" height="10" fill="#B45309" stroke="#1A110B" stroke-width="3" />
+          <!-- Cotton Wick -->
+          <path d="M830,1585 Q832,1574 830,1568" fill="none" stroke="#1A110B" stroke-width="4" stroke-linecap="round" />
+          <!-- Last Flickering Flame -->
+          <path class="diya-flame" d="M830,1568 C820,1552 825,1532 830,1520 C835,1532 840,1552 830,1568 Z"
+            fill="#F97316" stroke="#FDE047" stroke-width="2" />
+          <!-- Rising Thin Grey Smoke Trail -->
+          <path class="extinguished-smoke" d="M830,1565 Q815,1525 835,1485 Q850,1445 825,1405"
+            fill="none" stroke="#CBD5E1" stroke-width="5" stroke-linecap="round" />
+        </g>
+
+        <!-- Darkened Vignette Closing In -->
+        <rect class="tragedy-vignette" x="-80" y="-80" width="1240" height="2080" fill="#050208" pointer-events="none" />
+      </g>
+      <!-- CAMERA RIG END -->
+
+      <!-- 6. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

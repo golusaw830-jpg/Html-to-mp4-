@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 1 - Scene 12</title>
+  <style>
+    /* Reset and responsive 9:16 frame (renders at exact 1080x1920 in html_to_mp4 & fits mobile preview) */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #090C18;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Dramatic miracle push-in & upward reveal */
+    @keyframes miracleCameraReveal {
+      0% {
+        transform: scale(1.06) translate(0px, 24px);
+      }
+      100% {
+        transform: scale(1.01) translate(0px, -16px);
+      }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 1080px;
+      animation: miracleCameraReveal 4.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Mandakini rising gracefully out of the golden Sanjeevani light */
+    @keyframes mandakiniResurrectRise {
+      0% {
+        transform: translateY(55px) scale(0.95);
+        opacity: 0.7;
+      }
+      45% {
+        transform: translateY(-6px) scale(1.01);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(0px) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .mandakini-resurrected {
+      transform-origin: 540px 1420px;
+      animation: mandakiniResurrectRise 3.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    }
+
+    /* Gentle breeze on Mandakini's emerald silk saree pallu */
+    @keyframes palluDivineWave {
+      0%, 100% {
+        transform: skewX(0deg) scaleX(1);
+      }
+      50% {
+        transform: skewX(-5deg) scaleX(1.04);
+      }
+    }
+
+    .saree-pallu {
+      transform-origin: 470px 1040px;
+      animation: palluDivineWave 2.4s ease-in-out infinite;
+    }
+
+    /* Radiant golden divine halo & god rays pulsing */
+    @keyframes goldenAuraPulse {
+      0%, 100% {
+        opacity: 0.55;
+        transform: scale(0.96);
+      }
+      50% {
+        opacity: 0.95;
+        transform: scale(1.06);
+      }
+    }
+
+    .divine-aura-halo {
+      transform-origin: 540px 1060px;
+      animation: goldenAuraPulse 2.2s ease-in-out infinite;
+    }
+
+    /* Rotating divine Sanskrit Mandala behind Mandakini */
+    @keyframes mandalaRotate {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .miracle-mandala {
+      transform-origin: 540px 940px;
+      animation: mandalaRotate 20s linear infinite;
+    }
+
+    /* Ascending golden light orbs & lotus petals */
+    @keyframes lightOrbRise1 {
+      0% {
+        transform: translate(0px, 30px) scale(0.7);
+        opacity: 0;
+      }
+      30% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-30px, -340px) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    @keyframes lightOrbRise2 {
+      0% {
+        transform: translate(0px, 20px) scale(0.8);
+        opacity: 0;
+      }
+      35% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate(35px, -380px) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .orb-1 { animation: lightOrbRise1 3.1s ease-out infinite; }
+    .orb-2 { animation: lightOrbRise2 3.6s ease-out infinite 0.7s; }
+    .orb-3 { animation: lightOrbRise1 3.3s ease-out infinite 1.4s; }
+    .orb-4 { animation: lightOrbRise2 2.9s ease-out infinite 2.0s; }
+    .orb-5 { animation: lightOrbRise1 3.5s ease-out infinite 0.4s; }
+
+    /* Subtle awe reaction from the three suitors */
+    @keyframes aweLean {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .suitor-awe {
+      animation: aweLean 2.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Night Cremation Ground Sky illuminated by Divine Golden Miracle -->
+        <linearGradient id="miracleSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#070B1A" />
+          <stop offset="38%" stop-color="#192347" />
+          <stop offset="72%" stop-color="#4A3219" />
+          <stop offset="100%" stop-color="#1C1414" />
+        </linearGradient>
+
+        <!-- Radiant Golden Resurrection Aura -->
+        <radialGradient id="resurrectionGlowGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFBEB" stop-opacity="1" />
+          <stop offset="32%" stop-color="#FEF08A" stop-opacity="0.72" />
+          <stop offset="65%" stop-color="#F59E0B" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="#192347" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="godBeamGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.48" />
+          <stop offset="60%" stop-color="#FDE047" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+        </linearGradient>
+
+        <!-- Cremation Ground Earth & Remaining Ash Ring -->
+        <linearGradient id="shamshanGroundGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2E2528" />
+          <stop offset="55%" stop-color="#1C1619" />
+          <stop offset="100%" stop-color="#0B080A" />
+        </linearGradient>
+
+        <!-- Mandakini's Vibrant Restored Skin, Emerald Silk Saree & Gold Jewelry (Locked Character Sheet) -->
+        <linearGradient id="mandakiniSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F6BD8C" />
+          <stop offset="65%" stop-color="#E8A26B" />
+          <stop offset="100%" stop-color="#C47843" />
+        </linearGradient>
+
+        <linearGradient id="emeraldSareeGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#34D399" />
+          <stop offset="45%" stop-color="#2A9D8F" />
+          <stop offset="100%" stop-color="#134E4A" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+
+        <!-- Three Suitors' Locked Character Gradients -->
+        <linearGradient id="suitorSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+
+        <linearGradient id="firstSuitorCloth" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#D97706" />
+          <stop offset="100%" stop-color="#6E3512" />
+        </linearGradient>
+
+        <linearGradient id="pitambaraYellowGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FEF08A" />
+          <stop offset="100%" stop-color="#B45309" />
+        </linearGradient>
+
+        <linearGradient id="thirdSuitorCloth" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFBEB" />
+          <stop offset="50%" stop-color="#F4A261" />
+          <stop offset="100%" stop-color="#C2410C" />
+        </linearGradient>
+
+        <!-- Ornate Amar Chitra Katha Border Gradient -->
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <!-- CAMERA RIG START -->
+      <g class="camera-rig">
+        <!-- 1. Starlit Sky Bathed in Golden Resurrection Light -->
+        <rect x="-60" y="-60" width="1200" height="2040" fill="url(#miracleSkyGrad)" />
+
+        <!-- Stars -->
+        <g fill="#FEF3C7" opacity="0.75">
+          <circle cx="150" cy="180" r="3" />
+          <circle cx="290" cy="130" r="2.5" />
+          <circle cx="810" cy="160" r="3" />
+          <circle cx="930" cy="270" r="2.5" />
+        </g>
+
+        <!-- Distant Sacred River & Hills -->
+        <path d="M-60,1220 Q280,1130 620,1190 Q890,1140 1140,1200 L1140,1360 L-60,1360 Z" fill="#111629" />
+        <rect x="-60" y="1245" width="1200" height="110" fill="#0B132B" />
+
+        <!-- 2. DIVINE VOLUMETRIC GOD RAYS & SANJEEVANI MANDALA -->
+        <polygon points="390,0 690,0 920,1680 160,1680" fill="url(#godBeamGrad)" />
+        <circle class="divine-aura-halo" cx="540" cy="1080" r="440" fill="url(#resurrectionGlowGrad)" />
+
+        <!-- Rotating Divine Halo behind Mandakini -->
+        <g class="miracle-mandala" fill="none" stroke="#FEF08A">
+          <circle cx="540" cy="940" r="230" stroke-width="4" stroke-dasharray="20 12" opacity="0.85" />
+          <circle cx="540" cy="940" r="198" stroke-width="2.5" opacity="0.65" />
+          <polygon points="540,705 595,885 775,940 595,995 540,1175 485,995 305,940 485,885"
+            stroke="#FFD166" stroke-width="3.5" opacity="0.8" />
+        </g>
+
+        <!-- 3. CREMATION GROUND FLOOR & PARTED ASH RING -->
+        <rect x="-60" y="1260" width="1200" height="720" fill="url(#shamshanGroundGrad)" stroke="#1A110B" stroke-width="5" />
+
+        <!-- Parted Glowing Ash Circle at Mandakini's Feet -->
+        <ellipse cx="540" cy="1665" rx="235" ry="52" fill="#FEF08A" opacity="0.35" />
+        <path d="M325,1675 Q540,1715 755,1675 Q685,1645 540,1645 Q395,1645 325,1675 Z"
+          fill="#94A3B8" stroke="#1A110B" stroke-width="4" />
+
+        <!-- 4. THREE SUITORS WATCHING IN AMAZEMENT (Left & Right Sides - Silent Narrator Scene) -->
+        <!-- First Suitor (Left Foreground: Ochre-Brown Attire) -->
+        <g class="suitor-awe">
+          <path d="M95,1285 C130,1260 195,1265 225,1295 L240,1680 L85,1680 Z"
+            fill="url(#firstSuitorCloth)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <path d="M115,1290 L205,1520" stroke="#FFD166" stroke-width="5.5" />
+          <!-- Raised Hand in Wonder -->
+          <path d="M215,1315 C248,1295 275,1260 288,1225"
+            fill="none" stroke="url(#suitorSkin)" stroke-width="22" stroke-linecap="round" />
+          <path d="M215,1315 C248,1295 275,1260 288,1225"
+            fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
+          <!-- Head -->
+          <rect x="142" y="1222" width="38" height="50" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4.5" />
+          <path d="M126,1132 L196,1132 L192,1202 C188,1226 170,1240 161,1240 C152,1240 134,1226 130,1202 Z"
+            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5" />
+          <path d="M124,1158 C122,1115 198,1115 198,1158 C180,1135 140,1135 124,1158 Z" fill="#111827" stroke="#1A110B" stroke-width="4.5" />
+          <circle cx="136" cy="1115" r="16" fill="#111827" stroke="#1A110B" stroke-width="4.5" />
+          <!-- Wide Awestruck Eyes looking at Mandakini -->
+          <ellipse cx="154" cy="1176" rx="9" ry="6" fill="#FFFFFF" stroke="#1A110B" stroke-width="2" />
+          <circle cx="158" cy="1176" r="3.6" fill="#111827" />
+          <ellipse cx="182" cy="1176" rx="9" ry="6" fill="#FFFFFF" stroke="#1A110B" stroke-width="2" />
+          <circle cx="186" cy="1176" r="3.6" fill="#111827" />
+          <ellipse cx="168" cy="1212" rx="6.5" ry="5" fill="#450A0A" stroke="#1A110B" stroke-width="2" />
+        </g>
+
+        <!-- Second Suitor (Back-Left: Pitambara Yellow Attire) -->
+        <g class="suitor-awe">
+          <path d="M255,1245 C280,1228 330,1228 355,1248 L365,1560 L245,1560 Z"
+            fill="url(#pitambaraYellowGrad)" stroke="#1A110B" stroke-width="4.5" stroke-linejoin="round" />
+          <rect x="288" y="1195" width="32" height="42" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4" />
+          <path d="M276,1120 L334,1120 L330,1178 C326,1198 314,1208 305,1208 C296,1208 284,1198 280,1178 Z"
+            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4.5" />
+          <path d="M274,1142 C272,1106 336,1106 336,1142 Z" fill="#111827" />
+          <circle cx="300" cy="1156" r="3.5" fill="#111827" />
+          <circle cx="322" cy="1156" r="3.5" fill="#111827" />
+        </g>
+
+        <!-- Third Suitor (Right Foreground: Saffron-White Ascetic Attire) -->
+        <g class="suitor-awe">
+          <path d="M845,1265 C880,1240 945,1245 975,1275 L985,1680 L835,1680 Z"
+            fill="url(#thirdSuitorCloth)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <path d="M955,1270 L865,1510" stroke="#FFD166" stroke-width="5.5" />
+          <!-- Hand raised in joy & triumph -->
+          <path d="M855,1300 C822,1275 798,1240 785,1205"
+            fill="none" stroke="url(#suitorSkin)" stroke-width="22" stroke-linecap="round" />
+          <path d="M855,1300 C822,1275 798,1240 785,1205"
+            fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
+          <!-- Head with Ascetic Topknot -->
+          <rect x="892" y="1205" width="38" height="50" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4.5" />
+          <path d="M876,1115 L946,1115 L942,1185 C938,1210 920,1224 911,1224 C902,1224 884,1210 880,1185 Z"
+            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5" />
+          <path d="M874,1140 C872,1098 948,1098 948,1140 C930,1118 890,1118 874,1140 Z" fill="#111827" stroke="#1A110B" stroke-width="4.5" />
+          <path d="M892,1104 C892,1072 930,1072 930,1104 Z" fill="#111827" stroke="#1A110B" stroke-width="4.5" />
+          <!-- Eyes looking at Mandakini -->
+          <ellipse cx="892" cy="1160" rx="9" ry="6" fill="#FFFFFF" stroke="#1A110B" stroke-width="2" />
+          <circle cx="889" cy="1160" r="3.6" fill="#111827" />
+          <ellipse cx="920" cy="1160" rx="9" ry="6" fill="#FFFFFF" stroke="#1A110B" stroke-width="2" />
+          <circle cx="917" cy="1160" r="3.6" fill="#111827" />
+          <path d="M896,1194 Q910,1204 924,1194" fill="none" stroke="#1A110B" stroke-width="3.5" stroke-linecap="round" />
+        </g>
+
+        <!-- 5. CENTERPIECE MIRACLE: MANDAKINI RESURRECTED & SMILING (Locked Character Sheet) -->
+        <g class="mandakini-resurrected">
+          <!-- Long Braided Black Hair with White Jasmine Gajra -->
+          <path d="M585,870 C635,950 645,1130 615,1290 C600,1280 592,1260 595,1235 C610,1110 600,980 568,900 Z"
+            fill="#111827" stroke="#1A110B" stroke-width="5" />
+          <g fill="#FFFBEB" stroke="#1A110B" stroke-width="2">
+            <circle cx="606" cy="945" r="8" />
+            <circle cx="614" cy="995" r="8" />
+            <circle cx="618" cy="1045" r="8" />
+            <circle cx="617" cy="1095" r="8" />
+          </g>
+
+          <!-- Radiant Emerald Silk Saree Skirt & Pleats -->
+          <path d="M465,1105 L615,1105 L665,1655 L415,1655 Z"
+            fill="url(#emeraldSareeGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path d="M510,1120 L495,1650 M540,1120 L540,1650 M570,1120 L585,1650"
+            stroke="#0F3D3E" stroke-width="4" />
+          <!-- Gold Zari Hem -->
+          <rect x="418" y="1610" width="244" height="42" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+          <line x1="422" y1="1631" x2="658" y2="1631" stroke="#E63946" stroke-width="5" stroke-dasharray="14 10" />
+
+          <!-- Crimson-Gold Silk Blouse (Choli) -->
+          <path d="M472,940 C505,922 575,922 608,940 L615,1055 L465,1055 Z"
+            fill="#B91C1C" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <path d="M472,940 L432,1010 L465,1025 L488,975 Z" fill="#B91C1C" stroke="#1A110B" stroke-width="5" />
+          <path d="M608,940 L648,1010 L615,1025 L592,975 Z" fill="#B91C1C" stroke="#1A110B" stroke-width="5" />
+
+          <!-- Midriff Skin & Gold Waist Belt -->
+          <path d="M472,1055 L608,1055 L615,1105 L465,1105 Z"
+            fill="url(#mandakiniSkin)" stroke="#1A110B" stroke-width="5" />
+          <rect x="462" y="1095" width="156" height="22" rx="8" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+
+          <!-- Draped Emerald & Gold Saree Pallu -->
+          <path class="saree-pallu"
+            d="M470,938 L615,1105 L565,1115 L445,970 Z"
+            fill="url(#emeraldSareeGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <path class="saree-pallu"
+            d="M462,946 L602,1108"
+            fill="none" stroke="#FFD166" stroke-width="7" />
+
+          <!-- Royal Gold Necklaces -->
+          <path d="M506,932 Q540,965 574,932" fill="none" stroke="url(#goldCrownGrad)" stroke-width="9" stroke-linecap="round" />
+          <path d="M495,938 Q540,1015 585,938" fill="none" stroke="url(#goldCrownGrad)" stroke-width="7" stroke-linecap="round" />
+          <circle cx="540" cy="978" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+
+          <!-- Graceful Arms Raised Slightly in Wonder as She Awakens to Life -->
+          <path d="M438,1012 C412,1065 422,1115 452,1145"
+            fill="none" stroke="url(#mandakiniSkin)" stroke-width="22" stroke-linecap="round" />
+          <path d="M438,1012 C412,1065 422,1115 452,1145"
+            fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+
+          <path d="M642,1012 C668,1065 658,1115 628,1145"
+            fill="none" stroke="url(#mandakiniSkin)" stroke-width="22" stroke-linecap="round" />
+          <path d="M642,1012 C668,1065 658,1115 628,1145"
+            fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+
+          <!-- Gold Bangles -->
+          <rect x="432" y="1125" width="22" height="14" rx="4" transform="rotate(35 443 1132)" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3" />
+          <rect x="626" y="1125" width="22" height="14" rx="4" transform="rotate(-35 637 1132)" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3" />
+
+          <!-- MANDAKINI'S RADIANT ALIVE FACE & WARM SMILE (Silent Narrator Scene) -->
+          <g>
+            <rect x="522" y="885" width="36" height="48" fill="url(#mandakiniSkin)" stroke="#1A110B" stroke-width="5" />
+
+            <!-- Graceful Oval Face -->
+            <path d="M488,785 L592,785 L588,855 C584,888 558,908 540,908 C522,908 496,888 492,855 Z"
+              fill="url(#mandakiniSkin)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+
+            <!-- Lustrous Black Hair -->
+            <path d="M482,815 C478,755 520,735 540,755 C560,735 602,755 598,815 C582,785 558,775 540,770 C522,775 498,785 482,815 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+
+            <!-- Gold Maang Tikka & Crimson Bindi -->
+            <line x1="540" y1="755" x2="540" y2="782" stroke="#FFD166" stroke-width="4" />
+            <circle cx="540" cy="786" r="8" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3" />
+            <circle cx="540" cy="806" r="5" fill="#E63946" />
+
+            <!-- Gold Jhumka Earrings -->
+            <circle cx="484" cy="842" r="9" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3" />
+            <path d="M475,851 L493,851 L497,868 L471,868 Z" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3" />
+            <circle cx="596" cy="842" r="9" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3" />
+            <path d="M587,851 L605,851 L609,868 L583,868 Z" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3" />
+
+            <!-- Arched Eyebrows -->
+            <path d="M502,816 Q518,808 532,818" fill="none" stroke="#111827" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M548,818 Q562,808 578,816" fill="none" stroke="#111827" stroke-width="4.5" stroke-linecap="round" />
+
+            <!-- Bright, Alive Lotus Eyes -->
+            <ellipse cx="517" cy="832" rx="12" ry="7.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="517" cy="832" r="4.8" fill="#111827" />
+            <circle cx="515" cy="830" r="1.8" fill="#FFFFFF" />
+
+            <ellipse cx="563" cy="832" rx="12" ry="7.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="563" cy="832" r="4.8" fill="#111827" />
+            <circle cx="561" cy="830" r="1.8" fill="#FFFFFF" />
+
+            <!-- Delicate Nose & Gold Nath -->
+            <path d="M540,830 L536,854 L544,856" fill="none" stroke="#9A4E28" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="531" cy="855" r="7" fill="none" stroke="#FFD166" stroke-width="3" />
+
+            <!-- Serene Joyful Closed Smile (Narrator scene - no talking) -->
+            <path d="M523,874 Q540,888 557,874" fill="none" stroke="#B91C1C" stroke-width="4.5" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- 6. ASCENDING GOLDEN LIGHT ORBS OF LIFE -->
+        <g fill="#FFFBEB">
+          <circle class="orb-1" cx="420" cy="1380" r="7" />
+          <circle class="orb-2" cx="660" cy="1340" r="8" fill="#FEF08A" />
+          <circle class="orb-3" cx="480" cy="1220" r="6" />
+          <circle class="orb-4" cx="610" cy="1180" r="7" fill="#34D399" />
+          <circle class="orb-5" cx="540" cy="1440" r="6.5" />
+        </g>
+      </g>
+      <!-- CAMERA RIG END -->
+
+      <!-- 7. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

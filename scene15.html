@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 1 - Scene 15</title>
+  <style>
+    /* Reset and responsive 9:16 frame (renders at exact 1080x1920 in html_to_mp4 & fits mobile preview) */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #090C18;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Dramatic push-in centering on the First Suitor standing protectively beside Mandakini */
+    @keyframes protectorClaimZoom {
+      0% {
+        transform: scale(1) translate(10px, 0px);
+      }
+      100% {
+        transform: scale(1.08) translate(-12px, -18px);
+      }
+    }
+
+    .camera-rig {
+      transform-origin: 480px 1150px;
+      animation: protectorClaimZoom 4.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* First Suitor's protective, resolute stance */
+    @keyframes firstSuitorDefend {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-7px) rotate(0.7deg);
+      }
+    }
+
+    .first-suitor-group {
+      transform-origin: 410px 1420px;
+      animation: firstSuitorDefend 2.4s ease-in-out infinite;
+    }
+
+    /* Protective hand extended toward Mandakini while gesturing firmly at the other two */
+    @keyframes protectiveHandGesture {
+      0%, 100% {
+        transform: rotate(0deg) translate(0px, 0px);
+      }
+      50% {
+        transform: rotate(-5deg) translate(8px, -6px);
+      }
+    }
+
+    .debate-arm {
+      transform-origin: 495px 1110px;
+      animation: protectiveHandGesture 1.7s ease-in-out infinite;
+    }
+
+    /* Lip-sync animation ONLY for First Suitor ("तुम दोनों तो चले गए थे, पर मैं एक पल भी इससे दूर नहीं हुआ, इसलिए असली पति मैं ही बनूँगा!") */
+    @keyframes suitorTalk {
+      0%, 100% {
+        transform: scaleY(0.35);
+      }
+      20% {
+        transform: scaleY(1.24);
+      }
+      45% {
+        transform: scaleY(0.5);
+      }
+      70% {
+        transform: scaleY(1.28);
+      }
+      88% {
+        transform: scaleY(0.42);
+      }
+    }
+
+    .suitor-mouth-open {
+      transform-origin: 412px 1008px;
+      animation: suitorTalk 0.42s ease-in-out infinite;
+    }
+
+    /* Warm protective golden aura around Mandakini & First Suitor */
+    @keyframes protectiveAura {
+      0%, 100% {
+        opacity: 0.42;
+        transform: scale(0.96);
+      }
+      50% {
+        opacity: 0.72;
+        transform: scale(1.04);
+      }
+    }
+
+    .devotion-glow {
+      transform-origin: 540px 1160px;
+      animation: protectiveAura 2.6s ease-in-out infinite;
+    }
+
+    /* Subtle idle breathing for Mandakini & other suitors */
+    @keyframes subtleIdle {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    .idle-characters {
+      animation: subtleIdle 3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Night Cremation Ground Sky -->
+        <linearGradient id="shamshanSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#070B1A" />
+          <stop offset="45%" stop-color="#15203E" />
+          <stop offset="80%" stop-color="#2D233C" />
+          <stop offset="100%" stop-color="#140F16" />
+        </linearGradient>
+
+        <radialGradient id="devotionGoldGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.65" />
+          <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#15203E" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="shamshanGroundGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#292226" />
+          <stop offset="55%" stop-color="#1A1518" />
+          <stop offset="100%" stop-color="#090709" />
+        </linearGradient>
+
+        <!-- Locked Character Gradients -->
+        <linearGradient id="suitorSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="65%" stop-color="#D4844A" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+
+        <!-- Suitor 1: Ochre-Brown (#BC6C25) -->
+        <linearGradient id="firstSuitorCloth" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#D97706" />
+          <stop offset="48%" stop-color="#BC6C25" />
+          <stop offset="100%" stop-color="#6E3512" />
+        </linearGradient>
+
+        <!-- Suitor 2: Pitambara Yellow (#E9C46A) -->
+        <linearGradient id="pitambaraYellowGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FEF08A" />
+          <stop offset="50%" stop-color="#E9C46A" />
+          <stop offset="100%" stop-color="#B45309" />
+        </linearGradient>
+
+        <!-- Suitor 3: Saffron-White Ascetic (#F4A261) -->
+        <linearGradient id="thirdSuitorCloth" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFFBEB" />
+          <stop offset="45%" stop-color="#F4A261" />
+          <stop offset="100%" stop-color="#C2410C" />
+        </linearGradient>
+
+        <!-- Mandakini Skin & Emerald Silk Saree (#2A9D8F) -->
+        <linearGradient id="mandakiniSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F6BD8C" />
+          <stop offset="65%" stop-color="#E8A26B" />
+          <stop offset="100%" stop-color="#C47843" />
+        </linearGradient>
+
+        <linearGradient id="emeraldSareeGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#34D399" />
+          <stop offset="45%" stop-color="#2A9D8F" />
+          <stop offset="100%" stop-color="#134E4A" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+
+        <!-- Ornate Amar Chitra Katha Border Gradient -->
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <!-- CAMERA RIG START -->
+      <g class="camera-rig">
+        <!-- 1. Starlit Night Sky -->
+        <rect x="-60" y="-60" width="1200" height="2040" fill="url(#shamshanSkyGrad)" />
+
+        <!-- Stars & Full Moon -->
+        <g fill="#FEF3C7" opacity="0.75">
+          <circle cx="150" cy="180" r="3" />
+          <circle cx="340" cy="140" r="2.5" />
+          <circle cx="660" cy="160" r="2" />
+          <circle cx="910" cy="210" r="3" />
+        </g>
+        <circle cx="540" cy="270" r="88" fill="#FFFBEB" opacity="0.85" stroke="#FDE68A" stroke-width="3" />
+
+        <!-- Distant Sacred River & Hills -->
+        <path d="M-60,1220 Q280,1130 620,1190 Q890,1140 1140,1200 L1140,1360 L-60,1360 Z" fill="#111629" />
+        <rect x="-60" y="1245" width="1200" height="110" fill="#0B132B" />
+
+        <!-- 2. CREMATION GROUND FLOOR & ASH RING -->
+        <rect x="-60" y="1260" width="1200" height="720" fill="url(#shamshanGroundGrad)" stroke="#1A110B" stroke-width="5" />
+        <ellipse cx="540" cy="1750" rx="260" ry="45" fill="#94A3B8" opacity="0.25" />
+
+        <!-- Warm Protective Golden Glow -->
+        <circle class="devotion-glow" cx="540" cy="1160" r="350" fill="url(#devotionGoldGlow)" />
+
+        <!-- 3. BACKGROUND / FLANKING CHARACTERS: SECOND SUITOR, MANDAKINI & THIRD SUITOR (Silent) -->
+        <g class="idle-characters">
+          <!-- Second Suitor (Far Left: Pitambara Yellow Attire - Listening intently, Silent) -->
+          <g>
+            <path d="M55,1255 C88,1232 152,1235 178,1265 L195,1740 L45,1740 Z"
+              fill="url(#pitambaraYellowGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+            <path d="M74,1260 L162,1510" stroke="#E63946" stroke-width="5.5" />
+            <rect x="102" y="1195" width="36" height="48" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M88,1110 L156,1110 L152,1176 C148,1198 130,1212 122,1212 C114,1212 96,1198 92,1176 Z"
+              fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M86,1135 C84,1095 158,1095 158,1135 C140,1115 100,1115 86,1135 Z" fill="#111827" stroke="#1A110B" stroke-width="4" />
+            <circle cx="98" cy="1095" r="16" fill="#111827" stroke="#1A110B" stroke-width="4" />
+            <!-- Furrowed Eyebrows & Eyes looking right at First Suitor -->
+            <path d="M108,1142 L126,1148 M136,1148 L150,1142" stroke="#111827" stroke-width="4.5" stroke-linecap="round" />
+            <circle cx="122" cy="1158" r="4.2" fill="#111827" />
+            <circle cx="144" cy="1158" r="4.2" fill="#111827" />
+            <!-- Silent Closed Lips -->
+            <line x1="118" y1="1188" x2="140" y2="1188" stroke="#1A110B" stroke-width="3.5" stroke-linecap="round" />
+          </g>
+
+          <!-- MANDAKINI (Center-Right: Emerald Silk Saree, Modest & Silent, standing beside First Suitor) -->
+          <g>
+            <!-- Braided Hair & Gajra -->
+            <path d="M715,975 C755,1045 765,1205 735,1345 C722,1335 718,1315 720,1295 C732,1185 725,1070 700,1000 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="4.5" />
+            <!-- Emerald Silk Saree -->
+            <path d="M608,1185 L738,1185 L782,1720 L565,1720 Z"
+              fill="url(#emeraldSareeGrad)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+            <rect x="568" y="1675" width="210" height="38" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4.5" />
+            <!-- Crimson Silk Choli -->
+            <path d="M615,1035 C645,1020 705,1020 732,1035 L738,1135 L608,1135 Z"
+              fill="#B91C1C" stroke="#1A110B" stroke-width="4.5" />
+            <!-- Midriff & Gold Waistband -->
+            <path d="M615,1135 L732,1135 L738,1185 L608,1185 Z"
+              fill="url(#mandakiniSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <rect x="606" y="1175" width="134" height="20" rx="6" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3.5" />
+            <!-- Draped Saree Pallu -->
+            <path d="M614,1034 L738,1185 L695,1194 L592,1062 Z"
+              fill="url(#emeraldSareeGrad)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M606,1042 L726,1188" fill="none" stroke="#FFD166" stroke-width="6" />
+            <!-- Hands clasped modestly -->
+            <path d="M598,1095 C585,1155 615,1205 665,1212 C705,1205 735,1155 725,1095"
+              fill="none" stroke="url(#mandakiniSkin)" stroke-width="20" stroke-linecap="round" />
+            <path d="M598,1095 C585,1155 615,1205 665,1212 C705,1205 735,1155 725,1095"
+              fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
+
+            <!-- Mandakini's Head -->
+            <rect x="658" y="985" width="32" height="44" fill="url(#mandakiniSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M628,895 L720,895 L716,958 C712,988 690,1005 674,1005 C658,1005 636,988 632,958 Z"
+              fill="url(#mandakiniSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M622,922 C618,868 656,850 674,868 C692,850 730,868 726,922 C712,895 690,886 674,882 C658,886 636,895 622,922 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="4.5" />
+            <circle cx="674" cy="878" r="7" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="674" cy="896" r="4.5" fill="#E63946" />
+            <!-- Eyes glancing toward First Suitor -->
+            <ellipse cx="654" cy="938" rx="10" ry="6.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="651" cy="938" r="4" fill="#111827" />
+            <ellipse cx="694" cy="938" rx="10" ry="6.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="691" cy="938" r="4" fill="#111827" />
+            <!-- Calm Closed Lips -->
+            <path d="M662,976 Q674,983 686,976" fill="none" stroke="#B91C1C" stroke-width="4" stroke-linecap="round" />
+          </g>
+
+          <!-- Third Suitor (Far Right: Saffron-White Ascetic Attire - Listening intently, Silent) -->
+          <g>
+            <path d="M865,1235 C905,1210 975,1212 1005,1242 L1025,1720 L855,1720 Z"
+              fill="url(#thirdSuitorCloth)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+            <path d="M985,1240 L895,1510" stroke="#FFD166" stroke-width="5.5" />
+            <rect x="916" y="1172" width="40" height="50" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M886,1085 C864,1138 868,1205 892,1240 L905,1185 Z" fill="#111827" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M986,1085 C1008,1138 1004,1205 980,1240 L967,1185 Z" fill="#111827" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M894,1065 L978,1065 L974,1142 C970,1172 948,1188 936,1188 C924,1188 902,1172 898,1142 Z"
+              fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5" />
+            <path d="M890,1092 C888,1045 984,1045 982,1092 C964,1070 908,1070 890,1092 Z" fill="#111827" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M914,1055 C914,1022 958,1022 958,1055 Z" fill="#111827" stroke="#1A110B" stroke-width="4.5" />
+            <!-- Furrowed Eyebrows & Eyes looking left at First Suitor -->
+            <path d="M908,1105 L928,1112 M942,1112 L962,1105" stroke="#111827" stroke-width="5" stroke-linecap="round" />
+            <circle cx="918" cy="1122" r="4.2" fill="#111827" />
+            <circle cx="952" cy="1122" r="4.2" fill="#111827" />
+            <!-- Silent Closed Lips -->
+            <line x1="922" y1="1158" x2="950" y2="1158" stroke="#1A110B" stroke-width="4" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- 4. FOREGROUND SPEAKER: FIRST SUITOR IN OCHRE-BROWN STANDING PROTECTIVELY BESIDE MANDAKINI (Locked Character Sheet) -->
+        <g class="first-suitor-group">
+          <!-- Flowing Ochre-Brown Angavastra behind shoulder -->
+          <path d="M335,1075 C255,1145 205,1315 175,1525 C225,1508 265,1530 305,1502 C322,1360 355,1215 395,1115 Z"
+            fill="url(#firstSuitorCloth)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path d="M185,1518 C230,1502 265,1522 302,1495" fill="none" stroke="#FFD166" stroke-width="6" />
+
+          <!-- Ochre-Brown Dhoti in Firm, Grounded Stance -->
+          <path d="M325,1425 L495,1425 L535,1880 L432,1880 L415,1610 L385,1880 L285,1880 Z"
+            fill="url(#firstSuitorCloth)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path d="M365,1455 L345,1870 M448,1455 L472,1870" stroke="#451A03" stroke-width="4" />
+          <rect x="320" y="1412" width="180" height="30" rx="8"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+
+          <!-- Broad Devoted Upper Torso -->
+          <path d="M305,1085 C360,1052 470,1052 525,1088 L495,1420 L325,1420 Z"
+            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="6.5" stroke-linejoin="round" />
+
+          <!-- Sacred Thread (Janeu) & Rudraksha Mala -->
+          <path d="M355,1072 Q425,1265 485,1405" fill="none" stroke="#FFFBEB" stroke-width="6" />
+          <path d="M370,1075 Q420,1175 470,1075" fill="none" stroke="#78350F" stroke-width="8" stroke-dasharray="7 5" />
+
+          <!-- Left Arm Gesture pointing firmly at the other two ("तुम दोनों तो चले गए थे...") -->
+          <path d="M315,1095 C255,1135 215,1145 175,1125"
+            fill="none" stroke="url(#suitorSkin)" stroke-width="30" stroke-linecap="round" />
+          <path d="M315,1095 C255,1135 215,1145 175,1125"
+            fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+
+          <!-- Right Arm Extended Protectively in Front of Mandakini ("पर मैं एक पल भी इससे दूर नहीं हुआ!") -->
+          <g class="debate-arm">
+            <path d="M512,1105 C565,1145 615,1155 665,1145"
+              fill="none" stroke="url(#suitorSkin)" stroke-width="32" stroke-linecap="round" />
+            <path d="M512,1105 C565,1145 615,1155 665,1145"
+              fill="none" stroke="#1A110B" stroke-width="5.5" stroke-linecap="round" />
+            <!-- Protective Open Hand near Mandakini -->
+            <path d="M665,1145 C692,1125 715,1132 722,1148 C710,1164 685,1168 662,1162 Z"
+              fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4.5" stroke-linejoin="round" />
+          </g>
+
+          <!-- FIRST SUITOR'S HEAD (Resolute, Passionate, Talking Mouth) -->
+          <g>
+            <!-- Neck -->
+            <rect x="386" y="1015" width="52" height="62" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5.5" />
+
+            <!-- Face Contour -->
+            <path d="M355,888 L471,888 L467,985 C463,1025 434,1046 413,1046 C392,1046 363,1025 359,985 Z"
+              fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+
+            <!-- Black Hair & Traditional Shikha (Topknot) -->
+            <path d="M351,926 C347,862 475,862 475,926 C451,896 379,896 351,926 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="5.5" />
+            <circle cx="368" cy="872" r="23" fill="#111827" stroke="#1A110B" stroke-width="5" />
+
+            <!-- Sandalwood Tilak on Forehead -->
+            <path d="M412,898 L422,898 L419,932 L415,932 Z" fill="#FDE68A" />
+            <circle cx="417" cy="939" r="3.5" fill="#E63946" />
+
+            <!-- Fiercely Determined Eyebrows -->
+            <path d="M374,944 Q394,934 408,946" fill="none" stroke="#111827" stroke-width="6" stroke-linecap="round" />
+            <path d="M426,946 Q440,934 460,944" fill="none" stroke="#111827" stroke-width="6" stroke-linecap="round" />
+
+            <!-- Resolute Eyes -->
+            <ellipse cx="392" cy="960" rx="12" ry="7" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="392" cy="960" r="4.5" fill="#111827" />
+            <ellipse cx="442" cy="960" rx="12" ry="7" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="442" cy="960" r="4.5" fill="#111827" />
+
+            <!-- Nose -->
+            <path d="M417,956 L413,986 L423,988" fill="none" stroke="#8C4A19" stroke-width="4.2" stroke-linecap="round" />
+
+            <!-- Speaking Mouth (ONLY First Suitor speaks in Scene 15) -->
+            <g>
+              <ellipse class="suitor-mouth-open" cx="416" cy="1010" rx="14" ry="8.5"
+                fill="#450A0A" stroke="#1A110B" stroke-width="2.5" />
+              <path d="M401,1008 Q416,1003 431,1008" fill="none" stroke="#1A110B" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+          </g>
+        </g>
+      </g>
+      <!-- CAMERA RIG END -->
+
+      <!-- 5. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>
