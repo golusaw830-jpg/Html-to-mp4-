@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 2 - Scene 4 (5.5s Multi-Stage Journey)</title>
+  <style>
+    /* Reset and responsive 9:16 frame (renders at exact 1080x1920 in html_to_mp4 & fits mobile preview) */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #07120E;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* =====================================================================
+       EXACT 5.5s MULTI-STAGE TIMELINE (Matches 23.5s - 29.0s Voiceover)
+       "एक दिन चारों धन कमाने के लिए घने जंगल के रास्ते दूसरे राज्य की ओर चल पड़े।"
+       - 0.0s - 2.5s: Camera tracks the 4 brothers walking through dense forest; glowing gold coin vision appears
+       - 2.5s - 5.5s: Camera pushes toward the distant golden kingdom gates & directional path arrow
+       ===================================================================== */
+
+    @keyframes forestJourneyCam55s {
+      0% {
+        transform: scale(1.03) translate(-22px, 12px);
+      }
+      50% {
+        transform: scale(1.07) translate(8px, -10px);
+      }
+      100% {
+        transform: scale(1.12) translate(28px, -26px);
+      }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 1040px;
+      animation: forestJourneyCam55s 6.0s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    /* Synchronized walking strides for the 4 brothers along the forest trail */
+    @keyframes walkStrideA {
+      0%, 100% { transform: translate(0px, 0px); }
+      25% { transform: translate(12px, -9px); }
+      50% { transform: translate(24px, 0px); }
+      75% { transform: translate(36px, -9px); }
+      100% { transform: translate(48px, 0px); }
+    }
+
+    @keyframes walkStrideB {
+      0%, 100% { transform: translate(0px, -6px); }
+      25% { transform: translate(12px, 2px); }
+      50% { transform: translate(24px, -6px); }
+      75% { transform: translate(36px, 2px); }
+      100% { transform: translate(48px, -6px); }
+    }
+
+    .walker-1 { animation: walkStrideA 6.0s ease-in-out forwards; }
+    .walker-2 { animation: walkStrideB 6.0s ease-in-out forwards; }
+    .walker-3 { animation: walkStrideA 6.0s ease-in-out forwards; }
+    .walker-4 { animation: walkStrideB 6.0s ease-in-out forwards; }
+
+    /* Visual Storytelling Emblem: Golden Wealth & Distant Kingdom Gate ("धन कमाने के लिए दूसरे राज्य की ओर") */
+    @keyframes wealthVisionPulse {
+      0%, 10% {
+        opacity: 0;
+        transform: scale(0.75) translateY(15px);
+      }
+      28%, 85% {
+        opacity: 1;
+        transform: scale(1.04) translateY(0px);
+      }
+      100% {
+        opacity: 0.95;
+        transform: scale(1) translateY(-5px);
+      }
+    }
+
+    .wealth-kingdom-emblem {
+      transform-origin: 795px 520px;
+      animation: wealthVisionPulse 6.0s ease-in-out forwards;
+    }
+
+    /* Glowing golden path arrow pointing toward the distant kingdom */
+    @keyframes pathArrowFlow {
+      0% {
+        stroke-dashoffset: 240;
+        opacity: 0.3;
+      }
+      45% {
+        stroke-dashoffset: 0;
+        opacity: 0.95;
+      }
+      100% {
+        stroke-dashoffset: -120;
+        opacity: 0.85;
+      }
+    }
+
+    .trail-arrow {
+      animation: pathArrowFlow 4.5s linear infinite;
+    }
+
+    /* Sunbeams & floating forest pollen/fireflies */
+    @keyframes beamShimmer {
+      0%, 100% { opacity: 0.18; }
+      50% { opacity: 0.36; }
+    }
+
+    .forest-sunbeams {
+      animation: beamShimmer 3.2s ease-in-out infinite;
+    }
+
+    @keyframes sporeFloat {
+      0%, 100% { transform: translate(0px, 0px); opacity: 0.4; }
+      50% { transform: translate(18px, -24px); opacity: 0.95; }
+    }
+
+    .spore-1 { animation: sporeFloat 3.0s ease-in-out infinite; }
+    .spore-2 { animation: sporeFloat 3.6s ease-in-out infinite 0.8s; }
+    .spore-3 { animation: sporeFloat 2.8s ease-in-out infinite 1.4s; }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Deep Forest Canopy & Golden Horizon Sky -->
+        <linearGradient id="forestSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#06201A" />
+          <stop offset="35%" stop-color="#0F3D32" />
+          <stop offset="68%" stop-color="#D97706" />
+          <stop offset="100%" stop-color="#FDE68A" />
+        </linearGradient>
+
+        <!-- Dense Jungle Foliage & Tree Trunk Gradients -->
+        <linearGradient id="treeTrunkDark" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#1C110A" />
+          <stop offset="50%" stop-color="#3E2312" />
+          <stop offset="100%" stop-color="#140B06" />
+        </linearGradient>
+
+        <linearGradient id="jungleBushGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#15803D" />
+          <stop offset="55%" stop-color="#065F46" />
+          <stop offset="100%" stop-color="#022C22" />
+        </linearGradient>
+
+        <linearGradient id="forestDirtTrail" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#92400E" />
+          <stop offset="55%" stop-color="#6B3410" />
+          <stop offset="100%" stop-color="#291408" />
+        </linearGradient>
+
+        <!-- Common Skin & Gold Gradients -->
+        <linearGradient id="brahminSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="65%" stop-color="#D4844A" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+
+        <!-- Locked Character Sheet Colors for Episode 2 Four Brothers -->
+        <!-- 1st Scholar: Deep Blue-Slate (#1E3A8A / #3B82F6) -->
+        <linearGradient id="scholar1BlueGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3B82F6" />
+          <stop offset="55%" stop-color="#1E3A8A" />
+          <stop offset="100%" stop-color="#172554" />
+        </linearGradient>
+
+        <!-- 2nd Scholar: Deep Crimson-Maroon (#991B1B / #DC2626) -->
+        <linearGradient id="scholar2RedGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#DC2626" />
+          <stop offset="55%" stop-color="#991B1B" />
+          <stop offset="100%" stop-color="#450A0A" />
+        </linearGradient>
+
+        <!-- 3rd Scholar: Saffron-Pitambara (#D97706 / #FACC15) -->
+        <linearGradient id="scholar3SaffronGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FACC15" />
+          <stop offset="50%" stop-color="#D97706" />
+          <stop offset="100%" stop-color="#78350F" />
+        </linearGradient>
+
+        <!-- 4th Brother (Subuddhi): Olive-Green (#15803D / #4ADE80) & White Dhoti -->
+        <linearGradient id="subuddhiGreenGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4ADE80" />
+          <stop offset="55%" stop-color="#15803D" />
+          <stop offset="100%" stop-color="#052E16" />
+        </linearGradient>
+
+        <linearGradient id="whiteDhotiGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF" />
+          <stop offset="100%" stop-color="#CBD5E1" />
+        </linearGradient>
+
+        <!-- Ornate Amar Chitra Katha Border Gradient -->
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <!-- CAMERA RIG START -->
+      <g class="camera-rig">
+        <!-- 1. Forest Sky & Golden Horizon Glow -->
+        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#forestSkyGrad)" />
+        <circle cx="810" cy="740" r="290" fill="#FFFBEB" opacity="0.45" />
+
+        <!-- 2. DISTANT PROSPEROUS KINGDOM SILHOUETTE ON HORIZON ("दूसरे राज्य की ओर") -->
+        <g fill="#78350F" opacity="0.55">
+          <!-- Palace Domes, Minarets & Fort Walls in Golden Mist -->
+          <path d="M640,860 L640,740 Q685,685 730,740 L730,860 Z" />
+          <path d="M750,860 L750,700 Q810,630 870,700 L870,860 Z" />
+          <path d="M890,860 L890,750 Q930,705 970,750 L970,860 Z" />
+          <rect x="610" y="810" width="390" height="65" />
+        </g>
+
+        <!-- 3. DENSE JUNGLE BACKGROUND TREES & CANOPY -->
+        <g stroke="#1A110B" stroke-width="5" stroke-linejoin="round">
+          <!-- Distant Forest Hills -->
+          <path d="M-80,960 Q220,820 520,910 Q780,830 1160,940 L1160,1360 L-80,1360 Z"
+            fill="#064E3B" />
+
+          <!-- Towering Jungle Tree Trunks Framing Left & Right -->
+          <path d="M20,1780 L45,320 L145,320 L165,1780 Z" fill="url(#treeTrunkDark)" />
+          <path d="M240,1480 L255,440 L315,440 L330,1480 Z" fill="url(#treeTrunkDark)" opacity="0.88" />
+          <path d="M935,1780 L955,280 L1065,280 L1085,1780 Z" fill="url(#treeTrunkDark)" />
+
+          <!-- Hanging Jungle Vines & Creepers -->
+          <g fill="none" stroke="#065F46" stroke-width="6" stroke-linecap="round">
+            <path d="M195,320 Q185,540 210,740" />
+            <path d="M410,260 Q425,450 405,630" />
+            <path d="M690,280 Q675,460 695,620" />
+            <path d="M895,300 Q910,510 885,710" />
+          </g>
+
+          <!-- Lush Overhanging Top Canopy -->
+          <path d="M-80,380 C60,460 240,420 380,340 C520,420 720,410 860,330 C980,390 1080,410 1160,360 L1160,-80 L-80,-80 Z"
+            fill="#022C22" />
+        </g>
+
+        <!-- Sunbeams filtering through Jungle Leaves -->
+        <g class="forest-sunbeams" fill="#FEF08A">
+          <polygon points="320,240 460,240 680,1380 420,1380" />
+          <polygon points="620,260 760,260 980,1380 740,1380" />
+        </g>
+
+        <!-- 4. WINDING DIRT TRAIL THROUGH THE DENSE FOREST -->
+        <rect x="-80" y="1280" width="1240" height="720" fill="#064E3B" stroke="#1A110B" stroke-width="5" />
+        <!-- Winding Path -->
+        <path d="M-40,1780 Q280,1520 560,1380 Q740,1290 830,870 L895,870 Q860,1320 740,1480 Q560,1720 340,1960 L-40,1960 Z"
+          fill="url(#forestDirtTrail)" stroke="#1A110B" stroke-width="5" />
+
+        <!-- Glowing Golden Directional Trail Arrow leading toward Distant Kingdom -->
+        <g>
+          <path class="trail-arrow" d="M320,1640 Q580,1460 765,1120"
+            fill="none" stroke="#FFD166" stroke-width="8" stroke-dasharray="22 14" stroke-linecap="round" />
+          <polygon points="775,1095 742,1125 765,1122 778,1142"
+            fill="#FFD166" stroke="#1A110B" stroke-width="3" />
+        </g>
+
+        <!-- 5. VISUAL STORY EMBLEM: GOLDEN WEALTH & KINGDOM GATE ("धन कमाने के लिए") -->
+        <g class="wealth-kingdom-emblem" pointer-events="none">
+          <circle cx="795" cy="520" r="108" fill="#14192E" opacity="0.92" stroke="url(#borderGold)" stroke-width="8" />
+          <circle cx="795" cy="520" r="94" fill="none" stroke="#FACC15" stroke-width="3" stroke-dasharray="10 6" />
+          <!-- Ornate Royal Palace Archway Icon -->
+          <path d="M742,555 L742,495 Q795,445 848,495 L848,555 Z"
+            fill="none" stroke="#FFD166" stroke-width="5" stroke-linejoin="round" />
+          <!-- Stacked Sparkling Gold Coins (Mudras) inside Emblem -->
+          <ellipse cx="775" cy="548" rx="22" ry="8" fill="#FACC15" stroke="#1A110B" stroke-width="3" />
+          <ellipse cx="775" cy="536" rx="22" ry="8" fill="#FEF08A" stroke="#1A110B" stroke-width="3" />
+          <ellipse cx="815" cy="548" rx="22" ry="8" fill="#FACC15" stroke="#1A110B" stroke-width="3" />
+          <ellipse cx="815" cy="536" rx="22" ry="8" fill="#FEF08A" stroke="#1A110B" stroke-width="3" />
+          <ellipse cx="795" cy="524" rx="22" ry="8" fill="#FFFBEB" stroke="#1A110B" stroke-width="3" />
+        </g>
+
+        <!-- 6. THE FOUR BRAHMIN BROTHERS WALKING ALONG THE FOREST TRAIL (Silent Narrator Scene) -->
+
+        <!-- 4th Brother — Subuddhi (Leading / Alert in Front-Right: Olive-Green Angavastra & White Dhoti) -->
+        <g class="walker-4">
+          <path d="M685,1275 L785,1275 L808,1575 L745,1575 L735,1415 L715,1575 L662,1575 Z"
+            fill="url(#whiteDhotiGrad)" stroke="#1A110B" stroke-width="4.5" stroke-linejoin="round" />
+          <rect x="682" y="1265" width="106" height="18" rx="5" fill="#15803D" stroke="#1A110B" stroke-width="3.5" />
+          <path d="M682,1095 C712,1076 762,1076 792,1095 L785,1270 L685,1270 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+          <path d="M682,1095 C712,1088 748,1158 772,1270 L685,1270 Z"
+            fill="url(#subuddhiGreenGrad)" stroke="#1A110B" stroke-width="4" />
+          <!-- Walking Stick / Staff -->
+          <line x1="812" y1="1065" x2="828" y2="1575" stroke="#451A03" stroke-width="8" stroke-linecap="round" />
+          <path d="M785,1115 L815,1185" fill="none" stroke="url(#brahminSkin)" stroke-width="16" stroke-linecap="round" />
+          <!-- Head looking ahead alertly -->
+          <rect x="722" y="1050" width="28" height="38" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+          <path d="M708,982 L766,982 L762,1038 C758,1058 744,1068 737,1068 C730,1068 716,1058 712,1038 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+          <path d="M706,1004 C704,970 768,970 768,1004 Z" fill="#111827" />
+          <circle cx="718" cy="972" r="12" fill="#111827" />
+          <circle cx="742" cy="1020" r="3.5" fill="#111827" />
+          <circle cx="758" cy="1020" r="3.5" fill="#111827" />
+        </g>
+
+        <!-- Scholar 3 (Center-Right: Saffron-Pitambara Angavastra + Jata-Joot + Kamandalu) -->
+        <g class="walker-3">
+          <path d="M515,1315 L625,1315 L648,1645 L578,1645 L568,1470 L548,1645 L488,1645 Z"
+            fill="url(#scholar3SaffronGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <rect x="512" y="1305" width="116" height="20" rx="5" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+          <path d="M510,1115 C542,1095 598,1095 630,1115 L625,1310 L515,1310 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5" />
+          <path d="M510,1115 C542,1106 582,1185 610,1310 L515,1310 Z"
+            fill="url(#scholar3SaffronGrad)" stroke="#1A110B" stroke-width="4.5" />
+          <!-- Carrying Golden Kamandalu -->
+          <path d="M622,1135 L648,1215" fill="none" stroke="url(#brahminSkin)" stroke-width="18" stroke-linecap="round" />
+          <ellipse cx="648" cy="1238" rx="18" ry="22" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3.5" />
+          <!-- Head with Jata-Joot -->
+          <rect x="554" y="1068" width="32" height="42" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+          <path d="M538,992 L602,992 L598,1052 C594,1074 578,1086 570,1086 C562,1086 546,1074 542,1052 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+          <path d="M536,1016 C534,978 604,978 604,1016 Z" fill="#111827" />
+          <path d="M554,984 C554,962 586,962 586,984 Z" fill="#111827" />
+          <circle cx="576" cy="1034" r="3.8" fill="#111827" />
+          <circle cx="594" cy="1034" r="3.8" fill="#111827" />
+        </g>
+
+        <!-- Scholar 2 (Center-Left: Deep Crimson-Maroon Angavastra + Scroll Bundle) -->
+        <g class="walker-2">
+          <path d="M335,1355 L455,1355 L478,1715 L402,1715 L392,1525 L370,1715 L305,1715 Z"
+            fill="url(#scholar2RedGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <rect x="332" y="1345" width="126" height="22" rx="6" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+          <path d="M330,1145 C365,1122 425,1122 460,1145 L455,1350 L335,1350 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5" />
+          <path d="M330,1145 C365,1135 408,1218 438,1350 L335,1350 Z"
+            fill="url(#scholar2RedGrad)" stroke="#1A110B" stroke-width="4.5" />
+          <path d="M342,1148 L425,1348" stroke="#FFD166" stroke-width="4.5" />
+          <!-- Carrying Travel Bundle / Scroll -->
+          <path d="M452,1165 L482,1245" fill="none" stroke="url(#brahminSkin)" stroke-width="19" stroke-linecap="round" />
+          <rect x="462" y="1225" width="20" height="62" rx="7" transform="rotate(20 472 1256)"
+            fill="#FEF3C7" stroke="#1A110B" stroke-width="3.5" />
+          <!-- Head -->
+          <rect x="378" y="1095" width="34" height="44" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+          <path d="M360,1015 L430,1015 L426,1078 C422,1102 404,1114 395,1114 C386,1114 368,1102 364,1078 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5" />
+          <path d="M358,1040 C356,1000 432,1000 432,1040 Z" fill="#111827" />
+          <circle cx="372" cy="1002" r="14" fill="#111827" />
+          <circle cx="402" cy="1058" r="4" fill="#111827" />
+          <circle cx="420" cy="1058" r="4" fill="#111827" />
+        </g>
+
+        <!-- Scholar 1 (Foreground Left: Deep Blue-Slate Angavastra + Palm-Leaf Granth) -->
+        <g class="walker-1">
+          <path d="M145,1405 L275,1405 L302,1795 L220,1795 L208,1590 L185,1795 L112,1795 Z"
+            fill="url(#scholar1BlueGrad)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+          <rect x="142" y="1392" width="136" height="24" rx="6" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4.5" />
+          <path d="M138,1180 C176,1155 244,1155 282,1180 L275,1400 L145,1400 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5.5" />
+          <path d="M138,1180 C176,1170 222,1260 255,1400 L145,1400 Z"
+            fill="url(#scholar1BlueGrad)" stroke="#1A110B" stroke-width="5" />
+          <path d="M150,1184 L242,1398" stroke="#FFD166" stroke-width="5" />
+          <!-- Carrying Palm-Leaf Scripture -->
+          <path d="M272,1202 L305,1285" fill="none" stroke="url(#brahminSkin)" stroke-width="21" stroke-linecap="round" />
+          <rect x="268" y="1268" width="76" height="28" rx="5" transform="rotate(-10 306 1282)"
+            fill="#FDE68A" stroke="#1A110B" stroke-width="3.5" />
+          <!-- Head -->
+          <rect x="190" y="1126" width="38" height="48" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+          <path d="M170,1040 L248,1040 L244,1108 C240,1134 220,1148 209,1148 C198,1148 178,1134 174,1108 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5" />
+          <path d="M168,1068 C166,1024 250,1024 250,1068 Z" fill="#111827" />
+          <circle cx="182" cy="1026" r="16" fill="#111827" />
+          <path d="M205,1050 L213,1050 L211,1076 L207,1076 Z" fill="#FFFFFF" />
+          <circle cx="215" cy="1088" r="4.2" fill="#111827" />
+          <circle cx="236" cy="1088" r="4.2" fill="#111827" />
+          <!-- Silent Closed Smile -->
+          <path d="M206,1120 Q218,1127 230,1120" fill="none" stroke="#1A110B" stroke-width="3.5" stroke-linecap="round" />
+        </g>
+
+        <!-- 7. FOREGROUND JUNGLE BUSHES & FLOATING GOLDEN SPORES -->
+        <g stroke="#1A110B" stroke-width="5" stroke-linejoin="round">
+          <path d="M-80,1740 Q60,1620 220,1730 Q340,1670 460,1790 L460,2000 L-80,2000 Z"
+            fill="url(#jungleBushGrad)" />
+          <path d="M680,1780 Q840,1630 1020,1720 Q1100,1680 1160,1740 L1160,2000 L680,2000 Z"
+            fill="url(#jungleBushGrad)" />
+        </g>
+        <g fill="#FEF08A">
+          <circle class="spore-1" cx="310" cy="920" r="5" />
+          <circle class="spore-2" cx="720" cy="860" r="6" fill="#4ADE80" />
+          <circle class="spore-3" cx="540" cy="1040" r="4.5" />
+        </g>
+      </g>
+      <!-- CAMERA RIG END -->
+
+      <!-- 8. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

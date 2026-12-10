@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 2 - Scene 20 (5.5s Audience Poll CTA)</title>
+  <style>
+    /* Reset and responsive 9:16 frame (renders at exact 1080x1920 in html_to_mp4 & fits mobile preview) */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #050814;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* =====================================================================
+       EXACT 5.5s TIMELINE (Matches 133.0s - 138.5s Voiceover)
+       "दोस्तों, क्या आप भी राजा विक्रमादित्य के इस न्याय से सहमत हैं? कमेंट में 'हाँ' या 'नहीं' ज़रूर लिखें!"
+       - 0.0s - 5.5s: Smooth push-in on the 3-Medallion Dharma Verdict showcase + Animated Comment/Like/Dislike CTA icons
+       ===================================================================== */
+
+    @keyframes pollShowcaseZoom55s {
+      0% {
+        transform: scale(1) translate(0px, 0px);
+      }
+      100% {
+        transform: scale(1.06) translate(0px, -12px);
+      }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 960px;
+      animation: pollShowcaseZoom55s 6.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Staggered floating & glowing pulse for each of the 3 Story Medallions */
+    @keyframes medallionFloat1 {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-14px) scale(1.03); }
+    }
+
+    @keyframes medallionFloat2 {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-16px) scale(1.04); }
+    }
+
+    @keyframes medallionFloat3 {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-14px) scale(1.03); }
+    }
+
+    .medallion-1 {
+      transform-origin: 540px 480px;
+      animation: medallionFloat1 2.8s ease-in-out infinite;
+    }
+
+    .medallion-2 {
+      transform-origin: 290px 980px;
+      animation: medallionFloat2 2.8s ease-in-out infinite 0.5s;
+    }
+
+    .medallion-3 {
+      transform-origin: 790px 980px;
+      animation: medallionFloat3 2.8s ease-in-out infinite 1.0s;
+    }
+
+    /* Rotating sacred Dharma geometry mandala in center */
+    @keyframes mandalaSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .center-mandala {
+      transform-origin: 540px 820px;
+      animation: mandalaSpin 26s linear infinite;
+    }
+
+    /* Pulsing Comment Engagement Badge & Tapping Hand Icon */
+    @keyframes commentPulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 12px rgba(255, 209, 102, 0.45));
+      }
+      50% {
+        transform: scale(1.08);
+        filter: drop-shadow(0 0 28px rgba(255, 209, 102, 0.92));
+      }
+    }
+
+    .comment-cta-group {
+      transform-origin: 540px 1460px;
+      animation: commentPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes tapBounce {
+      0%, 100% { transform: translate(0px, 0px) rotate(-12deg); }
+      50% { transform: translate(-10px, -14px) rotate(-6deg); }
+    }
+
+    .tap-hand {
+      transform-origin: 655px 1545px;
+      animation: tapBounce 1.05s ease-in-out infinite;
+    }
+
+    /* Shimmering golden particles */
+    @keyframes sparkFloat {
+      0%, 100% { opacity: 0.25; transform: translateY(0px); }
+      50% { opacity: 0.95; transform: translateY(-24px); }
+    }
+
+    .spark-a { animation: sparkFloat 3.1s ease-in-out infinite; }
+    .spark-b { animation: sparkFloat 3.8s ease-in-out infinite 0.9s; }
+    .spark-c { animation: sparkFloat 3.4s ease-in-out infinite 1.7s; }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Deep Mystical Midnight Sky -->
+        <linearGradient id="pollSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#050814" />
+          <stop offset="45%" stop-color="#111C3D" />
+          <stop offset="85%" stop-color="#1E1B3A" />
+          <stop offset="100%" stop-color="#090C18" />
+        </linearGradient>
+
+        <radialGradient id="centerAuraGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFD166" stop-opacity="0.35" />
+          <stop offset="55%" stop-color="#F59E0B" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#111C3D" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Medallion Backgrounds -->
+        <radialGradient id="medallionVikramBg" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#92400E" />
+          <stop offset="65%" stop-color="#451A03" />
+          <stop offset="100%" stop-color="#140A06" />
+        </radialGradient>
+
+        <radialGradient id="medallionGreenBg" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#15803D" />
+          <stop offset="65%" stop-color="#052E16" />
+          <stop offset="100%" stop-color="#04180B" />
+        </radialGradient>
+
+        <radialGradient id="medallionCrimsonBg" cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#991B1B" />
+          <stop offset="65%" stop-color="#450A0A" />
+          <stop offset="100%" stop-color="#140505" />
+        </radialGradient>
+
+        <!-- Locked Character Skin & Attire Gradients -->
+        <linearGradient id="vikramSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="65%" stop-color="#D4844A" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+
+        <linearGradient id="saffronClothGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FF9F1C" />
+          <stop offset="55%" stop-color="#F77F00" />
+          <stop offset="100%" stop-color="#B84A00" />
+        </linearGradient>
+
+        <linearGradient id="subuddhiGreenGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4ADE80" />
+          <stop offset="55%" stop-color="#15803D" />
+          <stop offset="100%" stop-color="#052E16" />
+        </linearGradient>
+
+        <linearGradient id="lionFurGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FBBF24" />
+          <stop offset="50%" stop-color="#D97706" />
+          <stop offset="100%" stop-color="#92400E" />
+        </linearGradient>
+
+        <linearGradient id="lionManeGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#78350F" />
+          <stop offset="100%" stop-color="#1C0A00" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+
+        <!-- Ornate Amar Chitra Katha Border Gradient -->
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+
+        <!-- Clip Paths for the 3 Circular Portrait Medallions -->
+        <clipPath id="clipMedallion1">
+          <circle cx="540" cy="480" r="185" />
+        </clipPath>
+        <clipPath id="clipMedallion2">
+          <circle cx="290" cy="980" r="175" />
+        </clipPath>
+        <clipPath id="clipMedallion3">
+          <circle cx="790" cy="980" r="175" />
+        </clipPath>
+      </defs>
+
+      <!-- CAMERA RIG START -->
+      <g class="camera-rig">
+        <!-- 1. Mystical Night Sky Background -->
+        <rect x="-60" y="-60" width="1200" height="2040" fill="url(#pollSkyGrad)" />
+
+        <!-- Ambient Golden Dharma Halo -->
+        <circle cx="540" cy="820" r="520" fill="url(#centerAuraGrad)" />
+
+        <!-- Rotating Sacred Geometry Mandala Connecting All Three Medallions -->
+        <g class="center-mandala" fill="none" stroke="#FFD166">
+          <circle cx="540" cy="820" r="390" stroke-width="3" stroke-dasharray="18 14" opacity="0.45" />
+          <circle cx="540" cy="820" r="260" stroke-width="2.5" opacity="0.35" />
+          <polygon points="540,430 878,1015 202,1015" stroke-width="3.5" opacity="0.45" />
+          <polygon points="540,1210 202,625 878,625" stroke-width="2.5" opacity="0.3" />
+        </g>
+
+        <!-- Connecting Golden Energy Lines between the 3 Medallions -->
+        <g stroke="#FFD166" stroke-width="4" stroke-dasharray="10 8" opacity="0.55">
+          <line x1="540" y1="480" x2="290" y2="980" />
+          <line x1="540" y1="480" x2="790" y2="980" />
+          <line x1="290" y1="980" x2="790" y2="980" />
+        </g>
+
+        <!-- 2. MEDALLION 1 (TOP CENTER): RAJA VIKRAMADITYA - DHARMA JUDGE (Silent) -->
+        <g class="medallion-1">
+          <circle cx="540" cy="480" r="200" fill="#1A110B" stroke="url(#borderGold)" stroke-width="12" />
+          <circle cx="540" cy="480" r="185" fill="url(#medallionVikramBg)" />
+
+          <g clip-path="url(#clipMedallion1)">
+            <circle cx="540" cy="460" r="135" fill="#FEF08A" opacity="0.24" />
+            <!-- Vikram's Muscular Shoulders & Saffron Cape -->
+            <path d="M415,535 C465,495 615,495 665,535 L685,685 L395,685 Z"
+              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="5" />
+            <path d="M415,535 C465,522 525,585 570,685 L395,685 Z"
+              fill="url(#saffronClothGrad)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M475,515 Q540,585 605,515" fill="none" stroke="url(#goldCrownGrad)" stroke-width="9" />
+            <!-- Neck & Head -->
+            <rect x="512" y="458" width="56" height="62" fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="5" />
+            <path d="M484,352 L596,352 L590,442 C586,478 558,498 540,498 C522,498 494,478 490,442 Z"
+              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="5.5" />
+            <!-- Tilak, Eyebrows, Eyes & Mustache -->
+            <path d="M536,360 L544,360 L542,392 L538,392 Z" fill="#E63946" />
+            <path d="M500,400 Q518,392 532,402" fill="none" stroke="#111827" stroke-width="6" stroke-linecap="round" />
+            <path d="M548,402 Q562,392 580,400" fill="none" stroke="#111827" stroke-width="6" stroke-linecap="round" />
+            <circle cx="516" cy="416" r="5" fill="#111827" />
+            <circle cx="564" cy="416" r="5" fill="#111827" />
+            <path d="M510,456 Q528,446 540,452 Q552,446 570,456" fill="none" stroke="#111827" stroke-width="6" stroke-linecap="round" />
+            <!-- Silent Closed Lips -->
+            <line x1="526" y1="472" x2="554" y2="472" stroke="#1A110B" stroke-width="3.5" stroke-linecap="round" />
+            <!-- Golden Mukut -->
+            <path d="M478,360 L488,302 L516,326 L540,272 L564,326 L592,302 L602,360 Z"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+            <rect x="476" y="348" width="128" height="18" rx="5" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4.5" />
+          </g>
+
+          <!-- Inner Dashed Gold Ring & Emblem Badge (Golden Scales of Justice) -->
+          <circle cx="540" cy="480" r="185" fill="none" stroke="#FFD166" stroke-width="4" stroke-dasharray="14 8" />
+          <circle cx="540" cy="672" r="32" fill="#1A110B" stroke="#FFD166" stroke-width="5" />
+          <path d="M522,664 L558,664 M540,654 L540,686 M522,664 L516,678 L528,678 Z M558,664 L552,678 L564,678 Z"
+            fill="none" stroke="#FACC15" stroke-width="3" stroke-linecap="round" />
+        </g>
+
+        <!-- 3. MEDALLION 2 (BOTTOM-LEFT): 4TH BROTHER SUBUDDHI - PRACTICAL WISDOM (Silent) -->
+        <g class="medallion-2">
+          <circle cx="290" cy="980" r="188" fill="#1A110B" stroke="url(#borderGold)" stroke-width="12" />
+          <circle cx="290" cy="980" r="175" fill="url(#medallionGreenBg)" />
+
+          <g clip-path="url(#clipMedallion2)">
+            <circle cx="290" cy="950" r="125" fill="#4ADE80" opacity="0.22" />
+            <!-- Subuddhi Portrait (Olive-Green Angavastra) -->
+            <path d="M190,1010 C228,982 352,982 390,1010 L408,1175 L172,1175 Z"
+              fill="url(#subuddhiGreenGrad)" stroke="#1A110B" stroke-width="5" />
+            <rect x="266" y="950" width="48" height="54" fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="5" />
+            <path d="M238,858 L342,858 L338,940 C334,974 308,992 290,992 C272,992 246,974 242,940 Z"
+              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="5.5" />
+            <path d="M235,890 C232,836 348,836 345,890 C324,864 256,864 235,890 Z" fill="#111827" stroke="#1A110B" stroke-width="4.5" />
+            <circle cx="330" cy="844" r="19" fill="#111827" stroke="#1A110B" stroke-width="4.5" />
+            <circle cx="268" cy="916" r="4.8" fill="#111827" />
+            <circle cx="312" cy="916" r="4.8" fill="#111827" />
+            <!-- Calm Wise Closed Smile -->
+            <path d="M274,956 Q290,966 306,956" fill="none" stroke="#1A110B" stroke-width="4" stroke-linecap="round" />
+          </g>
+
+          <!-- Inner Dashed Gold Ring & Emblem Badge (Lamp of Practical Wisdom) -->
+          <circle cx="290" cy="980" r="175" fill="none" stroke="#FFD166" stroke-width="4" stroke-dasharray="14 8" />
+          <circle cx="290" cy="1162" r="30" fill="#1A110B" stroke="#FFD166" stroke-width="5" />
+          <path d="M290,1144 C282,1156 285,1168 290,1176 C295,1168 298,1156 290,1144 Z" fill="#4ADE80" />
+        </g>
+
+        <!-- 4. MEDALLION 3 (BOTTOM-RIGHT): THE ROARING LION & 3RD SCHOLAR'S FOLLY -->
+        <g class="medallion-3">
+          <circle cx="790" cy="980" r="188" fill="#1A110B" stroke="url(#borderGold)" stroke-width="12" />
+          <circle cx="790" cy="980" r="175" fill="url(#medallionCrimsonBg)" />
+
+          <g clip-path="url(#clipMedallion3)">
+            <circle cx="790" cy="960" r="125" fill="#EF4444" opacity="0.25" />
+            <!-- Fierce Lion Portrait inside Medallion -->
+            <circle cx="790" cy="985" r="118" fill="url(#lionManeGrad)" stroke="#1A110B" stroke-width="6" />
+            <path d="M720,945 C745,905 835,905 860,945 L872,1025 C845,1065 735,1065 708,1025 Z"
+              fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="5.5" />
+            <!-- Blazing Red-Gold Lion Eyes -->
+            <ellipse cx="758" cy="965" rx="14" ry="8" fill="#EF4444" stroke="#1A110B" stroke-width="3" />
+            <circle cx="758" cy="965" r="4.5" fill="#FEF08A" />
+            <ellipse cx="822" cy="965" rx="14" ry="8" fill="#EF4444" stroke="#1A110B" stroke-width="3" />
+            <circle cx="822" cy="965" r="4.5" fill="#FEF08A" />
+            <!-- Nose & Fangs -->
+            <polygon points="776,995 804,995 790,1012" fill="#1A110B" />
+            <path d="M752,1024 Q790,1048 828,1024" fill="#450A0A" stroke="#1A110B" stroke-width="4" />
+            <polygon points="764,1024 770,1044 776,1025" fill="#FFFBEB" stroke="#1A110B" stroke-width="2" />
+            <polygon points="804,1025 810,1044 816,1024" fill="#FFFBEB" stroke="#1A110B" stroke-width="2" />
+          </g>
+
+          <!-- Inner Dashed Gold Ring & Emblem Badge (Red Danger Warning Triangle) -->
+          <circle cx="790" cy="980" r="175" fill="none" stroke="#FFD166" stroke-width="4" stroke-dasharray="14 8" />
+          <circle cx="790" cy="1162" r="30" fill="#1A110B" stroke="#FFD166" stroke-width="5" />
+          <polygon points="790,1144 774,1172 806,1172" fill="#EF4444" stroke="#FFFBEB" stroke-width="2" />
+        </g>
+
+        <!-- 5. CLEAN ANIMATED COMMENT & AGREE/DISAGREE ICON BAR (No Unrequested Text) -->
+        <g class="comment-cta-group">
+          <!-- Ornate Golden Pill Frame -->
+          <rect x="285" y="1370" width="510" height="165" rx="82"
+            fill="#14192E" stroke="url(#borderGold)" stroke-width="8" />
+          <rect x="297" y="1382" width="486" height="141" rx="70"
+            fill="none" stroke="#FFD166" stroke-width="2.5" stroke-dasharray="10 6" />
+
+          <!-- Green Checkmark Circle Icon (Agree / हाँ) -->
+          <g transform="translate(365, 1452)">
+            <circle cx="0" cy="0" r="34" fill="#15803D" stroke="#FFFBEB" stroke-width="3.5" />
+            <polyline points="-14,0 -4,11 16,-11" fill="none" stroke="#FFFBEB" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+
+          <!-- Central Speech Bubble Comment Icon -->
+          <g transform="translate(475, 1412)">
+            <path d="M20,12 L110,12 C122,12 130,20 130,32 L130,74 C130,86 122,94 110,94 L55,94 L28,116 L32,94 L20,94 C8,94 0,86 0,74 L0,32 C0,20 8,12 20,12 Z"
+              fill="#FFD166" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+            <circle cx="40" cy="53" r="8" fill="#1A110B" />
+            <circle cx="65" cy="53" r="8" fill="#E63946" />
+            <circle cx="90" cy="53" r="8" fill="#1A110B" />
+          </g>
+
+          <!-- Red Cross Circle Icon (Disagree / नहीं) -->
+          <g transform="translate(715, 1452)">
+            <circle cx="0" cy="0" r="34" fill="#991B1B" stroke="#FFFBEB" stroke-width="3.5" />
+            <path d="M-12,-12 L12,12 M12,-12 L-12,12" fill="none" stroke="#FFFBEB" stroke-width="6.5" stroke-linecap="round" />
+          </g>
+
+          <!-- Animated Tapping Pointer Hand Icon -->
+          <g class="tap-hand">
+            <circle cx="645" cy="1480" r="24" fill="none" stroke="#06D6A0" stroke-width="4" opacity="0.85" />
+            <path d="M645,1482 L645,1535 C645,1548 655,1558 668,1558 L688,1558 C700,1558 708,1548 708,1535 L708,1512 C708,1504 698,1504 698,1512 L698,1506 C698,1498 688,1498 688,1506 L688,1502 C688,1494 678,1494 678,1502 L678,1514 L660,1514 L660,1482 C660,1473 645,1473 645,1482 Z"
+              fill="#FFFBEB" stroke="#1A110B" stroke-width="4.5" stroke-linejoin="round" />
+          </g>
+        </g>
+
+        <!-- Floating Mystical Sparks -->
+        <g fill="#FEF08A">
+          <circle class="spark-a" cx="210" cy="580" r="6" />
+          <circle class="spark-b" cx="870" cy="560" r="7" fill="#06D6A0" />
+          <circle class="spark-c" cx="540" cy="1260" r="6" />
+        </g>
+      </g>
+      <!-- CAMERA RIG END -->
+
+      <!-- 6. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

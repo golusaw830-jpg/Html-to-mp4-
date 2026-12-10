@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 2 - Scene 1 (6.5s Multi-Stage Action)</title>
+  <style>
+    /* Reset and responsive 9:16 frame (renders at exact 1080x1920 in html_to_mp4 & fits mobile preview) */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #050814;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* =====================================================================
+       EXACT 6.5s MULTI-STAGE TIMELINE (Matches 0.0s - 6.5s Voiceover)
+       Stage 1 (0.0s - 2.8s / 0% - 43%): Vikram grabs Betaal's hand on Banyan branch & pulls him down
+       Stage 2 (2.8s - 6.5s / 43% - 100%): Vikram hoists Betaal onto shoulder & strides forward
+       ===================================================================== */
+
+    /* Camera Rig: Starts focused near the Banyan branch, then pans & pushes in with Vikram's stride */
+    @keyframes cameraTimeline65s {
+      0% {
+        transform: scale(1.06) translate(45px, 65px);
+      }
+      40% {
+        transform: scale(1.04) translate(25px, 35px);
+      }
+      100% {
+        transform: scale(1.1) translate(-25px, -25px);
+      }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 960px;
+      animation: cameraTimeline65s 8.0s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    /* Stage 1 Group: Vikram reaching up to grab Betaal's clawed hand on the Banyan branch (0.0s - 2.8s) */
+    @keyframes stage1Visibility {
+      0% {
+        opacity: 1;
+        transform: translate(0px, 0px);
+      }
+      38% {
+        opacity: 1;
+        transform: translate(12px, 18px);
+      }
+      45% {
+        opacity: 0;
+        transform: translate(25px, 35px);
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+
+    .stage-1-grab {
+      animation: stage1Visibility 8.0s ease-in-out forwards;
+    }
+
+    /* Stage 1 Betaal swinging down from the branch as Vikram pulls his arm */
+    @keyframes betaalPullDown {
+      0% {
+        transform: rotate(0deg) translate(0px, 0px);
+      }
+      22% {
+        transform: rotate(-14deg) translate(15px, 28px);
+      }
+      42% {
+        transform: rotate(-28deg) translate(45px, 95px);
+      }
+      100% {
+        transform: rotate(-28deg) translate(45px, 95px);
+      }
+    }
+
+    .stage1-betaal-pull {
+      transform-origin: 350px 580px;
+      animation: betaalPullDown 8.0s ease-in-out forwards;
+    }
+
+    /* Stage 2 Group: Vikram hoisting Betaal onto shoulder & marching forward (2.8s - 6.5s) */
+    @keyframes stage2Visibility {
+      0%, 38% {
+        opacity: 0;
+        transform: translate(-35px, 12px);
+      }
+      46% {
+        opacity: 1;
+        transform: translate(-20px, 0px);
+      }
+      60% {
+        opacity: 1;
+        transform: translate(-8px, -12px);
+      }
+      74% {
+        opacity: 1;
+        transform: translate(4px, 0px);
+      }
+      88% {
+        opacity: 1;
+        transform: translate(16px, -12px);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(26px, 0px);
+      }
+    }
+
+    .stage-2-walk {
+      opacity: 0;
+      animation: stage2Visibility 8.0s ease-in-out forwards;
+    }
+
+    /* Flowing saffron angavastra (cape) in night wind */
+    @keyframes capeFlow {
+      0%, 100% {
+        transform: skewX(0deg) scaleX(1);
+      }
+      50% {
+        transform: skewX(-7deg) scaleX(1.05);
+      }
+    }
+
+    .saffron-cape {
+      transform-origin: 470px 1040px;
+      animation: capeFlow 1.8s ease-in-out infinite;
+    }
+
+    /* Betaal swaying gently on shoulder during Stage 2 (Silent Narrator Scene) */
+    @keyframes betaalShoulderSway {
+      0%, 100% {
+        transform: rotate(-3deg) translateY(0px);
+      }
+      50% {
+        transform: rotate(3.5deg) translateY(8px);
+      }
+    }
+
+    .betaal-shoulder-body {
+      transform-origin: 450px 1030px;
+      animation: betaalShoulderSway 2.1s ease-in-out infinite;
+    }
+
+    /* Glowing emerald eyes pulse */
+    @keyframes eyePulse {
+      0%, 100% {
+        opacity: 0.88;
+        filter: drop-shadow(0 0 8px #06D6A0);
+      }
+      50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 22px #34D399);
+      }
+    }
+
+    .betaal-eyes {
+      animation: eyePulse 1.1s ease-in-out infinite;
+    }
+
+    /* Sacred red mauli ribbon fluttering on the Banyan tree */
+    @keyframes mauliFlutter {
+      0%, 100% {
+        transform: rotate(0deg) skewX(0deg);
+      }
+      50% {
+        transform: rotate(6deg) skewX(-8deg);
+      }
+    }
+
+    .mauli-ribbon {
+      transform-origin: 215px 835px;
+      animation: mauliFlutter 1.8s ease-in-out infinite;
+    }
+
+    /* Floating mystical fireflies */
+    @keyframes fireflyFloat {
+      0%, 100% {
+        transform: translate(0px, 0px);
+        opacity: 0.35;
+      }
+      50% {
+        transform: translate(20px, -28px);
+        opacity: 0.95;
+      }
+    }
+
+    .firefly-1 { animation: fireflyFloat 3.1s ease-in-out infinite; }
+    .firefly-2 { animation: fireflyFloat 3.9s ease-in-out infinite 0.8s; }
+    .firefly-3 { animation: fireflyFloat 2.8s ease-in-out infinite 1.5s; }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Midnight Sky & Atmosphere Gradients -->
+        <linearGradient id="nightSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#050814" />
+          <stop offset="45%" stop-color="#0E1A36" />
+          <stop offset="85%" stop-color="#1A2639" />
+          <stop offset="100%" stop-color="#090D16" />
+        </linearGradient>
+
+        <radialGradient id="moonGlowGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFBEB" stop-opacity="1" />
+          <stop offset="32%" stop-color="#FEF3C7" stop-opacity="0.9" />
+          <stop offset="55%" stop-color="#FDE68A" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#0E1A36" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Vikram Skin & Royal Attire Gradients (Locked Character Sheet) -->
+        <linearGradient id="vikramSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="60%" stop-color="#D98A4E" />
+          <stop offset="100%" stop-color="#A85D2A" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+
+        <linearGradient id="saffronClothGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FF9F1C" />
+          <stop offset="55%" stop-color="#F77F00" />
+          <stop offset="100%" stop-color="#B84A00" />
+        </linearGradient>
+
+        <linearGradient id="swordBladeGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#94A3B8" />
+          <stop offset="45%" stop-color="#F8FAFC" />
+          <stop offset="55%" stop-color="#E0FBFC" />
+          <stop offset="100%" stop-color="#64748B" />
+        </linearGradient>
+
+        <!-- Betaal Skin & Aura Gradients (Locked Character Sheet) -->
+        <linearGradient id="betaalSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#7C8594" />
+          <stop offset="50%" stop-color="#4A5568" />
+          <stop offset="100%" stop-color="#1A202C" />
+        </linearGradient>
+
+        <linearGradient id="betaalHairGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#CBD5E1" />
+          <stop offset="50%" stop-color="#94A3B8" />
+          <stop offset="100%" stop-color="#475569" />
+        </linearGradient>
+
+        <radialGradient id="betaalAuraGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#06D6A0" stop-opacity="0.4" />
+          <stop offset="65%" stop-color="#06D6A0" stop-opacity="0.12" />
+          <stop offset="100%" stop-color="#06D6A0" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Ornate Amar Chitra Katha Border Gradient -->
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <!-- CAMERA RIG START -->
+      <g class="camera-rig">
+        <!-- 1. Midnight Sky Background -->
+        <rect x="-100" y="-100" width="1280" height="2120" fill="url(#nightSkyGrad)" />
+
+        <!-- Subtle Stars -->
+        <g fill="#FEF3C7" opacity="0.78">
+          <circle cx="150" cy="190" r="3" />
+          <circle cx="460" cy="140" r="2.5" />
+          <circle cx="880" cy="190" r="3.5" />
+          <circle cx="940" cy="340" r="2.5" />
+          <circle cx="520" cy="240" r="2" />
+        </g>
+
+        <!-- Full Moon & Halo -->
+        <circle cx="750" cy="410" r="340" fill="url(#moonGlowGrad)" />
+        <circle cx="750" cy="410" r="142" fill="#FFFBEB" stroke="#FDE68A" stroke-width="4" />
+        <circle cx="715" cy="375" r="24" fill="#FDE68A" opacity="0.45" />
+        <circle cx="790" cy="435" r="32" fill="#FDE68A" opacity="0.35" />
+
+        <!-- 2. ANCIENT BANYAN TREE WITH SACRED RED MAULI THREADS -->
+        <g>
+          <!-- Cremation Ground Hills & Stupas -->
+          <path d="M-80,1420 Q280,1260 580,1370 Q860,1240 1180,1390 L1180,2000 L-80,2000 Z"
+            fill="#0A1022" />
+          <path d="M880,1310 L905,1210 L930,1310 Z" fill="#0A1022" />
+          <rect x="892" y="1290" width="26" height="45" fill="#0A1022" />
+
+          <!-- Ancient Banyan Trunk & Gnarled Overhanging Branch (at y=580) -->
+          <path d="M95,1460 C110,1180 120,920 95,740 C40,650 5,530 65,430 C130,330 310,300 470,365 C555,400 585,485 520,555 C455,575 375,585 315,605 C255,630 225,695 215,765 C195,930 210,1180 235,1460 Z"
+            fill="#111827" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+
+          <!-- Dark Canopy -->
+          <path d="M-10,515 C-25,390 105,280 270,285 C435,280 575,375 545,515 C495,575 395,555 290,555 C175,560 40,575 -10,515 Z"
+            fill="#0D1F22" stroke="#1A110B" stroke-width="5" />
+
+          <!-- Hanging Aerial Banyan Roots -->
+          <g stroke="#111827" stroke-linecap="round" fill="none">
+            <path d="M465,555 Q458,720 470,880" stroke-width="7" />
+            <path d="M85,545 Q78,710 90,860" stroke-width="6" />
+          </g>
+
+          <!-- Sacred Red Mauli Threads on Banyan Trunk -->
+          <path d="M110,830 Q162,846 214,828 M108,844 Q162,860 216,842"
+            fill="none" stroke="#E63946" stroke-width="7" stroke-linecap="round" />
+          <g class="mauli-ribbon">
+            <path d="M214,835 Q255,855 295,832" fill="none" stroke="#E63946" stroke-width="5" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- ===================================================================
+             STAGE 1 (0.0s - 2.8s): VIKRAM GRABBING BETAAL'S HAND ON THE BANYAN BRANCH
+             =================================================================== -->
+        <g class="stage-1-grab">
+          <!-- Betaal hanging upside down from the Banyan branch (y=580) & extending clawed hand down -->
+          <g class="stage1-betaal-pull">
+            <circle cx="355" cy="740" r="165" fill="url(#betaalAuraGrad)" />
+            <!-- Hooked Bony Legs on Banyan Branch -->
+            <path d="M335,575 C330,545 350,545 346,585 L344,645"
+              fill="none" stroke="url(#betaalSkin)" stroke-width="16" stroke-linecap="round" />
+            <path d="M375,575 C380,545 360,545 364,585 L366,645"
+              fill="none" stroke="url(#betaalSkin)" stroke-width="16" stroke-linecap="round" />
+
+            <!-- Cremation Shroud & Inverted Gaunt Torso -->
+            <path d="M322,642 L388,642 L396,695 L355,685 L314,695 Z"
+              fill="#1E1B4B" stroke="#1A110B" stroke-width="4" />
+            <path d="M328,682 L382,682 L374,762 L336,762 Z"
+              fill="url(#betaalSkin)" stroke="#1A110B" stroke-width="5" />
+
+            <!-- Betaal's Arm Extended Downward into Vikram's Grip -->
+            <path d="M376,715 C405,765 425,815 438,855"
+              fill="none" stroke="url(#betaalSkin)" stroke-width="15" stroke-linecap="round" />
+            <path d="M376,715 C405,765 425,815 438,855"
+              fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
+
+            <!-- Inverted Head with White Tangled Jata & Glowing Eyes -->
+            <path d="M312,772 C280,802 275,862 304,898 L332,842 Z" fill="url(#betaalHairGrad)" stroke="#1A110B" stroke-width="4" />
+            <path d="M398,772 C430,802 435,862 406,898 L378,842 Z" fill="url(#betaalHairGrad)" stroke="#1A110B" stroke-width="4" />
+            <path d="M320,762 L390,762 L386,818 L355,838 L324,818 Z"
+              fill="url(#betaalSkin)" stroke="#1A110B" stroke-width="5" />
+            <g class="betaal-eyes">
+              <circle cx="342" cy="792" r="5" fill="#34D399" />
+              <circle cx="368" cy="792" r="5" fill="#34D399" />
+            </g>
+            <!-- Wicked Smirk (Silent) -->
+            <path d="M338,775 Q355,764 372,775" fill="none" stroke="#1A110B" stroke-width="3.5" stroke-linecap="round" />
+          </g>
+
+          <!-- Raja Vikramaditya standing beside the tree reaching up to firmly clasp Betaal's hand -->
+          <g>
+            <!-- Flowing Saffron Cape -->
+            <path d="M510,1055 C425,1145 365,1320 335,1550 C395,1532 440,1555 485,1525 C502,1360 540,1205 585,1105 Z"
+              fill="url(#saffronClothGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+
+            <!-- Vikram's Muscular Torso -->
+            <path d="M475,1045 C525,1000 715,1000 765,1048 C772,1125 735,1265 700,1445 L535,1445 C500,1265 468,1125 475,1045 Z"
+              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+            <!-- Pecs, Abs & Janeu -->
+            <path d="M512,1140 Q575,1170 618,1132 M622,1132 Q665,1170 728,1140"
+              fill="none" stroke="#6E3512" stroke-width="5" stroke-linecap="round" />
+            <path d="M535,1022 Q620,1215 695,1415" fill="none" stroke="#FFFBEB" stroke-width="6.5" stroke-linecap="round" />
+            <path d="M525,1028 Q620,1165 715,1032" fill="none" stroke="url(#goldCrownGrad)" stroke-width="11" stroke-linecap="round" />
+            <circle cx="620" cy="1104" r="14" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+            <circle cx="620" cy="1104" r="7" fill="#06D6A0" />
+
+            <!-- Vikram's Left Arm Reaching Upward to Grip Betaal's Hand! -->
+            <path d="M482,1048 C455,975 442,915 438,855"
+              fill="none" stroke="url(#vikramSkin)" stroke-width="34" stroke-linecap="round" />
+            <path d="M482,1048 C455,975 442,915 438,855"
+              fill="none" stroke="#1A110B" stroke-width="6" stroke-linecap="round" />
+            <!-- Clasped Hands Contact Glow -->
+            <circle cx="438" cy="855" r="24" fill="#FFD166" opacity="0.45" />
+            <circle cx="438" cy="855" r="16" fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="4.5" />
+
+            <!-- Vikram's Right Arm & Sword -->
+            <polygon points="782,1345 965,785 990,770 985,805 812,1355"
+              fill="url(#swordBladeGrad)" stroke="#1A110B" stroke-width="5" />
+            <path d="M755,1050 C815,1115 835,1235 808,1345 L758,1338 C765,1245 750,1165 718,1125 Z"
+              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" />
+
+            <!-- Saffron Dhoti -->
+            <path d="M535,1440 L700,1440 L732,1880 L625,1880 L618,1625 L610,1880 L502,1880 Z"
+              fill="url(#saffronClothGrad)" stroke="#1A110B" stroke-width="7" />
+            <rect x="528" y="1428" width="178" height="32" rx="8" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+
+            <!-- Vikram's Head looking up at Betaal as he pulls him down (Silent) -->
+            <g>
+              <rect x="582" y="965" width="76" height="65" fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" />
+              <path d="M555,835 L685,835 L679,930 C675,968 642,995 620,995 C598,995 565,968 561,930 Z"
+                fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" />
+              <path d="M615,842 L625,842 L622,880 L618,880 Z" fill="#E63946" />
+              <!-- Eyes looking upward-left at Betaal -->
+              <ellipse cx="590" cy="905" rx="13" ry="8" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+              <circle cx="585" cy="902" r="5" fill="#111827" />
+              <ellipse cx="650" cy="905" rx="13" ry="8" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+              <circle cx="645" cy="902" r="5" fill="#111827" />
+              <!-- Mustache & Silent Closed Lips -->
+              <path d="M585,952 Q605,940 620,948 Q635,940 655,952 Q640,960 620,953 Q600,960 585,952 Z" fill="#111827" />
+              <line x1="604" y1="967" x2="636" y2="967" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+              <!-- Golden Mukut -->
+              <path d="M548,845 L560,775 L590,805 L620,742 L650,805 L680,775 L692,845 Z"
+                fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="6" />
+              <rect x="546" y="832" width="148" height="20" rx="6" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+            </g>
+          </g>
+        </g>
+
+        <!-- ===================================================================
+             STAGE 2 (2.8s - 6.5s): VIKRAM HOISTS BETAAL ONTO SHOULDER & WALKS ON
+             =================================================================== -->
+        <g class="stage-2-walk">
+          <!-- Flowing Saffron Angavastra -->
+          <path class="saffron-cape"
+            d="M485,1035 C375,1125 285,1320 245,1550 C315,1532 365,1558 415,1525 C435,1355 480,1190 535,1085 Z"
+            fill="url(#saffronClothGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path class="saffron-cape"
+            d="M256,1542 C315,1526 362,1550 412,1518"
+            fill="none" stroke="#FFD166" stroke-width="6" />
+
+          <!-- Vikram's Athletic V-Taper Muscular Torso -->
+          <path d="M452,1032 C505,988 715,988 768,1038 C775,1115 735,1255 700,1445 L520,1445 C485,1255 445,1115 452,1032 Z"
+            fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+
+          <!-- Sculpted Pecs & Six-Pack Abs Contours -->
+          <path d="M492,1130 Q562,1162 608,1122 M612,1122 Q658,1162 728,1130"
+            fill="none" stroke="#6E3512" stroke-width="5" stroke-linecap="round" />
+          <path d="M610,1125 L610,1360 M555,1215 Q585,1224 605,1215 M615,1215 Q635,1224 665,1215 M560,1275 Q588,1284 606,1275 M614,1275 Q632,1284 660,1275 M568,1335 Q590,1342 606,1335 M614,1335 Q630,1342 652,1335"
+            fill="none" stroke="#6E3512" stroke-width="3.8" stroke-linecap="round" />
+
+          <!-- Sacred Thread (Janeu) -->
+          <path d="M515,1010 Q608,1215 695,1415"
+            fill="none" stroke="#FFFBEB" stroke-width="6.5" stroke-linecap="round" />
+          <path d="M515,1010 Q608,1215 695,1415"
+            fill="none" stroke="#1A110B" stroke-width="2" stroke-dasharray="12 6" />
+
+          <!-- Royal Gold & Rudraksha Necklaces -->
+          <path d="M525,1012 Q610,1110 695,1015"
+            fill="none" stroke="#78350F" stroke-width="9" stroke-linecap="round" />
+          <path d="M525,1012 Q610,1110 695,1015"
+            fill="none" stroke="#FFD166" stroke-width="5.5" stroke-dasharray="10 8" stroke-linecap="round" />
+          <path d="M505,1018 Q610,1158 715,1022"
+            fill="none" stroke="url(#goldCrownGrad)" stroke-width="11" stroke-linecap="round" />
+          <circle cx="610" cy="1096" r="15" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+          <circle cx="610" cy="1096" r="7.5" fill="#06D6A0" />
+
+          <!-- Vikram's Left Arm Holding Betaal's Legs Over Shoulder -->
+          <path d="M462,1036 C395,1062 365,1140 388,1208 C408,1245 452,1232 470,1185 L492,1108"
+            fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+          <rect x="398" y="1088" width="52" height="17" rx="6" transform="rotate(-24 424 1096)"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+
+          <!-- Vikram's Right Arm & Shining Naked Sword -->
+          <g>
+            <polygon points="785,1335 975,755 1000,740 995,775 815,1345"
+              fill="url(#swordBladeGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+            <line x1="800" y1="1340" x2="990" y2="757" stroke="#FFFFFF" stroke-width="3" />
+            <rect x="755" y="1330" width="76" height="18" rx="6" transform="rotate(18 793 1339)"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+            <rect x="770" y="1345" width="24" height="58" rx="5" transform="rotate(18 782 1374)"
+              fill="#78350F" stroke="#1A110B" stroke-width="4" />
+            <circle cx="772" cy="1409" r="14" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+
+            <path d="M755,1040 C818,1105 838,1230 810,1340 L760,1333 C768,1240 752,1160 718,1115 Z"
+              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+            <rect x="756" y="1142" width="56" height="17" rx="6" transform="rotate(16 784 1150)"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+            <rect x="764" y="1303" width="50" height="21" rx="5" transform="rotate(12 789 1313)"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+          </g>
+
+          <!-- Trim Royal Saffron Dhoti -->
+          <path d="M520,1440 L700,1440 L732,1880 L618,1880 L610,1625 L602,1880 L488,1880 Z"
+            fill="url(#saffronClothGrad)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+          <path d="M558,1470 L538,1870 M586,1470 L578,1870 M636,1470 L648,1870 M666,1470 L688,1870"
+            stroke="#9A3412" stroke-width="4" />
+          <rect x="514" y="1428" width="192" height="32" rx="8"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+          <circle cx="610" cy="1444" r="16" fill="#E63946" stroke="#1A110B" stroke-width="4" />
+
+          <!-- VIKRAMADITYA'S HEAD (Fearless Sigma Resolve, Silent) -->
+          <g>
+            <path d="M568,960 L652,960 L660,1028 L560,1028 Z"
+              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" />
+            <path d="M538,850 C510,900 510,975 538,1015 C556,990 560,940 560,900 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="5" />
+            <path d="M682,850 C710,900 710,975 682,1015 C664,990 660,940 660,900 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="5" />
+
+            <path d="M544,825 L676,825 L670,922 C666,962 632,990 610,990 C588,990 554,962 550,922 Z"
+              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+
+            <circle cx="540" cy="915" r="13" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+            <circle cx="680" cy="915" r="13" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+
+            <path d="M605,832 L615,832 L612,872 L608,872 Z" fill="#E63946" />
+            <circle cx="610" cy="879" r="4" fill="#FFD166" />
+
+            <path d="M560,882 Q580,874 598,885" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round" />
+            <path d="M622,885 Q640,874 660,882" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round" />
+
+            <ellipse cx="579" cy="898" rx="13.5" ry="8" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="581" cy="898" r="5" fill="#111827" />
+            <ellipse cx="641" cy="898" rx="13.5" ry="8" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="643" cy="898" r="5" fill="#111827" />
+
+            <path d="M610,892 L604,928 L616,931" fill="none" stroke="#6E3512" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M574,948 Q595,936 610,944 Q625,936 646,948 Q630,956 610,949 Q590,956 574,948 Z"
+              fill="#111827" />
+
+            <!-- Silent Closed Lips -->
+            <g>
+              <path d="M592,962 Q610,958 628,962 Q610,972 592,962 Z" fill="#9A4E28" stroke="#1A110B" stroke-width="2.5" />
+              <line x1="593" y1="963" x2="627" y2="963" stroke="#1A110B" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+
+            <!-- Ornate Golden Mukut -->
+            <path d="M536,835 L548,765 L580,795 L610,730 L640,795 L672,765 L684,835 Z"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+            <rect x="534" y="822" width="152" height="20" rx="6"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+            <circle cx="610" cy="788" r="11" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+            <circle cx="566" cy="832" r="6" fill="#06D6A0" />
+            <circle cx="610" cy="832" r="7" fill="#E63946" />
+            <circle cx="654" cy="832" r="6" fill="#06D6A0" />
+          </g>
+
+          <!-- BETAAL HANGING UPSIDE DOWN ON VIKRAM'S SHOULDER (Silent Wicked Smirk) -->
+          <g class="betaal-shoulder-body">
+            <circle cx="390" cy="1080" r="205" fill="url(#betaalAuraGrad)" />
+
+            <path d="M435,1025 C430,940 475,910 505,975 C515,1000 495,1035 475,1035"
+              fill="url(#betaalSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+            <path d="M395,1035 C380,955 425,925 455,985"
+              fill="url(#betaalSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+
+            <path d="M365,1015 L455,1015 L465,1075 L425,1060 L405,1085 L380,1062 L355,1078 Z"
+              fill="#1E1B4B" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+
+            <path d="M368,1055 L448,1055 L435,1158 L378,1158 Z"
+              fill="url(#betaalSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+            <path d="M382,1078 Q408,1088 432,1078 M384,1098 Q408,1108 430,1098 M386,1118 Q408,1128 428,1118 M388,1136 Q408,1144 426,1136"
+              fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round" />
+            <path d="M385,1154 Q408,1115 430,1154"
+              fill="none" stroke="#78350F" stroke-width="6" stroke-dasharray="6 5" stroke-linecap="round" />
+
+            <!-- Betaal's Head (Closed Wicked Smirk - Silent) -->
+            <g>
+              <path d="M342,1135 C295,1165 285,1235 322,1278 C335,1250 345,1225 358,1212 Z"
+                fill="url(#betaalHairGrad)" stroke="#1A110B" stroke-width="5" />
+              <path d="M468,1135 C515,1165 525,1235 488,1278 C475,1250 465,1225 452,1212 Z"
+                fill="url(#betaalHairGrad)" stroke="#1A110B" stroke-width="5" />
+              <path d="M355,1128 Q405,1105 455,1128" fill="none" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round" />
+
+              <polygon points="352,1152 308,1125 348,1184"
+                fill="url(#betaalSkin)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+              <polygon points="458,1152 502,1125 462,1184"
+                fill="url(#betaalSkin)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+
+              <path d="M352,1130 L458,1130 L454,1194 L434,1226 L405,1244 L376,1226 L356,1194 Z"
+                fill="url(#betaalSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+
+              <path d="M382,1140 Q405,1144 428,1140 M385,1147 Q405,1151 425,1147"
+                fill="none" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round" />
+              <circle cx="405" cy="1154" r="3.5" fill="#E63946" />
+
+              <g class="betaal-eyes">
+                <polygon points="365,1160 396,1170 368,1179" fill="#34D399" stroke="#1A110B" stroke-width="3" />
+                <circle cx="381" cy="1170" r="3.5" fill="#FEF08A" />
+                <polygon points="445,1160 414,1170 442,1179" fill="#34D399" stroke="#1A110B" stroke-width="3" />
+                <circle cx="429" cy="1170" r="3.5" fill="#FEF08A" />
+              </g>
+
+              <path d="M405,1166 L400,1184 L411,1185" fill="none" stroke="#1A110B" stroke-width="3.5" stroke-linecap="round" />
+
+              <path d="M372,1194 Q405,1212 438,1194" fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
+              <polygon points="382,1196 387,1209 393,1197" fill="#F8FAFC" stroke="#1A110B" stroke-width="2" />
+              <polygon points="417,1197 423,1209 428,1196" fill="#F8FAFC" stroke="#1A110B" stroke-width="2" />
+            </g>
+          </g>
+        </g>
+
+        <!-- Foreground Mist & Floating Mystical Fireflies -->
+        <ellipse cx="540" cy="1860" rx="680" ry="130" fill="#050814" opacity="0.9" />
+        <g fill="#06D6A0">
+          <circle class="firefly-1" cx="250" cy="1120" r="5" />
+          <circle class="firefly-2" cx="840" cy="960" r="6" />
+          <circle class="firefly-3" cx="310" cy="780" r="4" />
+        </g>
+      </g>
+      <!-- CAMERA RIG END -->
+
+      <!-- 4. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

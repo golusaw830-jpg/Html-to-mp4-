@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 2 - Scene 3 (9.0s Multi-Stage Zoom & Icons)</title>
+  <style>
+    /* Reset and responsive 9:16 frame (renders at exact 1080x1920 in html_to_mp4 & fits mobile preview) */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #1A0F0A;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* =====================================================================
+       EXACT 9.0s MULTI-STAGE TIMELINE (Matches 14.5s - 23.5s Voiceover)
+       Stage 1 (0.0s - 2.5s / 0% - 28%): Wide view + Counting 1, 2, 3, 4 above heads
+       Stage 2 (2.5s - 6.0s / 28% - 67%): Zoom in on 3 Scholars + Shastra Vidya emblem
+       Stage 3 (6.0s - 9.0s / 67% - 100%): Pan & Zoom to 4th Brother + Practical Wisdom emblem
+       ===================================================================== */
+
+    @keyframes cameraTimeline90s {
+      0% {
+        transform: scale(1) translate(0px, 0px);
+      }
+      24% {
+        transform: scale(1.03) translate(0px, -8px);
+      }
+      34% {
+        transform: scale(1.24) translate(135px, -65px);
+      }
+      62% {
+        transform: scale(1.26) translate(140px, -70px);
+      }
+      74% {
+        transform: scale(1.36) translate(-295px, -85px);
+      }
+      100% {
+        transform: scale(1.38) translate(-305px, -90px);
+      }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 1020px;
+      animation: cameraTimeline90s 11.0s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    /* Stage 1: Sequential Pop-in of 1, 2, 3, 4 Counting Badges (0.0s - 2.8s) */
+    @keyframes countBadge1 {
+      0%, 2% { opacity: 0; transform: scale(0.4) translateY(15px); }
+      7%, 26% { opacity: 1; transform: scale(1.05) translateY(0px); }
+      33%, 100% { opacity: 0; transform: scale(0.7); }
+    }
+    @keyframes countBadge2 {
+      0%, 6% { opacity: 0; transform: scale(0.4) translateY(15px); }
+      11%, 26% { opacity: 1; transform: scale(1.05) translateY(0px); }
+      33%, 100% { opacity: 0; transform: scale(0.7); }
+    }
+    @keyframes countBadge3 {
+      0%, 10% { opacity: 0; transform: scale(0.4) translateY(15px); }
+      15%, 26% { opacity: 1; transform: scale(1.05) translateY(0px); }
+      33%, 100% { opacity: 0; transform: scale(0.7); }
+    }
+    @keyframes countBadge4 {
+      0%, 14% { opacity: 0; transform: scale(0.4) translateY(15px); }
+      19%, 26% { opacity: 1; transform: scale(1.05) translateY(0px); }
+      33%, 100% { opacity: 0; transform: scale(0.7); }
+    }
+
+    .badge-num-1 { transform-origin: 200px 815px; animation: countBadge1 11.0s ease-out forwards; }
+    .badge-num-2 { transform-origin: 410px 815px; animation: countBadge2 11.0s ease-out forwards; }
+    .badge-num-3 { transform-origin: 620px 815px; animation: countBadge3 11.0s ease-out forwards; }
+    .badge-num-4 { transform-origin: 860px 815px; animation: countBadge4 11.0s ease-out forwards; }
+
+    /* Stage 2: Shastra Vidya (Sacred Scriptures & Yantra) Aura above the 3 Scholars (2.5s - 6.0s) */
+    @keyframes shastraEmblemTimeline {
+      0%, 27% {
+        opacity: 0;
+        transform: scale(0.6) translateY(20px);
+      }
+      36% {
+        opacity: 1;
+        transform: scale(1.04) translateY(0px);
+      }
+      61% {
+        opacity: 1;
+        transform: scale(1) translateY(-6px);
+      }
+      68%, 100% {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+    }
+
+    .shastra-vidya-overlay {
+      transform-origin: 410px 725px;
+      animation: shastraEmblemTimeline 11.0s ease-in-out forwards;
+    }
+
+    /* Stage 3: Practical Wisdom (Glowing Lamp of Mind & Insight) above 4th Brother (6.0s - 9.0s) */
+    @keyframes buddhiEmblemTimeline {
+      0%, 66% {
+        opacity: 0;
+        transform: scale(0.6) translateY(20px);
+      }
+      76% {
+        opacity: 1;
+        transform: scale(1.06) translateY(0px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1.02) translateY(-6px);
+      }
+    }
+
+    .practical-wisdom-overlay {
+      transform-origin: 860px 745px;
+      animation: buddhiEmblemTimeline 11.0s ease-in-out forwards;
+    }
+
+    /* Proud breathing/posture of the three learned scholars */
+    @keyframes scholarPride {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .scholar-1 { animation: scholarPride 2.6s ease-in-out infinite; }
+    .scholar-2 { animation: scholarPride 2.8s ease-in-out infinite 0.3s; }
+    .scholar-3 { animation: scholarPride 2.7s ease-in-out infinite 0.6s; }
+
+    /* Calm, observant posture of the 4th brother (Subuddhi) */
+    @keyframes subuddhiCalm {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    .brother-4 { animation: subuddhiCalm 3.1s ease-in-out infinite 0.4s; }
+
+    /* Subtle golden glow around the ancient scriptures & sacred lamp */
+    @keyframes scriptureShimmer {
+      0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.96);
+      }
+      50% {
+        opacity: 0.65;
+        transform: scale(1.04);
+      }
+    }
+
+    .wisdom-aura {
+      transform-origin: 420px 1050px;
+      animation: scriptureShimmer 2.5s ease-in-out infinite;
+    }
+
+    /* Temple flag fluttering in morning breeze */
+    @keyframes flagWave {
+      0%, 100% {
+        transform: skewY(0deg) scaleX(1);
+      }
+      50% {
+        transform: skewY(-5deg) scaleX(1.06);
+      }
+    }
+
+    .temple-flag {
+      transform-origin: 540px 150px;
+      animation: flagWave 1.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Warm Golden Morning Sky of Ancient Ujjain -->
+        <linearGradient id="ujjainSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#EA580C" />
+          <stop offset="35%" stop-color="#F59E0B" />
+          <stop offset="70%" stop-color="#FDE68A" />
+          <stop offset="100%" stop-color="#FEF3C7" />
+        </linearGradient>
+
+        <!-- Sandstone Temple & Gurukul Architecture -->
+        <linearGradient id="sandstoneGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E7A965" />
+          <stop offset="55%" stop-color="#C87D3B" />
+          <stop offset="100%" stop-color="#8C4A19" />
+        </linearGradient>
+
+        <linearGradient id="pillarShadeGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#7C3F14" />
+          <stop offset="35%" stop-color="#D48C46" />
+          <stop offset="70%" stop-color="#B86B28" />
+          <stop offset="100%" stop-color="#5C2B0A" />
+        </linearGradient>
+
+        <linearGradient id="courtyardFloorGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#D99B58" />
+          <stop offset="50%" stop-color="#B86E2E" />
+          <stop offset="100%" stop-color="#783F14" />
+        </linearGradient>
+
+        <!-- Common Skin & Gold Gradients -->
+        <linearGradient id="brahminSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="65%" stop-color="#D4844A" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+
+        <!-- Locked Character Sheet Colors for Episode 2 Four Brothers -->
+        <!-- 1st Scholar: Deep Blue-Slate (#1E3A8A / #3B82F6) -->
+        <linearGradient id="scholar1BlueGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3B82F6" />
+          <stop offset="55%" stop-color="#1E3A8A" />
+          <stop offset="100%" stop-color="#172554" />
+        </linearGradient>
+
+        <!-- 2nd Scholar: Deep Crimson-Maroon (#991B1B / #DC2626) -->
+        <linearGradient id="scholar2RedGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#DC2626" />
+          <stop offset="55%" stop-color="#991B1B" />
+          <stop offset="100%" stop-color="#450A0A" />
+        </linearGradient>
+
+        <!-- 3rd Scholar: Saffron-Pitambara (#D97706 / #FACC15) -->
+        <linearGradient id="scholar3SaffronGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FACC15" />
+          <stop offset="50%" stop-color="#D97706" />
+          <stop offset="100%" stop-color="#78350F" />
+        </linearGradient>
+
+        <!-- 4th Brother (Subuddhi): Simple Olive-Green (#15803D / #4ADE80) & White Dhoti -->
+        <linearGradient id="subuddhiGreenGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4ADE80" />
+          <stop offset="55%" stop-color="#15803D" />
+          <stop offset="100%" stop-color="#052E16" />
+        </linearGradient>
+
+        <linearGradient id="whiteDhotiGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF" />
+          <stop offset="65%" stop-color="#F1F5F9" />
+          <stop offset="100%" stop-color="#CBD5E1" />
+        </linearGradient>
+
+        <!-- Ornate Amar Chitra Katha Border Gradient -->
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <!-- CAMERA RIG START -->
+      <g class="camera-rig">
+        <!-- 1. Radiant Morning Sky of Ujjain -->
+        <rect x="-60" y="-60" width="1200" height="2040" fill="url(#ujjainSkyGrad)" />
+        <circle cx="540" cy="340" r="340" fill="#FFFBEB" opacity="0.52" />
+
+        <!-- 2. ANCIENT UJJAIN TEMPLE SHIKHARAS & GURUKUL ARCHWAY -->
+        <g stroke="#1A110B" stroke-width="5" stroke-linejoin="round">
+          <!-- Central Mahakal / Ujjain Temple Shikhara -->
+          <path d="M380,780 C410,550 460,360 540,220 C620,360 670,550 700,780 Z"
+            fill="url(#sandstoneGrad)" />
+          <path d="M415,650 Q540,625 665,650 M445,530 Q540,510 635,530 M480,410 Q540,395 600,410"
+            fill="none" stroke="#5C2B0A" stroke-width="5" />
+          <circle cx="540" cy="200" r="15" fill="url(#goldCrownGrad)" />
+          <line x1="540" y1="140" x2="540" y2="186" stroke="#1A110B" stroke-width="5" />
+          <polygon class="temple-flag" points="540,142 615,158 540,174" fill="#E63946" />
+
+          <!-- Side Domes -->
+          <path d="M170,830 C195,690 235,600 280,530 C325,600 365,690 390,830 Z" fill="url(#sandstoneGrad)" />
+          <path d="M690,830 C715,690 755,600 800,530 C845,600 885,690 910,830 Z" fill="url(#sandstoneGrad)" />
+        </g>
+
+        <!-- Gurukul Courtyard Floor -->
+        <rect x="-60" y="1340" width="1200" height="640" fill="url(#courtyardFloorGrad)" stroke="#1A110B" stroke-width="5" />
+        <g stroke="#5C2B0A" stroke-width="3" opacity="0.45">
+          <line x1="0" y1="1460" x2="1080" y2="1460" />
+          <line x1="0" y1="1600" x2="1080" y2="1600" />
+          <line x1="280" y1="1340" x2="160" y2="1920" />
+          <line x1="540" y1="1340" x2="540" y2="1920" />
+          <line x1="800" y1="1340" x2="920" y2="1920" />
+        </g>
+
+        <!-- Ornate Top Arch & Carved Pillars -->
+        <g stroke="#1A110B" stroke-width="6" stroke-linejoin="round">
+          <path d="M35,260 L1045,260 L1045,410 Q920,335 820,400 Q680,305 540,385 Q400,305 260,400 Q160,335 35,410 Z"
+            fill="url(#sandstoneGrad)" />
+          <path d="M35,410 Q160,335 260,400 Q400,305 540,385 Q680,305 820,400 Q920,335 1045,410"
+            fill="none" stroke="#FFD166" stroke-width="7" />
+
+          <rect x="30" y="370" width="75" height="1530" fill="url(#pillarShadeGrad)" />
+          <rect x="975" y="370" width="75" height="1530" fill="url(#pillarShadeGrad)" />
+        </g>
+
+        <!-- Golden Glow behind the 3 Learned Scholars -->
+        <ellipse class="wisdom-aura" cx="420" cy="1080" rx="340" ry="180" fill="#FFFBEB" />
+
+        <!-- 3. THE FOUR BRAHMIN FRIENDS (Silent Narrator Scene - No Lip Movement) -->
+
+        <!-- SCHOLAR 1 (Left: Deep Blue-Slate Angavastra - Bone Assembler, holding Palm-Leaf Scripture) -->
+        <g class="scholar-1">
+          <!-- Dhoti -->
+          <path d="M135,1275 L265,1275 L285,1680 L205,1680 L200,1460 L195,1680 L115,1680 Z"
+            fill="url(#scholar1BlueGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <rect x="132" y="1265" width="136" height="22" rx="6" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+
+          <!-- Proud Torso & Blue Angavastra -->
+          <path d="M128,1045 C165,1022 235,1022 272,1045 L265,1270 L135,1270 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <path d="M128,1045 C165,1035 215,1125 250,1270 L135,1270 Z"
+            fill="url(#scholar1BlueGrad)" stroke="#1A110B" stroke-width="4.5" stroke-linejoin="round" />
+          <path d="M140,1048 L235,1268" stroke="#FFD166" stroke-width="5" />
+
+          <!-- Arm holding Sacred Palm-Leaf Granth (Scripture) -->
+          <path d="M265,1065 C285,1115 275,1165 245,1185"
+            fill="none" stroke="url(#brahminSkin)" stroke-width="20" stroke-linecap="round" />
+          <path d="M265,1065 C285,1115 275,1165 245,1185"
+            fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
+          <!-- Palm-Leaf Granth Bundle tied with Red Thread -->
+          <rect x="195" y="1165" width="85" height="32" rx="6" transform="rotate(-12 237 1181)"
+            fill="#FDE68A" stroke="#1A110B" stroke-width="4" />
+          <line x1="237" y1="1162" x2="237" y2="1200" stroke="#E63946" stroke-width="5" />
+
+          <!-- Head with White Sandalwood Tilak & Shikha -->
+          <rect x="182" y="992" width="36" height="45" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+          <path d="M164,905 L236,905 L232,975 C228,1000 210,1012 200,1012 C190,1012 172,1000 168,975 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5" />
+          <path d="M162,932 C160,890 238,890 238,932 C220,910 180,910 162,932 Z" fill="#111827" stroke="#1A110B" stroke-width="4" />
+          <circle cx="174" cy="892" r="15" fill="#111827" stroke="#1A110B" stroke-width="4" />
+          <!-- White Chandan Tilak -->
+          <path d="M196,914 L204,914 L202,940 L198,940 Z" fill="#FFFFFF" />
+          <!-- Proud Eyes & Closed Smirk -->
+          <circle cx="185" cy="954" r="4" fill="#111827" />
+          <circle cx="215" cy="954" r="4" fill="#111827" />
+          <path d="M188,984 Q200,992 212,984" fill="none" stroke="#1A110B" stroke-width="3.5" stroke-linecap="round" />
+        </g>
+
+        <!-- SCHOLAR 2 (Center-Left: Deep Crimson-Maroon - Flesh & Blood Creator, holding Scroll) -->
+        <g class="scholar-2">
+          <!-- Dhoti -->
+          <path d="M345,1275 L475,1275 L495,1680 L415,1680 L410,1460 L405,1680 L325,1680 Z"
+            fill="url(#scholar2RedGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <rect x="342" y="1265" width="136" height="22" rx="6" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+
+          <!-- Proud Torso & Crimson Angavastra -->
+          <path d="M338,1045 C375,1022 445,1022 482,1045 L475,1270 L345,1270 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <path d="M338,1045 C375,1035 425,1125 460,1270 L345,1270 Z"
+            fill="url(#scholar2RedGrad)" stroke="#1A110B" stroke-width="4.5" stroke-linejoin="round" />
+          <path d="M350,1048 L445,1268" stroke="#FFD166" stroke-width="5" />
+          <!-- Rudraksha Mala -->
+          <path d="M378,1040 Q410,1105 442,1040" fill="none" stroke="#78350F" stroke-width="6.5" stroke-dasharray="6 4" />
+
+          <!-- Arm holding Rolled Parchment Scroll -->
+          <path d="M475,1065 C495,1115 485,1165 455,1185"
+            fill="none" stroke="url(#brahminSkin)" stroke-width="20" stroke-linecap="round" />
+          <path d="M475,1065 C495,1115 485,1165 455,1185"
+            fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
+          <rect x="425" y="1145" width="22" height="75" rx="8" transform="rotate(22 436 1182)"
+            fill="#FEF3C7" stroke="#1A110B" stroke-width="4" />
+
+          <!-- Head with Shikha -->
+          <rect x="392" y="992" width="36" height="45" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+          <path d="M374,905 L446,905 L442,975 C438,1000 420,1012 410,1012 C400,1012 382,1000 378,975 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5" />
+          <path d="M372,932 C370,890 448,890 448,932 C430,910 390,910 372,932 Z" fill="#111827" stroke="#1A110B" stroke-width="4" />
+          <circle cx="436" cy="892" r="15" fill="#111827" stroke="#1A110B" stroke-width="4" />
+          <circle cx="410" cy="932" r="4" fill="#E63946" />
+          <circle cx="395" cy="954" r="4" fill="#111827" />
+          <circle cx="425" cy="954" r="4" fill="#111827" />
+          <path d="M398,984 Q410,992 422,984" fill="none" stroke="#1A110B" stroke-width="3.5" stroke-linecap="round" />
+        </g>
+
+        <!-- SCHOLAR 3 (Center-Right: Saffron-Pitambara - Life-Giver, holding Golden Kamandalu & Jata-Joot) -->
+        <g class="scholar-3">
+          <!-- Dhoti -->
+          <path d="M555,1275 L685,1275 L705,1680 L625,1680 L620,1460 L615,1680 L535,1680 Z"
+            fill="url(#scholar3SaffronGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <rect x="552" y="1265" width="136" height="22" rx="6" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+
+          <!-- Proud Torso & Saffron Angavastra -->
+          <path d="M548,1045 C585,1022 655,1022 692,1045 L685,1270 L555,1270 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <path d="M548,1045 C585,1035 635,1125 670,1270 L555,1270 Z"
+            fill="url(#scholar3SaffronGrad)" stroke="#1A110B" stroke-width="4.5" stroke-linejoin="round" />
+          <path d="M560,1048 L655,1268" stroke="#FFFBEB" stroke-width="5" />
+
+          <!-- Arm holding Golden Kamandalu (Sacred Water Pot) -->
+          <path d="M685,1065 C705,1115 695,1165 668,1185"
+            fill="none" stroke="url(#brahminSkin)" stroke-width="20" stroke-linecap="round" />
+          <path d="M685,1065 C705,1115 695,1165 668,1185"
+            fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
+          <ellipse cx="662" cy="1210" rx="22" ry="28" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+          <path d="M648,1186 C648,1168 676,1168 676,1186" fill="none" stroke="#1A110B" stroke-width="4.5" />
+
+          <!-- Head with Ascetic Jata-Joot & Tripundra -->
+          <rect x="602" y="992" width="36" height="45" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+          <path d="M584,905 L656,905 L652,975 C648,1000 630,1012 620,1012 C610,1012 592,1000 588,975 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5" />
+          <path d="M582,932 C580,890 658,890 658,932 C640,910 600,910 582,932 Z" fill="#111827" stroke="#1A110B" stroke-width="4" />
+          <path d="M602,898 C602,872 638,872 638,898 Z" fill="#111827" stroke="#1A110B" stroke-width="4" />
+          <!-- Ash Tripundra -->
+          <path d="M604,920 Q620,924 636,920" fill="none" stroke="#FFFBEB" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="620" cy="930" r="3.5" fill="#E63946" />
+          <circle cx="605" cy="954" r="4" fill="#111827" />
+          <circle cx="635" cy="954" r="4" fill="#111827" />
+          <path d="M608,984 Q620,992 632,984" fill="none" stroke="#1A110B" stroke-width="3.5" stroke-linecap="round" />
+        </g>
+
+        <!-- 4TH BROTHER — SUBUDDHI (Right: Olive-Green Angavastra & White Dhoti, Humble & Wise) -->
+        <g class="brother-4">
+          <!-- Simple White Dhoti -->
+          <path d="M795,1275 L925,1275 L945,1680 L865,1680 L860,1460 L855,1680 L775,1680 Z"
+            fill="url(#whiteDhotiGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <rect x="792" y="1265" width="136" height="20" rx="5" fill="#15803D" stroke="#1A110B" stroke-width="4" />
+
+          <!-- Humble Torso & Olive-Green Angavastra -->
+          <path d="M788,1045 C825,1022 895,1022 932,1045 L925,1270 L795,1270 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <path d="M788,1045 C825,1035 875,1125 910,1270 L795,1270 Z"
+            fill="url(#subuddhiGreenGrad)" stroke="#1A110B" stroke-width="4.5" stroke-linejoin="round" />
+
+          <!-- Arms folded calmly / resting at side without any books -->
+          <path d="M792,1065 C772,1125 785,1175 825,1195"
+            fill="none" stroke="url(#brahminSkin)" stroke-width="20" stroke-linecap="round" />
+          <path d="M792,1065 C772,1125 785,1175 825,1195"
+            fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
+
+          <!-- Head with Calm, Observant Expression -->
+          <rect x="842" y="992" width="36" height="45" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+          <path d="M824,905 L896,905 L892,975 C888,1000 870,1012 860,1012 C850,1012 832,1000 828,975 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5" />
+          <path d="M822,932 C820,890 898,890 898,932 C880,910 840,910 822,932 Z" fill="#111827" stroke="#1A110B" stroke-width="4" />
+          <circle cx="886" cy="892" r="14" fill="#111827" stroke="#1A110B" stroke-width="4" />
+          <!-- Observant Eyes & Serene Closed Smile -->
+          <circle cx="845" cy="954" r="4" fill="#111827" />
+          <circle cx="875" cy="954" r="4" fill="#111827" />
+          <path d="M848,984 Q860,990 872,984" fill="none" stroke="#1A110B" stroke-width="3.5" stroke-linecap="round" />
+        </g>
+
+        <!-- ===================================================================
+             4. STAGE 1 OVERLAY (0.0s - 2.5s): COUNTING BADGES (1, 2, 3, 4) ABOVE HEADS
+             =================================================================== -->
+        <g pointer-events="none">
+          <!-- Number 1 Badge -->
+          <g class="badge-num-1">
+            <circle cx="200" cy="815" r="34" fill="#1E3A8A" stroke="#FFD166" stroke-width="5" />
+            <text x="200" y="828" text-anchor="middle" fill="#FFFBEB" font-size="38" font-weight="900">1</text>
+          </g>
+          <!-- Number 2 Badge -->
+          <g class="badge-num-2">
+            <circle cx="410" cy="815" r="34" fill="#991B1B" stroke="#FFD166" stroke-width="5" />
+            <text x="410" y="828" text-anchor="middle" fill="#FFFBEB" font-size="38" font-weight="900">2</text>
+          </g>
+          <!-- Number 3 Badge -->
+          <g class="badge-num-3">
+            <circle cx="620" cy="815" r="34" fill="#B45309" stroke="#FFD166" stroke-width="5" />
+            <text x="620" y="828" text-anchor="middle" fill="#FFFBEB" font-size="38" font-weight="900">3</text>
+          </g>
+          <!-- Number 4 Badge -->
+          <g class="badge-num-4">
+            <circle cx="860" cy="815" r="34" fill="#15803D" stroke="#FFD166" stroke-width="5" />
+            <text x="860" y="828" text-anchor="middle" fill="#FFFBEB" font-size="38" font-weight="900">4</text>
+          </g>
+        </g>
+
+        <!-- ===================================================================
+             5. STAGE 2 OVERLAY (2.5s - 6.0s): SHASTRA VIDYA ELEMENT ABOVE 3 SCHOLARS
+             =================================================================== -->
+        <g class="shastra-vidya-overlay" pointer-events="none">
+          <!-- Golden Sacred Halo & Connecting Arc over the 3 Scholars -->
+          <path d="M185,840 Q410,650 635,840" fill="none" stroke="#FFD166" stroke-width="5" stroke-dasharray="12 8" />
+          <circle cx="410" cy="725" r="78" fill="#14192E" opacity="0.92" stroke="url(#borderGold)" stroke-width="7" />
+          <circle cx="410" cy="725" r="65" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="8 6" />
+          <!-- Open Sacred Granth (Scripture) & Glowing Om / Yantra Icon -->
+          <path d="M362,732 Q386,718 410,732 Q434,718 458,732 L458,756 Q434,742 410,756 Q386,742 362,756 Z"
+            fill="#FEF3C7" stroke="#1A110B" stroke-width="3.5" stroke-linejoin="round" />
+          <line x1="410" y1="732" x2="410" y2="756" stroke="#B45309" stroke-width="3" />
+          <!-- Radiant Star of Shastra Vidya above the Book -->
+          <polygon points="410,672 416,690 434,696 416,702 410,720 404,702 386,696 404,690"
+            fill="#FACC15" stroke="#1A110B" stroke-width="2" />
+        </g>
+
+        <!-- ===================================================================
+             6. STAGE 3 OVERLAY (6.0s - 9.0s): PRACTICAL WISDOM ELEMENT ABOVE 4TH BROTHER
+             =================================================================== -->
+        <g class="practical-wisdom-overlay" pointer-events="none">
+          <!-- Emerald-Gold Halo & Glowing Lamp of Practical Wisdom (Vivek / Buddhi) -->
+          <circle cx="860" cy="745" r="76" fill="#052E16" opacity="0.92" stroke="url(#borderGold)" stroke-width="7" />
+          <circle cx="860" cy="745" r="63" fill="none" stroke="#4ADE80" stroke-width="2.5" stroke-dasharray="8 6" />
+          <!-- Glowing Mind / Insight Rays -->
+          <g stroke="#FEF08A" stroke-width="3.5" stroke-linecap="round">
+            <line x1="860" y1="690" x2="860" y2="704" />
+            <line x1="825" y1="705" x2="835" y2="715" />
+            <line x1="895" y1="705" x2="885" y2="715" />
+          </g>
+          <!-- Bright Golden Flame & Brass Diya of Practical Wisdom -->
+          <path d="M860,754 C848,736 854,716 860,706 C866,716 872,736 860,754 Z"
+            fill="#FACC15" stroke="#FFFBEB" stroke-width="2" />
+          <path d="M832,756 L888,756 L876,776 L844,776 Z"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3.5" stroke-linejoin="round" />
+        </g>
+      </g>
+      <!-- CAMERA RIG END -->
+
+      <!-- 4. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

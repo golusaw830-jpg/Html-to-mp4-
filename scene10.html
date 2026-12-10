@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 2 - Scene 10 (6.5s Urgent Warning)</title>
+  <style>
+    /* Reset and responsive 9:16 frame (renders at exact 1080x1920 in html_to_mp4 & fits mobile preview) */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #06100D;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* =====================================================================
+       EXACT 6.5s MULTI-STAGE TIMELINE (Matches 63.0s - 69.5s Voiceover)
+       "जैसे ही तीसरा मित्र प्राण फूँकने लगा, चौथा भाई चिल्लाया—रुको! यह शेर है, जीवित होते ही हम सबको मार डालेगा!"
+       - 0.0s - 2.6s (0% - 40%): 3rd Scholar raises Kamandalu toward the lion body
+       - 2.6s - 6.5s (40% - 100%): Camera whips/zooms onto 4th Brother (Subuddhi) shouting in alarm with red danger warning emblem!
+       ===================================================================== */
+
+    @keyframes warningCam65s {
+      0% {
+        transform: scale(1.03) translate(25px, -15px);
+      }
+      35% {
+        transform: scale(1.06) translate(15px, -10px);
+      }
+      50% {
+        transform: scale(1.15) translate(-38px, 18px);
+      }
+      100% {
+        transform: scale(1.18) translate(-44px, 22px);
+      }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 1080px;
+      animation: warningCam65s 8.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 3rd Scholar leaning forward with Kamandalu in Stage 1, then pausing in surprise */
+    @keyframes scholar3Attempt {
+      0% { transform: translate(0px, 0px); }
+      38% { transform: translate(-18px, 8px); }
+      52%, 100% { transform: translate(-8px, 0px); }
+    }
+
+    .scholar-3-attempt {
+      animation: scholar3Attempt 8.9s ease-in-out forwards;
+    }
+
+    /* 4th Brother (Subuddhi) rushing forward & raising both hands in urgent warning! */
+    @keyframes subuddhiUrgentShout {
+      0%, 30% {
+        transform: translate(18px, 6px) rotate(0deg);
+      }
+      45% {
+        transform: translate(0px, -10px) rotate(-1.5deg);
+      }
+      65% {
+        transform: translate(0px, -4px) rotate(1deg);
+      }
+      85%, 100% {
+        transform: translate(0px, -8px) rotate(-0.5deg);
+      }
+    }
+
+    .subuddhi-hero {
+      transform-origin: 730px 1320px;
+      animation: subuddhiUrgentShout 8.9s ease-in-out forwards;
+    }
+
+    /* Raising both arms to stop the 3rd Scholar */
+    @keyframes stopHandsRaise {
+      0%, 28% {
+        transform: rotate(12deg) translateY(18px);
+      }
+      44%, 100% {
+        transform: rotate(-4deg) translateY(-6px);
+      }
+    }
+
+    .stop-arms-group {
+      transform-origin: 730px 1050px;
+      animation: stopHandsRaise 8.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Lip-sync animation ONLY for 4th Brother (Subuddhi) */
+    @keyframes subuddhiShoutMouth {
+      0%, 34% { transform: scaleY(0.25); }
+      42% { transform: scaleY(1.32); }
+      54% { transform: scaleY(0.55); }
+      68% { transform: scaleY(1.38); }
+      82% { transform: scaleY(0.65); }
+      94% { transform: scaleY(1.25); }
+      100% { transform: scaleY(0.35); }
+    }
+
+    .subuddhi-mouth-open {
+      transform-origin: 730px 935px;
+      animation: subuddhiShoutMouth 0.65s ease-in-out infinite;
+    }
+
+    /* Red Danger Warning & Lion Claw Slash Emblem appearing at 2.6s (40%) */
+    @keyframes dangerAlertPop {
+      0%, 36% {
+        opacity: 0;
+        transform: scale(0.5) rotate(-12deg);
+      }
+      48% {
+        opacity: 1;
+        transform: scale(1.08) rotate(0deg);
+      }
+      70% {
+        opacity: 1;
+        transform: scale(0.98) rotate(0deg);
+      }
+      85% {
+        opacity: 1;
+        transform: scale(1.05) rotate(0deg);
+      }
+      100% {
+        opacity: 0.95;
+        transform: scale(1) rotate(0deg);
+      }
+    }
+
+    .danger-warning-emblem {
+      transform-origin: 735px 625px;
+      animation: dangerAlertPop 8.9s ease-out forwards;
+    }
+
+    /* Red Danger Sky Pulse */
+    @keyframes redSkyAlarm {
+      0%, 38%, 100% { opacity: 0; }
+      48%, 78% { opacity: 0.24; }
+    }
+
+    .red-alarm-tint {
+      animation: redSkyAlarm 8.9s ease-in-out forwards;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Deep Mystical Jungle Canopy Sky -->
+        <linearGradient id="jungleSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#051B16" />
+          <stop offset="42%" stop-color="#0D3B2E" />
+          <stop offset="80%" stop-color="#14532D" />
+          <stop offset="100%" stop-color="#062018" />
+        </linearGradient>
+
+        <linearGradient id="treeTrunkDark" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#1C110A" />
+          <stop offset="50%" stop-color="#3E2312" />
+          <stop offset="100%" stop-color="#140B06" />
+        </linearGradient>
+
+        <linearGradient id="clearingGroundGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3F2E1D" />
+          <stop offset="45%" stop-color="#5C4026" />
+          <stop offset="85%" stop-color="#2D1D10" />
+          <stop offset="100%" stop-color="#140C06" />
+        </linearGradient>
+
+        <!-- Lion Body Gradients (Locked Character Sheet) -->
+        <linearGradient id="lionFurGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F59E0B" />
+          <stop offset="50%" stop-color="#D97706" />
+          <stop offset="100%" stop-color="#92400E" />
+        </linearGradient>
+
+        <linearGradient id="lionManeGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#78350F" />
+          <stop offset="55%" stop-color="#451A03" />
+          <stop offset="100%" stop-color="#1C0A00" />
+        </linearGradient>
+
+        <!-- Locked Character Sheet Colors for Episode 2 Four Brothers -->
+        <linearGradient id="brahminSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="65%" stop-color="#D4844A" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+
+        <!-- 1st Scholar: Deep Blue-Slate (#1E3A8A / #3B82F6) -->
+        <linearGradient id="scholar1BlueGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3B82F6" />
+          <stop offset="100%" stop-color="#172554" />
+        </linearGradient>
+
+        <!-- 2nd Scholar: Deep Crimson-Maroon (#991B1B / #DC2626) -->
+        <linearGradient id="scholar2RedGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#DC2626" />
+          <stop offset="100%" stop-color="#450A0A" />
+        </linearGradient>
+
+        <!-- 3rd Scholar: Saffron-Pitambara (#D97706 / #FACC15) -->
+        <linearGradient id="scholar3SaffronGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FACC15" />
+          <stop offset="50%" stop-color="#D97706" />
+          <stop offset="100%" stop-color="#78350F" />
+        </linearGradient>
+
+        <!-- 4th Brother (Subuddhi): Olive-Green (#15803D / #4ADE80) & White Dhoti -->
+        <linearGradient id="subuddhiGreenGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4ADE80" />
+          <stop offset="55%" stop-color="#15803D" />
+          <stop offset="100%" stop-color="#052E16" />
+        </linearGradient>
+
+        <linearGradient id="whiteDhotiGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF" />
+          <stop offset="100%" stop-color="#CBD5E1" />
+        </linearGradient>
+
+        <!-- Ornate Amar Chitra Katha Border Gradient -->
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <!-- CAMERA RIG START -->
+      <g class="camera-rig">
+        <!-- 1. Dense Jungle Backdrop -->
+        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#jungleSkyGrad)" />
+        <rect class="red-alarm-tint" x="-80" y="-80" width="1240" height="2080" fill="#DC2626" />
+
+        <!-- Jungle Tree Trunks & Canopy -->
+        <g stroke="#1A110B" stroke-width="5" stroke-linejoin="round">
+          <path d="M10,1380 L30,240 L125,240 L145,1380 Z" fill="url(#treeTrunkDark)" />
+          <path d="M940,1380 L960,240 L1065,240 L1085,1380 Z" fill="url(#treeTrunkDark)" />
+          <path d="M-80,340 C80,420 260,370 400,290 C540,370 720,370 860,290 C980,360 1080,380 1160,330 L1160,-80 L-80,-80 Z"
+            fill="#022C22" />
+        </g>
+
+        <!-- 2. FOREST CLEARING GROUND -->
+        <path d="M-80,1150 Q540,1080 1160,1150 L1160,2000 L-80,2000 Z"
+          fill="url(#clearingGroundGrad)" stroke="#1A110B" stroke-width="5" />
+
+        <!-- 3. BACKGROUND BROTHERS (1ST, 2ND & 3RD SCHOLARS - SILENT) -->
+        <g>
+          <!-- 1st Scholar (Far Left: Deep Blue-Slate - Silent) -->
+          <g>
+            <path d="M55,1015 C85,995 138,998 162,1025 L172,1340 L45,1340 Z"
+              fill="url(#scholar1BlueGrad)" stroke="#1A110B" stroke-width="4.5" />
+            <rect x="92" y="964" width="30" height="40" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M78,888 L136,888 L132,946 C128,966 114,978 107,978 C100,978 86,966 82,946 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M76,910 C74,875 138,875 138,910 Z" fill="#111827" />
+            <circle cx="88" cy="876" r="13" fill="#111827" />
+            <circle cx="98" cy="932" r="3.6" fill="#111827" />
+            <circle cx="118" cy="932" r="3.6" fill="#111827" />
+            <line x1="98" y1="958" x2="118" y2="958" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- 2nd Scholar (Mid-Left: Deep Crimson-Maroon - Silent) -->
+          <g>
+            <path d="M195,995 C225,975 278,978 302,1005 L312,1320 L185,1320 Z"
+              fill="url(#scholar2RedGrad)" stroke="#1A110B" stroke-width="4.5" />
+            <rect x="232" y="944" width="30" height="40" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M218,868 L276,868 L272,926 C268,946 254,958 247,958 C240,958 226,946 222,926 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M216,890 C214,855 278,855 278,890 Z" fill="#111827" />
+            <circle cx="266" cy="856" r="13" fill="#111827" />
+            <circle cx="238" cy="912" r="3.6" fill="#111827" />
+            <circle cx="258" cy="912" r="3.6" fill="#111827" />
+            <line x1="238" y1="938" x2="258" y2="938" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- 3rd Scholar (Center: Saffron-Pitambara + Jata-Joot - About to sprinkle water from Kamandalu, Silent) -->
+          <g class="scholar-3-attempt">
+            <path d="M355,985 C388,962 452,965 478,995 L492,1340 L345,1340 Z"
+              fill="url(#scholar3SaffronGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+            <path d="M372,990 L455,1215" stroke="#FFFBEB" stroke-width="5" />
+            <!-- Arm Extending Kamandalu toward the Lion -->
+            <path d="M365,1015 C325,1065 295,1105 265,1135"
+              fill="none" stroke="url(#brahminSkin)" stroke-width="22" stroke-linecap="round" />
+            <path d="M365,1015 C325,1065 295,1105 265,1135"
+              fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
+            <!-- Golden Kamandalu -->
+            <ellipse cx="255" cy="1165" rx="24" ry="30" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+            <circle cx="235" cy="1142" r="10" fill="#FEF08A" opacity="0.9" />
+
+            <!-- Head turning right in annoyance at Subuddhi's shout (Silent) -->
+            <rect x="400" y="932" width="34" height="44" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M386,850 L450,850 L446,912 C442,934 426,946 418,946 C410,946 394,934 390,912 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M384,874 C382,836 452,836 452,874 Z" fill="#111827" />
+            <path d="M402,844 C402,820 432,820 432,844 Z" fill="#111827" />
+            <circle cx="412" cy="898" r="4" fill="#111827" />
+            <circle cx="434" cy="898" r="4" fill="#111827" />
+            <line x1="410" y1="926" x2="432" y2="926" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- 4. MASSIVE FORMED GOLDEN LION LYING LIFELESS IN LEFT FOREGROUND -->
+        <g transform="translate(-80, 45) scale(0.92)">
+          <ellipse cx="460" cy="1575" rx="310" ry="48" fill="#140C06" opacity="0.7" />
+          <!-- Muscular Golden Torso -->
+          <path d="M235,1425 C275,1365 465,1355 575,1395 C615,1435 605,1525 555,1552 L295,1552 C240,1535 215,1475 235,1425 Z"
+            fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="6.5" stroke-linejoin="round" />
+          <!-- Forelegs -->
+          <path d="M515,1475 L675,1535 C698,1542 698,1565 672,1568 L505,1555 Z"
+            fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="6" />
+          <!-- Dark Brown Mane -->
+          <path d="M515,1375 C545,1315 645,1310 685,1365 C715,1415 695,1495 635,1525 C575,1545 515,1495 505,1435 Z"
+            fill="url(#lionManeGrad)" stroke="#1A110B" stroke-width="6.5" />
+          <!-- Lion Head (Still Eyes Closed) -->
+          <g transform="translate(645, 1418)">
+            <circle cx="-18" cy="-42" r="18" fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="5" />
+            <circle cx="32" cy="-38" r="18" fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="5" />
+            <path d="M-32,-28 C-12,-55 48,-52 68,-25 L92,5 C95,28 75,44 45,45 L-18,38 C-42,22 -42,-8 -32,-28 Z"
+              fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="6" />
+            <path d="M8,-14 Q24,-4 40,-14" fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+            <polygon points="74,-4 92,4 78,16" fill="#1A110B" />
+          </g>
+        </g>
+
+        <!-- 5. FOREGROUND SPEAKER: 4TH BROTHER — SUBUDDHI (OLIVE-GREEN ANGAVASTRA) SHOUTING IN ALARM -->
+        <g class="subuddhi-hero">
+          <!-- White Dhoti -->
+          <path d="M645,1355 L815,1355 L845,1820 L745,1820 L730,1545 L705,1820 L605,1820 Z"
+            fill="url(#whiteDhotiGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <rect x="640" y="1342" width="180" height="28" rx="7"
+            fill="#15803D" stroke="#1A110B" stroke-width="5" />
+
+          <!-- Urgent Leaning Torso -->
+          <path d="M625,1025 C680,992 790,992 845,1028 L815,1350 L645,1350 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+
+          <!-- Olive-Green Angavastra -->
+          <path d="M625,1025 C680,1012 745,1115 795,1350 L645,1350 Z"
+            fill="url(#subuddhiGreenGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+
+          <!-- BOTH ARMS RAISED WITH OPEN "STOP!" HANDS ("रुको! यह शेर है, हम सबको मार डालेगा!") -->
+          <g class="stop-arms-group">
+            <!-- Left Arm Reaching Toward 3rd Scholar -->
+            <path d="M632,1045 C575,995 535,955 505,915"
+              fill="none" stroke="url(#brahminSkin)" stroke-width="30" stroke-linecap="round" />
+            <path d="M632,1045 C575,995 535,955 505,915"
+              fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+            <!-- Open "Stop" Palm Left -->
+            <path d="M505,915 C482,888 465,895 462,912 C460,928 478,942 505,936 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" stroke-linejoin="round" />
+
+            <!-- Right Arm Raised in Urgent Warning -->
+            <path d="M838,1045 C885,995 915,955 935,915"
+              fill="none" stroke="url(#brahminSkin)" stroke-width="30" stroke-linecap="round" />
+            <path d="M838,1045 C885,995 915,955 935,915"
+              fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+            <!-- Open "Stop" Palm Right -->
+            <path d="M935,915 C958,888 975,895 978,912 C980,928 962,942 935,936 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" stroke-linejoin="round" />
+          </g>
+
+          <!-- 4TH BROTHER'S HEAD (Wide-Eyed Alarm, Shouting Mouth) -->
+          <g>
+            <rect x="706" y="955" width="48" height="58" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5" />
+            <path d="M676,832 L788,832 L784,925 C780,964 752,984 732,984 C712,984 684,964 680,925 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+            <path d="M672,868 C668,806 792,806 792,868 C768,838 698,838 672,868 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="5" />
+            <circle cx="776" cy="816" r="21" fill="#111827" stroke="#1A110B" stroke-width="5" />
+
+            <!-- Alarmed Eyebrows -->
+            <path d="M694,884 Q712,870 726,886" fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round" />
+            <path d="M738,886 Q752,870 770,884" fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round" />
+
+            <!-- Wide Alarmed Eyes looking at 3rd Scholar -->
+            <ellipse cx="712" cy="902" rx="12" ry="7.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="708" cy="902" r="4.5" fill="#111827" />
+            <ellipse cx="754" cy="902" rx="12" ry="7.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="750" cy="902" r="4.5" fill="#111827" />
+
+            <path d="M732,898 L728,926 L738,928" fill="none" stroke="#8C4A19" stroke-width="4" stroke-linecap="round" />
+
+            <!-- Shouting Mouth (ONLY 4th Brother speaks in Scene 10!) -->
+            <g>
+              <ellipse class="subuddhi-mouth-open" cx="732" cy="952" rx="15" ry="10"
+                fill="#450A0A" stroke="#1A110B" stroke-width="2.5" />
+              <path d="M716,949 Q732,943 748,949" fill="none" stroke="#1A110B" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+          </g>
+        </g>
+
+        <!-- 6. RED DANGER WARNING & LION CLAW SLASH EMBLEM (2.6s - 6.5s) -->
+        <g class="danger-warning-emblem" pointer-events="none">
+          <circle cx="735" cy="625" r="88" fill="#450A0A" opacity="0.92" stroke="#EF4444" stroke-width="8" />
+          <circle cx="735" cy="625" r="74" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="10 6" />
+          <!-- Lion Claw Slash Marks + Danger Exclamation inside Emblem -->
+          <path d="M695,585 Q725,625 710,665 M722,578 Q752,625 737,672 M748,585 Q778,625 763,665"
+            fill="none" stroke="#EF4444" stroke-width="9" stroke-linecap="round" />
+          <path d="M700,588 Q728,625 714,662 M726,582 Q754,625 740,668 M752,588 Q780,625 766,662"
+            fill="none" stroke="#FEF08A" stroke-width="3.5" stroke-linecap="round" />
+        </g>
+      </g>
+      <!-- CAMERA RIG END -->
+
+      <!-- 7. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

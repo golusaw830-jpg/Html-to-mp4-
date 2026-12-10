@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 2 - Scene 11 (5.5s Arrogant Mockery)</title>
+  <style>
+    /* Reset and responsive 9:16 frame (renders at exact 1080x1920 in html_to_mp4 & fits mobile preview) */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #06100D;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* =====================================================================
+       EXACT 5.5s MULTI-STAGE TIMELINE (Matches 69.5s - 75.0s Voiceover)
+       "तीनों ने उसका मज़ाक उड़ाया—तू मूर्ख है! हमारी दिव्य विद्या को व्यर्थ मत कर!"
+       - 0.0s - 3.2s (0% - 58%): Zoom in on 3rd Scholar dismissing Subuddhi arrogantly while 1st & 2nd smirk
+       - 3.2s - 5.5s (58% - 100%): Camera pans slightly toward Subuddhi glancing up at the tall tree on the right
+       ===================================================================== */
+
+    @keyframes mockeryCam55s {
+      0% {
+        transform: scale(1.04) translate(25px, 12px);
+      }
+      55% {
+        transform: scale(1.12) translate(38px, 22px);
+      }
+      100% {
+        transform: scale(1.06) translate(-24px, 8px);
+      }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 1080px;
+      animation: mockeryCam55s 5.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 3rd Scholar's arrogant dismissal & scoffing posture */
+    @keyframes scholar3Mockery {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      35% {
+        transform: translateY(-8px) rotate(-1.2deg);
+      }
+      70% {
+        transform: translateY(-3px) rotate(0.6deg);
+      }
+    }
+
+    .scholar-3-hero {
+      transform-origin: 420px 1320px;
+      animation: scholar3Mockery 2.2s ease-in-out infinite;
+    }
+
+    /* Dismissive wave of the hand toward Subuddhi */
+    @keyframes dismissiveWave {
+      0%, 100% {
+        transform: rotate(0deg) translate(0px, 0px);
+      }
+      45% {
+        transform: rotate(-12deg) translate(14px, -10px);
+      }
+    }
+
+    .dismiss-arm {
+      transform-origin: 495px 1045px;
+      animation: dismissiveWave 1.4s ease-in-out infinite;
+    }
+
+    /* Lip-sync animation ONLY for 3rd Scholar ("तू मूर्ख है! हमारी दिव्य विद्या को व्यर्थ मत कर!") */
+    @keyframes scholarTalk {
+      0%, 100% { transform: scaleY(0.35); }
+      20% { transform: scaleY(1.24); }
+      45% { transform: scaleY(0.5); }
+      70% { transform: scaleY(1.3); }
+      88% { transform: scaleY(0.42); }
+    }
+
+    .scholar3-mouth-open {
+      transform-origin: 405px 948px;
+      animation: scholarTalk 0.42s ease-in-out infinite;
+    }
+
+    /* 1st & 2nd Scholars scoffing/chuckling silently in background */
+    @keyframes silentChuckle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .mocking-peers {
+      animation: silentChuckle 1.8s ease-in-out infinite;
+    }
+
+    /* Subuddhi stepping back & glancing up at the tall tree on the right (3.2s - 5.5s) */
+    @keyframes subuddhiLookTree {
+      0%, 50% {
+        transform: translate(0px, 0px);
+      }
+      100% {
+        transform: translate(16px, -6px);
+      }
+    }
+
+    .subuddhi-reaction {
+      animation: subuddhiLookTree 5.6s ease-out forwards;
+    }
+
+    /* Subtle glint on the tall tree branch on the right (foreshadowing Scene 12 climb) */
+    @keyframes treeEscapeHint {
+      0%, 55% { opacity: 0; transform: scale(0.7); }
+      75%, 100% { opacity: 0.9; transform: scale(1.05); }
+    }
+
+    .escape-branch-hint {
+      transform-origin: 965px 680px;
+      animation: treeEscapeHint 5.6s ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Deep Mystical Jungle Canopy Sky -->
+        <linearGradient id="jungleSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#051B16" />
+          <stop offset="42%" stop-color="#0D3B2E" />
+          <stop offset="80%" stop-color="#14532D" />
+          <stop offset="100%" stop-color="#062018" />
+        </linearGradient>
+
+        <linearGradient id="treeTrunkDark" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#1C110A" />
+          <stop offset="50%" stop-color="#3E2312" />
+          <stop offset="100%" stop-color="#140B06" />
+        </linearGradient>
+
+        <linearGradient id="clearingGroundGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3F2E1D" />
+          <stop offset="45%" stop-color="#5C4026" />
+          <stop offset="85%" stop-color="#2D1D10" />
+          <stop offset="100%" stop-color="#140C06" />
+        </linearGradient>
+
+        <!-- Locked Character Sheet Colors for Episode 2 Four Brothers -->
+        <linearGradient id="brahminSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="65%" stop-color="#D4844A" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+
+        <!-- 1st Scholar: Deep Blue-Slate (#1E3A8A / #3B82F6) -->
+        <linearGradient id="scholar1BlueGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3B82F6" />
+          <stop offset="100%" stop-color="#172554" />
+        </linearGradient>
+
+        <!-- 2nd Scholar: Deep Crimson-Maroon (#991B1B / #DC2626) -->
+        <linearGradient id="scholar2RedGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#DC2626" />
+          <stop offset="100%" stop-color="#450A0A" />
+        </linearGradient>
+
+        <!-- 3rd Scholar: Saffron-Pitambara (#D97706 / #FACC15) -->
+        <linearGradient id="scholar3SaffronGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FACC15" />
+          <stop offset="50%" stop-color="#D97706" />
+          <stop offset="100%" stop-color="#78350F" />
+        </linearGradient>
+
+        <!-- 4th Brother (Subuddhi): Olive-Green (#15803D / #4ADE80) & White Dhoti -->
+        <linearGradient id="subuddhiGreenGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4ADE80" />
+          <stop offset="55%" stop-color="#15803D" />
+          <stop offset="100%" stop-color="#052E16" />
+        </linearGradient>
+
+        <linearGradient id="whiteDhotiGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF" />
+          <stop offset="100%" stop-color="#CBD5E1" />
+        </linearGradient>
+
+        <!-- Ornate Amar Chitra Katha Border Gradient -->
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <!-- CAMERA RIG START -->
+      <g class="camera-rig">
+        <!-- 1. Dense Jungle Backdrop -->
+        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#jungleSkyGrad)" />
+
+        <!-- Jungle Tree Trunks & Climbable High Tree on Right -->
+        <g stroke="#1A110B" stroke-width="5" stroke-linejoin="round">
+          <path d="M10,1380 L30,240 L125,240 L145,1380 Z" fill="url(#treeTrunkDark)" />
+          <!-- Tall Climbable Tree on Right with Strong Horizontal Branch at y=680 -->
+          <path d="M920,1480 L940,220 L1055,220 L1075,1480 Z" fill="url(#treeTrunkDark)" />
+          <path d="M945,695 Q845,675 765,715 Q845,725 945,735 Z" fill="url(#treeTrunkDark)" />
+          <!-- Top Canopy -->
+          <path d="M-80,340 C80,420 260,370 400,290 C540,370 720,370 860,290 C980,360 1080,380 1160,330 L1160,-80 L-80,-80 Z"
+            fill="#022C22" />
+        </g>
+
+        <!-- Foreshadowing Upward Arrow Hint toward the Tall Tree Branch (3.2s - 5.5s) -->
+        <g class="escape-branch-hint" pointer-events="none">
+          <path d="M885,840 Q915,775 905,725" fill="none" stroke="#4ADE80" stroke-width="6" stroke-dasharray="12 8" stroke-linecap="round" />
+          <polygon points="905,705 890,732 905,725 920,732" fill="#4ADE80" stroke="#1A110B" stroke-width="2.5" />
+        </g>
+
+        <!-- 2. FOREST CLEARING GROUND -->
+        <path d="M-80,1150 Q540,1080 1160,1150 L1160,2000 L-80,2000 Z"
+          fill="url(#clearingGroundGrad)" stroke="#1A110B" stroke-width="5" />
+
+        <!-- 3. 1ST & 2ND SCHOLARS SCOFFING & CHUCKLING SILENTLY ON LEFT -->
+        <g class="mocking-peers">
+          <!-- 1st Scholar (Far Left: Deep Blue-Slate - Smirking with arms crossed, Silent) -->
+          <g>
+            <path d="M55,1015 C88,992 148,995 174,1025 L186,1440 L45,1440 Z"
+              fill="url(#scholar1BlueGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+            <path d="M72,1020 L152,1245" stroke="#FFD166" stroke-width="5" />
+            <!-- Arms Crossed Smugly -->
+            <path d="M68,1085 Q115,1115 162,1085" fill="none" stroke="url(#brahminSkin)" stroke-width="20" stroke-linecap="round" />
+            <path d="M68,1085 Q115,1115 162,1085" fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
+            <!-- Head -->
+            <rect x="98" y="962" width="32" height="42" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M84,882 L146,882 L142,944 C138,966 122,978 115,978 C108,978 92,966 88,944 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M82,906 C80,868 148,868 148,906 Z" fill="#111827" />
+            <circle cx="94" cy="870" r="14" fill="#111827" />
+            <!-- Mocking Eyes & Closed Smirk -->
+            <circle cx="106" cy="928" r="3.8" fill="#111827" />
+            <circle cx="128" cy="928" r="3.8" fill="#111827" />
+            <path d="M104,954 Q118,966 132,952" fill="none" stroke="#1A110B" stroke-width="3.5" stroke-linecap="round" />
+          </g>
+
+          <!-- 2nd Scholar (Mid-Left: Deep Crimson-Maroon - Laughing silently with hand on hip) -->
+          <g>
+            <path d="M190,995 C222,972 282,975 308,1005 L320,1440 L180,1440 Z"
+              fill="url(#scholar2RedGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+            <path d="M208,1000 L288,1225" stroke="#FFD166" stroke-width="5" />
+            <rect x="232" y="942" width="32" height="42" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M218,862 L280,862 L276,924 C272,946 256,958 249,958 C242,958 226,946 222,924 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M216,886 C214,848 282,848 282,886 Z" fill="#111827" />
+            <circle cx="268" cy="850" r="14" fill="#111827" />
+            <circle cx="240" cy="908" r="3.8" fill="#111827" />
+            <circle cx="262" cy="908" r="3.8" fill="#111827" />
+            <path d="M238,934 Q252,946 266,932" fill="none" stroke="#1A110B" stroke-width="3.5" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- 4. FOREGROUND SPEAKER: 3RD SCHOLAR (SAFFRON-PITAMBARA) ARROGANTLY MOCKING SUBUDDHI -->
+        <g class="scholar-3-hero">
+          <!-- Saffron-Pitambara Dhoti -->
+          <path d="M325,1345 L495,1345 L525,1800 L425,1800 L410,1535 L385,1800 L285,1800 Z"
+            fill="url(#scholar3SaffronGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <rect x="320" y="1332" width="180" height="28" rx="7"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+
+          <!-- Broad Arrogant Torso -->
+          <path d="M305,1025 C360,992 470,992 525,1028 L495,1340 L325,1340 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+
+          <!-- Draped Saffron-Pitambara Angavastra -->
+          <path d="M305,1025 C360,1012 425,1115 475,1340 L325,1340 Z"
+            fill="url(#scholar3SaffronGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <path d="M322,1028 L455,1338" stroke="#FFFBEB" stroke-width="6" />
+
+          <!-- Rudraksha Malas & Janeu -->
+          <path d="M365,1012 Q435,1195 485,1325" fill="none" stroke="#FFFBEB" stroke-width="5.5" />
+          <path d="M375,1015 Q425,1115 475,1015" fill="none" stroke="#78350F" stroke-width="8.5" stroke-dasharray="7 5" />
+
+          <!-- Left Hand Holding Golden Kamandalu at Hip -->
+          <path d="M315,1040 C275,1105 265,1185 295,1255"
+            fill="none" stroke="url(#brahminSkin)" stroke-width="28" stroke-linecap="round" />
+          <path d="M315,1040 C275,1105 265,1185 295,1255"
+            fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+          <ellipse cx="292" cy="1282" rx="26" ry="32" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4.5" />
+
+          <!-- Right Arm Waving Dismissively at Subuddhi ("तू मूर्ख है! हमारी दिव्य विद्या को व्यर्थ मत कर!") -->
+          <g class="dismiss-arm">
+            <path d="M512,1045 C565,1075 615,1065 658,1035"
+              fill="none" stroke="url(#brahminSkin)" stroke-width="30" stroke-linecap="round" />
+            <path d="M512,1045 C565,1075 615,1065 658,1035"
+              fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+            <!-- Dismissive Hand Flick -->
+            <path d="M658,1035 C682,1015 705,1022 712,1038 C700,1054 675,1058 655,1050 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" stroke-linejoin="round" />
+          </g>
+
+          <!-- 3RD SCHOLAR'S HEAD (Arrogant, Mocking, Talking Mouth) -->
+          <g>
+            <rect x="392" y="955" width="48" height="58" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5" />
+            <!-- Flowing Ascetic Locks -->
+            <path d="M358,865 C335,922 340,992 365,1032 L380,975 Z" fill="#111827" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M478,865 C501,922 496,992 471,1032 L456,975 Z" fill="#111827" stroke="#1A110B" stroke-width="4.5" />
+
+            <path d="M362,832 L474,832 L470,925 C466,964 438,984 418,984 C398,984 370,964 366,925 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+            <path d="M358,868 C354,806 478,806 478,868 C454,838 384,838 358,868 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="5" />
+            <path d="M390,822 C390,778 446,778 446,822 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="5" />
+
+            <!-- Ash Tripundra & Crimson Dot -->
+            <path d="M396,854 Q418,858 440,854 M399,862 Q418,866 437,862"
+              fill="none" stroke="#FFFBEB" stroke-width="3" stroke-linecap="round" />
+            <circle cx="418" cy="872" r="4.5" fill="#E63946" />
+
+            <!-- Arrogant Raised Eyebrows -->
+            <path d="M380,884 Q400,874 414,888" fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round" />
+            <path d="M432,888 Q446,874 466,884" fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round" />
+            <ellipse cx="398" cy="904" rx="11.5" ry="6.8" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="402" cy="904" r="4.4" fill="#111827" />
+            <ellipse cx="446" cy="904" rx="11.5" ry="6.8" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="450" cy="904" r="4.4" fill="#111827" />
+            <path d="M422,900 L418,928 L428,930" fill="none" stroke="#8C4A19" stroke-width="4" stroke-linecap="round" />
+
+            <!-- Speaking Mouth (ONLY 3rd Scholar speaks in Scene 11!) -->
+            <g>
+              <ellipse class="scholar3-mouth-open" cx="422" cy="952" rx="14" ry="8.5"
+                fill="#450A0A" stroke="#1A110B" stroke-width="2.5" />
+              <path d="M407,950 Q422,945 437,950" fill="none" stroke="#1A110B" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+          </g>
+        </g>
+
+        <!-- 5. 4TH BROTHER — SUBUDDHI ON RIGHT (SILENT, STEPPING BACK & LOOKING UP AT THE TALL TREE) -->
+        <g class="subuddhi-reaction">
+          <!-- White Dhoti -->
+          <path d="M745,1345 L895,1345 L918,1760 L835,1760 L820,1525 L798,1760 L715,1760 Z"
+            fill="url(#whiteDhotiGrad)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+          <rect x="742" y="1332" width="156" height="24" rx="6" fill="#15803D" stroke="#1A110B" stroke-width="4.5" />
+
+          <!-- Torso & Olive-Green Angavastra -->
+          <path d="M735,1035 C782,1005 868,1005 915,1035 L895,1340 L745,1340 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+          <path d="M735,1035 C782,1022 835,1115 878,1340 L745,1340 Z"
+            fill="url(#subuddhiGreenGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+
+          <!-- Head looking upward-right toward the Tall Tree Branch (Silent) -->
+          <rect x="802" y="972" width="42" height="52" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+          <path d="M778,865 L874,865 L870,948 C866,982 842,1000 826,1000 C810,1000 786,982 782,948 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5" />
+          <path d="M774,896 C770,842 878,842 878,896 C856,870 796,870 774,896 Z"
+            fill="#111827" stroke="#1A110B" stroke-width="4.5" />
+          <circle cx="864" cy="852" r="18" fill="#111827" stroke="#1A110B" stroke-width="4.5" />
+          <!-- Eyes glancing up-right toward the Tall Tree -->
+          <ellipse cx="810" cy="925" rx="10" ry="6.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+          <circle cx="814" cy="923" r="4" fill="#111827" />
+          <ellipse cx="848" cy="925" rx="10" ry="6.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+          <circle cx="852" cy="923" r="4" fill="#111827" />
+          <!-- Silent Determined Closed Lips -->
+          <line x1="812" y1="968" x2="842" y2="968" stroke="#1A110B" stroke-width="3.5" stroke-linecap="round" />
+        </g>
+      </g>
+      <!-- CAMERA RIG END -->
+
+      <!-- 6. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

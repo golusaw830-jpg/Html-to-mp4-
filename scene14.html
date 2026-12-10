@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 2 - Scene 14 (6.5s Lion Attack)</title>
+  <style>
+    /* Reset and responsive 9:16 frame (renders at exact 1080x1920 in html_to_mp4 & fits mobile preview) */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #06100D;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* =====================================================================
+       EXACT 6.5s MULTI-STAGE TIMELINE (Matches 86.5s - 93.0s Voiceover)
+       "भूखे शेर ने पलक झपकते ही तीनों विद्वानों पर हमला कर दिया और उन्हें अपना शिकार बना लिया!"
+       - 0.0s - 2.5s (0% - 38%): Wide clearing framing the snarling lion & 3 scholars in terror
+       - 2.5s - 6.5s (38% - 100%): Dynamic lunge & impact zoom with crimson danger flash, while 4th brother watches safely from high branch!
+       ===================================================================== */
+
+    @keyframes attackImpactCam65s {
+      0% {
+        transform: scale(1.02) translate(0px, 0px);
+      }
+      35% {
+        transform: scale(1.06) translate(12px, -10px);
+      }
+      44% {
+        transform: scale(1.15) translate(24px, -22px);
+      }
+      49% {
+        transform: scale(1.16) translate(14px, -30px);
+      }
+      54% {
+        transform: scale(1.15) translate(22px, -18px);
+      }
+      100% {
+        transform: scale(1.13) translate(16px, -14px);
+      }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 1240px;
+      animation: attackImpactCam65s 6.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Crimson predator danger flash during the strike */
+    @keyframes crimsonPredatorFlash {
+      0%, 34%, 64%, 100% { opacity: 0; }
+      44%, 54% { opacity: 0.34; }
+    }
+
+    .crimson-strike-tint {
+      animation: crimsonPredatorFlash 6.5s ease-out forwards;
+    }
+
+    /* Hungry Lion lunging leftward toward the three scholars (bounded inside frame) */
+    @keyframes lionPounceAction {
+      0% {
+        transform: translate(0px, 0px) scale(1);
+      }
+      32% {
+        transform: translate(16px, 8px) scale(1.02);
+      }
+      48% {
+        transform: translate(-65px, -32px) scale(1.08);
+      }
+      74% {
+        transform: translate(-80px, -18px) scale(1.05);
+      }
+      100% {
+        transform: translate(-72px, -12px) scale(1.04);
+      }
+    }
+
+    .lion-pounce-group {
+      transform-origin: 680px 1420px;
+      animation: lionPounceAction 6.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Locked local-coordinate jaw animation (pivots strictly at the lion's jaw hinge -45, 22) */
+    @keyframes snarlJawLocal {
+      0%, 100% {
+        transform: rotate(0deg);
+      }
+      50% {
+        transform: rotate(-16deg);
+      }
+    }
+
+    .lion-snarl-jaw {
+      transform-origin: -45px 22px;
+      animation: snarlJawLocal 0.55s ease-in-out infinite;
+    }
+
+    /* Dynamic claw slash arcs during the attack */
+    @keyframes clawSlashSweep {
+      0%, 36% {
+        opacity: 0;
+        transform: scale(0.6);
+      }
+      48% {
+        opacity: 1;
+        transform: scale(1.08);
+      }
+      75%, 100% {
+        opacity: 0.45;
+        transform: scale(1);
+      }
+    }
+
+    .claw-slash-fx {
+      transform-origin: 390px 1180px;
+      animation: clawSlashSweep 6.5s ease-out forwards;
+    }
+
+    /* Three scholars recoiling in terror (Silent Narrator Scene - No Lip Movement) */
+    @keyframes scholarTerrorRecoil {
+      0%, 35% {
+        transform: translate(0px, 0px) rotate(0deg);
+      }
+      48% {
+        transform: translate(-14px, -10px) rotate(-3deg);
+      }
+      75%, 100% {
+        transform: translate(-10px, 14px) rotate(-5deg);
+      }
+    }
+
+    .scholars-flee-group {
+      transform-origin: 320px 1240px;
+      animation: scholarTerrorRecoil 6.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Subuddhi safely perched high up on the right tree branch (Silent) */
+    @keyframes subuddhiSafeWatch {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .subuddhi-perched {
+      animation: subuddhiSafeWatch 2.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Deep Mystical Jungle Canopy Sky -->
+        <linearGradient id="jungleSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#051B16" />
+          <stop offset="42%" stop-color="#0D3B2E" />
+          <stop offset="80%" stop-color="#14532D" />
+          <stop offset="100%" stop-color="#062018" />
+        </linearGradient>
+
+        <linearGradient id="treeTrunkDark" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#1C110A" />
+          <stop offset="50%" stop-color="#3E2312" />
+          <stop offset="100%" stop-color="#140B06" />
+        </linearGradient>
+
+        <linearGradient id="clearingGroundGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3F2E1D" />
+          <stop offset="45%" stop-color="#5C4026" />
+          <stop offset="85%" stop-color="#2D1D10" />
+          <stop offset="100%" stop-color="#140C06" />
+        </linearGradient>
+
+        <!-- Lion Body & Mane Gradients (Locked Character Sheet #D97706 / #92400E) -->
+        <linearGradient id="lionFurGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FBBF24" />
+          <stop offset="50%" stop-color="#D97706" />
+          <stop offset="100%" stop-color="#92400E" />
+        </linearGradient>
+
+        <linearGradient id="lionManeGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#78350F" />
+          <stop offset="55%" stop-color="#451A03" />
+          <stop offset="100%" stop-color="#1C0A00" />
+        </linearGradient>
+
+        <!-- Locked Character Sheet Colors for Episode 2 Four Brothers -->
+        <linearGradient id="brahminSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="65%" stop-color="#D4844A" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+
+        <!-- 1st Scholar: Deep Blue-Slate (#1E3A8A / #3B82F6) -->
+        <linearGradient id="scholar1BlueGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3B82F6" />
+          <stop offset="100%" stop-color="#172554" />
+        </linearGradient>
+
+        <!-- 2nd Scholar: Deep Crimson-Maroon (#991B1B / #DC2626) -->
+        <linearGradient id="scholar2RedGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#DC2626" />
+          <stop offset="100%" stop-color="#450A0A" />
+        </linearGradient>
+
+        <!-- 3rd Scholar: Saffron-Pitambara (#D97706 / #FACC15) -->
+        <linearGradient id="scholar3SaffronGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FACC15" />
+          <stop offset="50%" stop-color="#D97706" />
+          <stop offset="100%" stop-color="#78350F" />
+        </linearGradient>
+
+        <!-- 4th Brother (Subuddhi): Olive-Green (#15803D / #4ADE80) -->
+        <linearGradient id="subuddhiGreenGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4ADE80" />
+          <stop offset="55%" stop-color="#15803D" />
+          <stop offset="100%" stop-color="#052E16" />
+        </linearGradient>
+
+        <!-- Ornate Amar Chitra Katha Border Gradient -->
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <!-- CAMERA RIG START -->
+      <g class="camera-rig">
+        <!-- 1. Dense Jungle Backdrop -->
+        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#jungleSkyGrad)" />
+        <rect class="crimson-strike-tint" x="-80" y="-80" width="1240" height="2080" fill="#DC2626" />
+
+        <!-- 2. TALL JUNGLE TREE ON UPPER RIGHT WITH SUBUDDHI SAFELY PERCHED ON HIGH BRANCH -->
+        <g stroke="#1A110B" stroke-width="5" stroke-linejoin="round">
+          <path d="M865,1480 C875,1120 885,760 875,240 L995,240 C1005,760 995,1120 1005,1480 Z"
+            fill="url(#treeTrunkDark)" />
+          <path d="M875,615 C785,605 695,610 625,632 C690,652 785,652 875,662 Z"
+            fill="url(#treeTrunkDark)" />
+          <path d="M595,615 C585,555 660,525 745,545 C825,525 910,555 900,615 C850,638 660,638 595,615 Z"
+            fill="#065F46" />
+          <path d="M10,1380 L30,240 L125,240 L145,1380 Z" fill="url(#treeTrunkDark)" />
+          <path d="M-80,340 C80,420 260,370 400,290 C540,370 720,370 860,290 C980,360 1080,380 1160,330 L1160,-80 L-80,-80 Z"
+            fill="#022C22" />
+        </g>
+
+        <!-- 4th Brother — Subuddhi Safely Perched on High Branch (Silent) -->
+        <g class="subuddhi-perched">
+          <path d="M725,565 C755,552 805,555 825,575 L832,625 L718,625 Z"
+            fill="url(#subuddhiGreenGrad)" stroke="#1A110B" stroke-width="4" />
+          <path d="M748,495 L802,495 L798,545 C795,562 782,570 775,570 C768,570 755,562 752,545 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+          <path d="M746,514 C744,482 804,482 804,514 Z" fill="#111827" />
+          <circle cx="764" cy="532" r="3.5" fill="#111827" />
+          <circle cx="786" cy="532" r="3.5" fill="#111827" />
+          <path d="M765,554 Q775,560 785,554" fill="none" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+        </g>
+
+        <!-- 3. FOREST CLEARING GROUND -->
+        <path d="M-80,1150 Q540,1080 1160,1150 L1160,2000 L-80,2000 Z"
+          fill="url(#clearingGroundGrad)" stroke="#1A110B" stroke-width="5" />
+
+        <!-- 4. THE THREE SCHOLARS IN TERROR ON LEFT (Silent Narrator Scene - No Lip Movement) -->
+        <g class="scholars-flee-group">
+          <!-- 1st Scholar (Far Left: Deep Blue-Slate - Terrified expression, Silent) -->
+          <g>
+            <path d="M75,1125 C108,1102 168,1105 194,1135 L208,1520 L65,1520 Z"
+              fill="url(#scholar1BlueGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+            <path d="M92,1130 L172,1355" stroke="#FFD166" stroke-width="5" />
+            <rect x="118" y="1072" width="32" height="42" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M104,992 L166,992 L162,1054 C158,1076 142,1088 135,1088 C128,1088 112,1076 108,1054 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M102,1016 C100,978 168,978 168,1016 Z" fill="#111827" />
+            <circle cx="114" cy="980" r="14" fill="#111827" />
+            <!-- Wide Terrified Eyes -->
+            <ellipse cx="126" cy="1038" rx="9" ry="6.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="2" />
+            <circle cx="129" cy="1038" r="3.8" fill="#111827" />
+            <ellipse cx="148" cy="1038" rx="9" ry="6.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="2" />
+            <circle cx="151" cy="1038" r="3.8" fill="#111827" />
+            <!-- Silent Shocked Mouth -->
+            <ellipse cx="138" cy="1068" rx="7" ry="5.5" fill="#450A0A" stroke="#1A110B" stroke-width="2" />
+          </g>
+
+          <!-- 2nd Scholar (Mid-Left: Deep Crimson-Maroon - Terrified expression, Silent) -->
+          <g>
+            <path d="M210,1105 C242,1082 302,1085 328,1115 L342,1500 L198,1500 Z"
+              fill="url(#scholar2RedGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+            <path d="M228,1110 L308,1335" stroke="#FFD166" stroke-width="5" />
+            <rect x="252" y="1052" width="32" height="42" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M238,972 L300,972 L296,1034 C292,1056 276,1068 269,1068 C262,1068 246,1056 242,1034 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M236,996 C234,958 302,958 302,996 Z" fill="#111827" />
+            <circle cx="288" cy="960" r="14" fill="#111827" />
+            <ellipse cx="260" cy="1018" rx="9" ry="6.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="2" />
+            <circle cx="263" cy="1018" r="3.8" fill="#111827" />
+            <ellipse cx="282" cy="1018" rx="9" ry="6.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="2" />
+            <circle cx="285" cy="1018" r="3.8" fill="#111827" />
+            <ellipse cx="272" cy="1048" rx="7" ry="5.5" fill="#450A0A" stroke="#1A110B" stroke-width="2" />
+          </g>
+
+          <!-- 3rd Scholar (Center-Left: Saffron-Pitambara + Jata-Joot - Terrified expression, Silent) -->
+          <g>
+            <path d="M355,1095 C388,1072 448,1075 474,1105 L488,1490 L345,1490 Z"
+              fill="url(#scholar3SaffronGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+            <path d="M372,1100 L452,1325" stroke="#FFFBEB" stroke-width="5" />
+            <rect x="398" y="1042" width="32" height="42" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M384,962 L446,962 L442,1024 C438,1046 422,1058 415,1058 C408,1058 392,1046 388,1024 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M382,986 C380,948 448,948 448,986 Z" fill="#111827" />
+            <path d="M400,956 C400,932 430,932 430,956 Z" fill="#111827" />
+            <ellipse cx="406" cy="1008" rx="9" ry="6.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="2" />
+            <circle cx="409" cy="1008" r="3.8" fill="#111827" />
+            <ellipse cx="428" cy="1008" rx="9" ry="6.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="2" />
+            <circle cx="431" cy="1008" r="3.8" fill="#111827" />
+            <ellipse cx="418" cy="1038" rx="7" ry="5.5" fill="#450A0A" stroke="#1A110B" stroke-width="2" />
+          </g>
+        </g>
+
+        <!-- 5. HUNGRY LION FACING LEFT & POUNCING FIERCELY TOWARD THE THREE SCHOLARS -->
+        <g class="lion-pounce-group">
+          <!-- Heavy Ground Shadow -->
+          <ellipse cx="680" cy="1615" rx="310" ry="48" fill="#140C06" opacity="0.78" />
+
+          <!-- Whipping Tail on Far Right with Dark Tuft -->
+          <path d="M895,1425 C965,1365 985,1275 945,1235"
+            fill="none" stroke="url(#lionFurGrad)" stroke-width="22" stroke-linecap="round" />
+          <path d="M895,1425 C965,1365 985,1275 945,1235"
+            fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+          <ellipse cx="940" cy="1230" rx="20" ry="13" transform="rotate(35 940 1230)"
+            fill="url(#lionManeGrad)" stroke="#1A110B" stroke-width="4" />
+
+          <!-- Powerful Hind Legs Braced on Right -->
+          <path d="M915,1415 C935,1495 905,1575 835,1595 L765,1595 C755,1572 778,1558 808,1558 L845,1495 Z"
+            fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="6.5" stroke-linejoin="round" />
+
+          <!-- Lunging Muscular Lion Torso (Facing Left) -->
+          <path d="M915,1415 C875,1325 715,1255 615,1235 C555,1265 545,1385 585,1485 L835,1575 C895,1555 925,1485 915,1415 Z"
+            fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+
+          <!-- Outstretched Attacking Forelegs Reaching Left with Sharp Claws -->
+          <path d="M655,1365 L515,1255 C495,1242 475,1258 488,1282 L625,1445 Z"
+            fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="6.5" stroke-linejoin="round" />
+          <path d="M615,1345 L475,1225 C455,1212 435,1228 448,1252 L585,1425 Z"
+            fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="6.5" stroke-linejoin="round" />
+          <!-- Sharp Claws pointing Left -->
+          <path d="M448,1238 L428,1232 M445,1246 L425,1246 M452,1252 L434,1260"
+            stroke="#FFFBEB" stroke-width="4" stroke-linecap="round" />
+
+          <!-- Shaggy Dark Brown Mane (Ayala) on Left Side of Torso -->
+          <path d="M675,1195 C635,1125 515,1120 465,1185 C425,1245 445,1345 515,1385 C585,1415 665,1355 685,1275 Z"
+            fill="url(#lionManeGrad)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+
+          <!-- Outstretched Attacking Forelegs & Large Paws Reaching Left (Rendered clearly above Mane) -->
+          <g>
+            <!-- Back Foreleg & Paw -->
+            <path d="M645,1345 L485,1235 C460,1218 432,1238 448,1272 L605,1425 Z"
+              fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="6.5" stroke-linejoin="round" />
+            <ellipse cx="452" cy="1256" rx="26" ry="20" transform="rotate(-25 452 1256)"
+              fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="6" />
+            <path d="M432,1246 L406,1238 M428,1256 L402,1256 M434,1266 L410,1274"
+              stroke="#FFFBEB" stroke-width="4.5" stroke-linecap="round" />
+
+            <!-- Front Foreground Foreleg & Large Striking Paw -->
+            <path d="M635,1395 L465,1315 C438,1302 415,1328 435,1362 L615,1468 Z"
+              fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+            <ellipse cx="438" cy="1340" rx="28" ry="22" transform="rotate(-18 438 1340)"
+              fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="6.5" />
+            <!-- Sharp Claws pointing Left toward Scholars -->
+            <path d="M416,1330 L388,1324 M412,1342 L384,1342 M418,1352 L392,1362"
+              stroke="#FFFBEB" stroke-width="5" stroke-linecap="round" />
+          </g>
+
+          <!-- FIERCE SNARLING LION HEAD FACING LEFT (Toward the Three Scholars!) -->
+          <g transform="translate(555, 1215)">
+            <!-- Rounded Ears -->
+            <circle cx="22" cy="-48" r="20" fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="5.5" />
+            <circle cx="-34" cy="-46" r="20" fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="5.5" />
+
+            <!-- Upper Cranium & Snout pointing Left -->
+            <path d="M38,-32 C15,-64 -52,-60 -76,-30 L-106,-4 L-96,24 L-42,26 L22,22 C48,8 48,-15 38,-32 Z"
+              fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="6.5" stroke-linejoin="round" />
+
+            <!-- Blazing Fierce Eyes looking Left at Scholars -->
+            <ellipse cx="-18" cy="-18" rx="14" ry="9" fill="#EF4444" stroke="#1A110B" stroke-width="3.5" />
+            <circle cx="-21" cy="-18" r="5" fill="#FEF08A" />
+
+            <!-- Dark Lion Nose & Upper Fangs -->
+            <polygon points="-88,-12 -108,-4 -92,10" fill="#1A110B" />
+            <polygon points="-62,22 -70,48 -79,22" fill="#FFFBEB" stroke="#1A110B" stroke-width="3" />
+            <polygon points="-84,22 -92,46 -100,20" fill="#FFFBEB" stroke="#1A110B" stroke-width="3" />
+
+            <!-- Dark Mouth Interior -->
+            <path d="M-22,22 L-100,20 L-92,66 L-28,62 Z" fill="#450A0A" stroke="#1A110B" stroke-width="4" />
+
+            <!-- Snarling Lower Jaw (Locked Hinge at -45, 22 so it opens cleanly without drifting off-screen) -->
+            <g class="lion-snarl-jaw">
+              <path d="M-20,52 L-96,50 L-88,76 L-24,74 Z" fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="5" />
+              <polygon points="-68,52 -74,34 -81,51" fill="#FFFBEB" stroke="#1A110B" stroke-width="2.5" />
+            </g>
+          </g>
+        </g>
+
+        <!-- 6. DYNAMIC CLAW SLASH IMPACT LINES -->
+        <g class="claw-slash-fx" fill="none" stroke-linecap="round" pointer-events="none">
+          <path d="M355,1125 Q420,1180 385,1255" stroke="#EF4444" stroke-width="10" opacity="0.85" />
+          <path d="M385,1115 Q450,1180 415,1265" stroke="#FEF08A" stroke-width="6" />
+          <path d="M415,1125 Q480,1180 445,1255" stroke="#EF4444" stroke-width="8" opacity="0.75" />
+        </g>
+      </g>
+      <!-- CAMERA RIG END -->
+
+      <!-- 7. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

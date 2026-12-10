@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 2 - Scene 6 (8.5s Multi-Stage Spell)</title>
+  <style>
+    /* Reset and responsive 9:16 frame (renders at exact 1080x1920 in html_to_mp4 & fits mobile preview) */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #06100D;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* =====================================================================
+       EXACT 8.5s MULTI-STAGE TIMELINE (Matches 34.5s - 43.0s Voiceover)
+       "पहला मित्र गर्व से बोला, आज हम अपनी विद्या की परीक्षा लेंगे! मैं अपनी शक्ति से इन बिखरी हड्डियों का कंकाल जोड़ दूँगा!"
+       - 0.0s - 4.0s (0% - 47%): Zoom in on proud 1st Scholar speaking & raising chanting hand
+       - 4.0s - 8.5s (47% - 100%): Camera tilts slightly down as blue arcane rays pull & snap bones together!
+       ===================================================================== */
+
+    @keyframes scholar1Cam85s {
+      0% {
+        transform: scale(1.03) translate(25px, 20px);
+      }
+      45% {
+        transform: scale(1.12) translate(45px, 35px);
+      }
+      100% {
+        transform: scale(1.08) translate(15px, -35px);
+      }
+    }
+
+    .camera-rig {
+      transform-origin: 480px 1120px;
+      animation: scholar1Cam85s 9.0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Proud chest-out breathing of 1st Scholar */
+    @keyframes scholarProudPosture {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-7px) rotate(-0.8deg);
+      }
+    }
+
+    .scholar-1-hero {
+      transform-origin: 360px 1320px;
+      animation: scholarProudPosture 2.5s ease-in-out infinite;
+    }
+
+    /* Chanting arm raising & casting blue arcane spell at 4.0s (47%) */
+    @keyframes spellHandCast {
+      0%, 40% {
+        transform: rotate(0deg) translate(0px, 0px);
+      }
+      52% {
+        transform: rotate(10deg) translate(12px, -14px);
+      }
+      75%, 100% {
+        transform: rotate(6deg) translate(8px, -8px);
+      }
+    }
+
+    .casting-arm {
+      transform-origin: 435px 1045px;
+      animation: spellHandCast 9.0s ease-in-out forwards;
+    }
+
+    /* Lip-sync animation ONLY for 1st Scholar */
+    @keyframes scholarTalk {
+      0%, 100% { transform: scaleY(0.35); }
+      20% { transform: scaleY(1.22); }
+      45% { transform: scaleY(0.5); }
+      70% { transform: scaleY(1.28); }
+      88% { transform: scaleY(0.42); }
+    }
+
+    .scholar1-mouth-open {
+      transform-origin: 376px 948px;
+      animation: scholarTalk 0.43s ease-in-out infinite;
+    }
+
+    /* Stage 2 (4.0s - 8.5s): Blue Arcane Energy Beams & Yantra Ring */
+    @keyframes arcaneSpellReveal {
+      0%, 43% {
+        opacity: 0;
+        transform: scale(0.75);
+      }
+      52% {
+        opacity: 1;
+        transform: scale(1.04);
+      }
+      100% {
+        opacity: 0.95;
+        transform: scale(1);
+      }
+    }
+
+    .blue-magic-layer {
+      transform-origin: 620px 1340px;
+      animation: arcaneSpellReveal 9.0s ease-out forwards;
+    }
+
+    /* Scattered bones levitating & snapping into skeleton alignment (4.0s - 8.5s) */
+    @keyframes boneSnapLeft {
+      0%, 45% { transform: translate(-45px, 32px) rotate(-26deg); }
+      78%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+    }
+    @keyframes boneSnapRight {
+      0%, 45% { transform: translate(52px, -28px) rotate(24deg); }
+      78%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+    }
+    @keyframes skullSnap {
+      0%, 45% { transform: translate(38px, 26px) rotate(16deg); }
+      78%, 100% { transform: translate(0px, 0px) rotate(-4deg); }
+    }
+
+    .bone-group-left {
+      transform-origin: 540px 1520px;
+      animation: boneSnapLeft 9.0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .bone-group-right {
+      transform-origin: 740px 1520px;
+      animation: boneSnapRight 9.0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .skull-snap-group {
+      transform-origin: 790px 1465px;
+      animation: skullSnap 9.0s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Subtle idle breathing for background brothers (Silent) */
+    @keyframes idleBrothers {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .other-brothers {
+      animation: idleBrothers 3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Deep Mystical Jungle Canopy Sky -->
+        <linearGradient id="jungleSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#051B16" />
+          <stop offset="42%" stop-color="#0D3B2E" />
+          <stop offset="80%" stop-color="#14532D" />
+          <stop offset="100%" stop-color="#062018" />
+        </linearGradient>
+
+        <linearGradient id="treeTrunkDark" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#1C110A" />
+          <stop offset="50%" stop-color="#3E2312" />
+          <stop offset="100%" stop-color="#140B06" />
+        </linearGradient>
+
+        <linearGradient id="clearingGroundGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3F2E1D" />
+          <stop offset="45%" stop-color="#5C4026" />
+          <stop offset="85%" stop-color="#2D1D10" />
+          <stop offset="100%" stop-color="#140C06" />
+        </linearGradient>
+
+        <!-- Blue Bone-Assembly Mantra Energy -->
+        <radialGradient id="blueMantraGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.95" />
+          <stop offset="40%" stop-color="#3B82F6" stop-opacity="0.5" />
+          <stop offset="75%" stop-color="#1D4ED8" stop-opacity="0.2" />
+          <stop offset="100%" stop-color="#140C06" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="ivoryBoneGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFBEB" />
+          <stop offset="55%" stop-color="#E2E8F0" />
+          <stop offset="100%" stop-color="#94A3B8" />
+        </linearGradient>
+
+        <!-- Locked Character Sheet Colors for Episode 2 Four Brothers -->
+        <linearGradient id="brahminSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="65%" stop-color="#D4844A" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+
+        <!-- 1st Scholar: Deep Blue-Slate (#1E3A8A / #3B82F6) -->
+        <linearGradient id="scholar1BlueGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3B82F6" />
+          <stop offset="55%" stop-color="#1E3A8A" />
+          <stop offset="100%" stop-color="#172554" />
+        </linearGradient>
+
+        <!-- 2nd Scholar: Deep Crimson-Maroon (#991B1B / #DC2626) -->
+        <linearGradient id="scholar2RedGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#DC2626" />
+          <stop offset="100%" stop-color="#450A0A" />
+        </linearGradient>
+
+        <!-- 3rd Scholar: Saffron-Pitambara (#D97706 / #FACC15) -->
+        <linearGradient id="scholar3SaffronGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FACC15" />
+          <stop offset="100%" stop-color="#78350F" />
+        </linearGradient>
+
+        <!-- 4th Brother (Subuddhi): Olive-Green (#15803D / #4ADE80) -->
+        <linearGradient id="subuddhiGreenGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4ADE80" />
+          <stop offset="100%" stop-color="#052E16" />
+        </linearGradient>
+
+        <!-- Ornate Amar Chitra Katha Border Gradient -->
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <!-- CAMERA RIG START -->
+      <g class="camera-rig">
+        <!-- 1. Dense Jungle Backdrop -->
+        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#jungleSkyGrad)" />
+
+        <!-- Jungle Tree Trunks & Canopy -->
+        <g stroke="#1A110B" stroke-width="5" stroke-linejoin="round">
+          <path d="M10,1380 L30,240 L125,240 L145,1380 Z" fill="url(#treeTrunkDark)" />
+          <path d="M940,1380 L960,240 L1065,240 L1085,1380 Z" fill="url(#treeTrunkDark)" />
+          <path d="M-80,340 C80,420 260,370 400,290 C540,370 720,370 860,290 C980,360 1080,380 1160,330 L1160,-80 L-80,-80 Z"
+            fill="#022C22" />
+        </g>
+
+        <!-- 2. FOREST CLEARING GROUND -->
+        <path d="M-80,1150 Q540,1080 1160,1150 L1160,2000 L-80,2000 Z"
+          fill="url(#clearingGroundGrad)" stroke="#1A110B" stroke-width="5" />
+
+        <!-- 3. OTHER THREE BROTHERS WATCHING IN BACKGROUND RIGHT (Silent) -->
+        <g class="other-brothers">
+          <!-- 2nd Scholar (Crimson-Maroon) -->
+          <g>
+            <path d="M635,965 C665,945 725,948 750,975 L762,1260 L625,1260 Z"
+              fill="url(#scholar2RedGrad)" stroke="#1A110B" stroke-width="4.5" />
+            <rect x="676" y="914" width="32" height="42" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M662,835 L724,835 L720,895 C716,916 700,928 693,928 C686,928 670,916 666,895 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M660,858 C658,822 726,822 726,858 Z" fill="#111827" />
+            <circle cx="682" cy="882" r="3.8" fill="#111827" />
+            <circle cx="704" cy="882" r="3.8" fill="#111827" />
+            <path d="M682,908 Q693,915 704,908" fill="none" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- 3rd Scholar (Saffron-Pitambara + Jata-Joot) -->
+          <g>
+            <path d="M775,975 C805,955 865,958 890,985 L902,1275 L765,1275 Z"
+              fill="url(#scholar3SaffronGrad)" stroke="#1A110B" stroke-width="4.5" />
+            <rect x="816" y="924" width="32" height="42" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M802,845 L864,845 L860,905 C856,926 840,938 833,938 C826,938 810,926 806,905 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M800,868 C798,832 866,832 866,868 Z" fill="#111827" />
+            <path d="M818,838 C818,815 848,815 848,838 Z" fill="#111827" />
+            <circle cx="822" cy="892" r="3.8" fill="#111827" />
+            <circle cx="844" cy="892" r="3.8" fill="#111827" />
+            <path d="M822,918 Q833,925 844,918" fill="none" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- 4th Brother — Subuddhi (Olive-Green Angavastra - Cautious & Silent) -->
+          <g>
+            <path d="M905,1005 C932,985 985,988 1008,1015 L1018,1310 L895,1310 Z"
+              fill="url(#subuddhiGreenGrad)" stroke="#1A110B" stroke-width="4.5" />
+            <rect x="942" y="954" width="30" height="40" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M928,878 L986,878 L982,936 C978,956 964,968 957,968 C950,968 936,956 932,936 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M926,900 C924,865 988,865 988,900 Z" fill="#111827" />
+            <circle cx="944" cy="922" r="3.6" fill="#111827" />
+            <circle cx="964" cy="922" r="3.6" fill="#111827" />
+            <line x1="946" y1="948" x2="966" y2="948" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- 4. FOREGROUND SPEAKER: 1ST SCHOLAR (DEEP BLUE-SLATE ANGAVASTRA) CASTING BONE SPELL -->
+        <g class="scholar-1-hero">
+          <!-- Flowing Blue Angavastra Cape behind shoulder -->
+          <path d="M245,1025 C175,1095 135,1265 110,1475 C155,1458 190,1478 225,1452 C240,1310 270,1165 305,1065 Z"
+            fill="url(#scholar1BlueGrad)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+          <path d="M120,1468 C160,1452 190,1470 222,1445" fill="none" stroke="#FFD166" stroke-width="5.5" />
+
+          <!-- Deep Blue Dhoti -->
+          <path d="M245,1345 L415,1345 L445,1780 L345,1780 L330,1525 L305,1780 L205,1780 Z"
+            fill="url(#scholar1BlueGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <rect x="240" y="1332" width="180" height="28" rx="7"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+
+          <!-- Proud Chest-Out Torso -->
+          <path d="M225,1025 C280,992 390,992 445,1028 L415,1340 L245,1340 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+
+          <!-- Draped Blue-Slate Angavastra with Gold Trim -->
+          <path d="M225,1025 C280,1012 345,1115 395,1340 L245,1340 Z"
+            fill="url(#scholar1BlueGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <path d="M242,1028 L375,1338" stroke="#FFD166" stroke-width="6" />
+
+          <!-- Sacred Thread (Janeu) -->
+          <path d="M285,1012 Q355,1195 405,1325" fill="none" stroke="#FFFBEB" stroke-width="5.5" />
+
+          <!-- Left Hand Resting Proudly on Hip -->
+          <path d="M235,1040 C185,1105 175,1195 215,1275"
+            fill="none" stroke="url(#brahminSkin)" stroke-width="30" stroke-linecap="round" />
+          <path d="M235,1040 C185,1105 175,1195 215,1275"
+            fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+
+          <!-- Right Arm Extended Forward Casting Bone-Assembly Mantra -->
+          <g class="casting-arm">
+            <path d="M435,1045 C495,1095 545,1125 605,1115"
+              fill="none" stroke="url(#brahminSkin)" stroke-width="30" stroke-linecap="round" />
+            <path d="M435,1045 C495,1095 545,1125 605,1115"
+              fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+            <!-- Gold Wristlet -->
+            <rect x="572" y="1102" width="20" height="32" rx="5" transform="rotate(-10 582 1118)"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3.5" />
+            <!-- Mantra Mudra Hand -->
+            <path d="M605,1115 C632,1098 658,1105 668,1122 C652,1138 625,1142 602,1132 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" stroke-linejoin="round" />
+          </g>
+
+          <!-- 1ST SCHOLAR'S HEAD (Proud, Confident, Talking Mouth) -->
+          <g>
+            <rect x="312" y="955" width="48" height="58" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5" />
+            <path d="M282,832 L394,832 L390,925 C386,964 358,984 338,984 C318,984 290,964 286,925 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+            <path d="M278,868 C274,806 398,806 398,868 C374,838 304,838 278,868 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="5" />
+            <circle cx="294" cy="816" r="22" fill="#111827" stroke="#1A110B" stroke-width="5" />
+            <!-- White Sandalwood Tilak -->
+            <path d="M336,842 L346,842 L343,876 L339,876 Z" fill="#FFFFFF" />
+            <circle cx="341" cy="883" r="3.5" fill="#E63946" />
+            <!-- Proud Eyebrows & Confident Eyes -->
+            <path d="M300,888 Q320,878 334,890" fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round" />
+            <path d="M352,890 Q366,878 386,888" fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round" />
+            <ellipse cx="318" cy="904" rx="11.5" ry="6.8" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="322" cy="904" r="4.4" fill="#111827" />
+            <ellipse cx="366" cy="904" rx="11.5" ry="6.8" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="370" cy="904" r="4.4" fill="#111827" />
+            <path d="M342,900 L338,928 L348,930" fill="none" stroke="#8C4A19" stroke-width="4" stroke-linecap="round" />
+            <!-- Speaking Mouth (ONLY 1st Scholar speaks in Scene 6) -->
+            <g>
+              <ellipse class="scholar1-mouth-open" cx="342" cy="952" rx="13.5" ry="8"
+                fill="#450A0A" stroke="#1A110B" stroke-width="2.5" />
+              <path d="M328,950 Q342,945 356,950" fill="none" stroke="#1A110B" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+          </g>
+        </g>
+
+        <!-- 5. STAGE 2 BLUE ARCANE SPELL & SNAPPING LION SKELETON (4.0s - 8.5s) -->
+        <g class="blue-magic-layer">
+          <!-- Blue Mantra Aura over Bones -->
+          <ellipse cx="670" cy="1510" rx="280" ry="125" fill="url(#blueMantraGlow)" />
+          <!-- Arcane Energy Rays shooting from 1st Scholar's Hand to the Bones -->
+          <path d="M655,1122 L530,1475 M655,1122 L660,1485 M655,1122 L785,1465"
+            fill="none" stroke="#60A5FA" stroke-width="7" stroke-dasharray="16 12" stroke-linecap="round" />
+          <circle cx="655" cy="1122" r="24" fill="#BAE6FD" opacity="0.85" />
+        </g>
+
+        <!-- LION SKELETON BONES (Snapping into Place from 4.0s to 8.5s) -->
+        <g>
+          <!-- Ground Shadow -->
+          <ellipse cx="670" cy="1565" rx="260" ry="45" fill="#140C06" opacity="0.6" />
+
+          <!-- Left Hind Leg & Spine Bones -->
+          <g class="bone-group-left" fill="url(#ivoryBoneGrad)" stroke="#1A110B" stroke-width="4.5" stroke-linejoin="round">
+            <rect x="475" y="1475" width="95" height="18" rx="7" transform="rotate(-35 522 1484)" />
+            <rect x="465" y="1520" width="85" height="16" rx="6" transform="rotate(25 507 1528)" />
+            <!-- Spine Vertebrae -->
+            <rect x="545" y="1438" width="26" height="20" rx="5" />
+            <rect x="578" y="1434" width="26" height="20" rx="5" />
+            <rect x="611" y="1434" width="26" height="20" rx="5" />
+            <rect x="644" y="1438" width="26" height="20" rx="5" />
+          </g>
+
+          <!-- Ribcage & Front Leg Bones -->
+          <g class="bone-group-right">
+            <g fill="none" stroke="url(#ivoryBoneGrad)" stroke-width="13" stroke-linecap="round">
+              <path d="M625,1445 Q610,1495 635,1525" />
+              <path d="M655,1445 Q640,1500 665,1530" />
+              <path d="M685,1448 Q670,1500 695,1528" />
+            </g>
+            <g fill="none" stroke="#1A110B" stroke-width="4" stroke-linecap="round">
+              <path d="M625,1445 Q610,1495 635,1525" />
+              <path d="M655,1445 Q640,1500 665,1530" />
+              <path d="M685,1448 Q670,1500 695,1528" />
+            </g>
+            <rect x="705" y="1485" width="90" height="18" rx="7" transform="rotate(35 750 1494)"
+              fill="url(#ivoryBoneGrad)" stroke="#1A110B" stroke-width="4.5" />
+          </g>
+
+          <!-- Lion Skull Snapping onto Neck -->
+          <g class="skull-snap-group" transform="translate(775, 1455)">
+            <path d="M-30,-32 C-12,-58 38,-58 58,-32 L84,-10 L75,20 L30,24 L-24,18 C-40,6 -40,-15 -30,-32 Z"
+              fill="url(#ivoryBoneGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+            <ellipse cx="16" cy="-20" rx="15" ry="12" fill="#1A110B" />
+            <polygon points="52,18 58,38 65,18" fill="#FFFBEB" stroke="#1A110B" stroke-width="2.5" />
+            <polygon points="68,18 74,36 79,16" fill="#FFFBEB" stroke="#1A110B" stroke-width="2.5" />
+          </g>
+        </g>
+      </g>
+      <!-- CAMERA RIG END -->
+
+      <!-- 6. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

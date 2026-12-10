@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 2 - Scene 8 (6.0s Sanjeevani Claim)</title>
+  <style>
+    /* Reset and responsive 9:16 frame (renders at exact 1080x1920 in html_to_mp4 & fits mobile preview) */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #06100D;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* =====================================================================
+       EXACT 6.0s TIMELINE (Matches 49.5s - 55.5s Voiceover)
+       "तब तीसरा मित्र बोला, और मैं संजीवनी मंत्र से इस शेर में फिर से प्राण फूँक दूँगा!"
+       - 0.0s - 3.0s: Camera pushes in on 3rd Scholar (Saffron-Pitambara + Jata-Joot) raising golden Kamandalu
+       - 3.0s - 6.0s: Golden Sanjeevani elixir glow & life-spark emblem illuminate above the Kamandalu & skeleton
+       ===================================================================== */
+
+    @keyframes scholar3Cam60s {
+      0% {
+        transform: scale(1.02) translate(15px, 12px);
+      }
+      50% {
+        transform: scale(1.11) translate(34px, 24px);
+      }
+      100% {
+        transform: scale(1.08) translate(14px, -22px);
+      }
+    }
+
+    .camera-rig {
+      transform-origin: 480px 1120px;
+      animation: scholar3Cam60s 6.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 3rd Scholar's triumphant, boastful posture */
+    @keyframes scholar3Posture {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-7px) rotate(-0.8deg);
+      }
+    }
+
+    .scholar-3-hero {
+      transform-origin: 360px 1320px;
+      animation: scholar3Posture 2.4s ease-in-out infinite;
+    }
+
+    /* Raising the sacred golden Kamandalu proudly */
+    @keyframes kamandaluRaise {
+      0%, 100% {
+        transform: rotate(0deg) translate(0px, 0px);
+      }
+      50% {
+        transform: rotate(-7deg) translate(8px, -12px);
+      }
+    }
+
+    .kamandalu-arm-group {
+      transform-origin: 435px 1045px;
+      animation: kamandaluRaise 1.8s ease-in-out infinite;
+    }
+
+    /* Lip-sync animation ONLY for 3rd Scholar */
+    @keyframes scholarTalk {
+      0%, 100% { transform: scaleY(0.35); }
+      20% { transform: scaleY(1.22); }
+      45% { transform: scaleY(0.5); }
+      70% { transform: scaleY(1.28); }
+      88% { transform: scaleY(0.42); }
+    }
+
+    .scholar3-mouth-open {
+      transform-origin: 342px 952px;
+      animation: scholarTalk 0.43s ease-in-out infinite;
+    }
+
+    /* Golden Sanjeevani aura & life-spark pulsing around Kamandalu */
+    @keyframes sanjeevaniPulse {
+      0%, 100% {
+        opacity: 0.48;
+        transform: scale(0.92);
+      }
+      50% {
+        opacity: 0.98;
+        transform: scale(1.08);
+      }
+    }
+
+    .sanjeevani-pot-aura {
+      transform-origin: 645px 1065px;
+      animation: sanjeevaniPulse 1.5s ease-in-out infinite;
+    }
+
+    .skeleton-gold-glow {
+      transform-origin: 670px 1500px;
+      animation: sanjeevaniPulse 2.1s ease-in-out infinite 0.4s;
+    }
+
+    /* Subtle idle breathing for background brothers (Silent) */
+    @keyframes idleBrothers {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .other-brothers {
+      animation: idleBrothers 3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Deep Mystical Jungle Canopy Sky -->
+        <linearGradient id="jungleSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#051B16" />
+          <stop offset="42%" stop-color="#0D3B2E" />
+          <stop offset="80%" stop-color="#14532D" />
+          <stop offset="100%" stop-color="#062018" />
+        </linearGradient>
+
+        <linearGradient id="treeTrunkDark" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#1C110A" />
+          <stop offset="50%" stop-color="#3E2312" />
+          <stop offset="100%" stop-color="#140B06" />
+        </linearGradient>
+
+        <linearGradient id="clearingGroundGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3F2E1D" />
+          <stop offset="45%" stop-color="#5C4026" />
+          <stop offset="85%" stop-color="#2D1D10" />
+          <stop offset="100%" stop-color="#140C06" />
+        </linearGradient>
+
+        <!-- Golden-Emerald Sanjeevani Life Energy -->
+        <radialGradient id="sanjeevaniGoldGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.95" />
+          <stop offset="38%" stop-color="#FACC15" stop-opacity="0.58" />
+          <stop offset="72%" stop-color="#06D6A0" stop-opacity="0.24" />
+          <stop offset="100%" stop-color="#140C06" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="ivoryBoneGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFBEB" />
+          <stop offset="55%" stop-color="#E2E8F0" />
+          <stop offset="100%" stop-color="#94A3B8" />
+        </linearGradient>
+
+        <!-- Locked Character Sheet Colors for Episode 2 Four Brothers -->
+        <linearGradient id="brahminSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="65%" stop-color="#D4844A" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+
+        <!-- 1st Scholar: Deep Blue-Slate (#1E3A8A / #3B82F6) -->
+        <linearGradient id="scholar1BlueGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3B82F6" />
+          <stop offset="100%" stop-color="#172554" />
+        </linearGradient>
+
+        <!-- 2nd Scholar: Deep Crimson-Maroon (#991B1B / #DC2626) -->
+        <linearGradient id="scholar2RedGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#DC2626" />
+          <stop offset="100%" stop-color="#450A0A" />
+        </linearGradient>
+
+        <!-- 3rd Scholar: Saffron-Pitambara (#D97706 / #FACC15) -->
+        <linearGradient id="scholar3SaffronGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FACC15" />
+          <stop offset="50%" stop-color="#D97706" />
+          <stop offset="100%" stop-color="#78350F" />
+        </linearGradient>
+
+        <!-- 4th Brother (Subuddhi): Olive-Green (#15803D / #4ADE80) -->
+        <linearGradient id="subuddhiGreenGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4ADE80" />
+          <stop offset="100%" stop-color="#052E16" />
+        </linearGradient>
+
+        <!-- Ornate Amar Chitra Katha Border Gradient -->
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <!-- CAMERA RIG START -->
+      <g class="camera-rig">
+        <!-- 1. Dense Jungle Backdrop -->
+        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#jungleSkyGrad)" />
+
+        <!-- Jungle Tree Trunks & Canopy -->
+        <g stroke="#1A110B" stroke-width="5" stroke-linejoin="round">
+          <path d="M10,1380 L30,240 L125,240 L145,1380 Z" fill="url(#treeTrunkDark)" />
+          <path d="M940,1380 L960,240 L1065,240 L1085,1380 Z" fill="url(#treeTrunkDark)" />
+          <path d="M-80,340 C80,420 260,370 400,290 C540,370 720,370 860,290 C980,360 1080,380 1160,330 L1160,-80 L-80,-80 Z"
+            fill="#022C22" />
+        </g>
+
+        <!-- 2. FOREST CLEARING GROUND -->
+        <path d="M-80,1150 Q540,1080 1160,1150 L1160,2000 L-80,2000 Z"
+          fill="url(#clearingGroundGrad)" stroke="#1A110B" stroke-width="5" />
+
+        <!-- 3. OTHER THREE BROTHERS IN BACKGROUND (Silent) -->
+        <g class="other-brothers">
+          <!-- 1st Scholar (Far Left: Deep Blue-Slate) -->
+          <g>
+            <path d="M60,1015 C90,995 142,998 166,1025 L176,1340 L50,1340 Z"
+              fill="url(#scholar1BlueGrad)" stroke="#1A110B" stroke-width="4.5" />
+            <rect x="96" y="964" width="30" height="40" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M82,888 L140,888 L136,946 C132,966 118,978 111,978 C104,978 90,966 86,946 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M80,910 C78,875 142,875 142,910 Z" fill="#111827" />
+            <circle cx="92" cy="876" r="13" fill="#111827" />
+            <circle cx="102" cy="932" r="3.6" fill="#111827" />
+            <circle cx="122" cy="932" r="3.6" fill="#111827" />
+            <path d="M102,958 Q112,965 122,958" fill="none" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- 2nd Scholar (Mid-Right: Deep Crimson-Maroon) -->
+          <g>
+            <path d="M745,965 C775,945 835,948 860,975 L872,1265 L735,1265 Z"
+              fill="url(#scholar2RedGrad)" stroke="#1A110B" stroke-width="4.5" />
+            <rect x="786" y="914" width="32" height="42" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M772,835 L834,835 L830,895 C826,916 810,928 803,928 C796,928 780,916 776,895 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M770,858 C768,822 836,822 836,858 Z" fill="#111827" />
+            <circle cx="824" cy="822" r="13" fill="#111827" />
+            <circle cx="792" cy="882" r="3.8" fill="#111827" />
+            <circle cx="814" cy="882" r="3.8" fill="#111827" />
+            <path d="M792,908 Q803,915 814,908" fill="none" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- 4th Brother — Subuddhi (Far Right: Olive-Green Angavastra - Growing Worried, Silent) -->
+          <g>
+            <path d="M895,995 C922,975 975,978 998,1005 L1008,1300 L885,1300 Z"
+              fill="url(#subuddhiGreenGrad)" stroke="#1A110B" stroke-width="4.5" />
+            <rect x="932" y="944" width="30" height="40" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M918,868 L976,868 L972,926 C968,946 954,958 947,958 C940,958 926,946 922,926 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M916,890 C914,855 978,855 978,890 Z" fill="#111827" />
+            <!-- Furrowed Eyebrows of Concern -->
+            <path d="M926,902 L942,907 M952,907 L968,902" stroke="#111827" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="934" cy="914" r="3.6" fill="#111827" />
+            <circle cx="954" cy="914" r="3.6" fill="#111827" />
+            <line x1="936" y1="938" x2="956" y2="938" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- 4. FOREGROUND SPEAKER: 3RD SCHOLAR (SAFFRON-PITAMBARA + JATA-JOOT + GOLDEN KAMANDALU) -->
+        <g class="scholar-3-hero">
+          <!-- Flowing Saffron-Pitambara Cape behind shoulder -->
+          <path d="M245,1025 C175,1095 135,1265 110,1475 C155,1458 190,1478 225,1452 C240,1310 270,1165 305,1065 Z"
+            fill="url(#scholar3SaffronGrad)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+          <path d="M120,1468 C160,1452 190,1470 222,1445" fill="none" stroke="#FFFBEB" stroke-width="5.5" />
+
+          <!-- Saffron-Pitambara Dhoti -->
+          <path d="M245,1345 L415,1345 L445,1780 L345,1780 L330,1525 L305,1780 L205,1780 Z"
+            fill="url(#scholar3SaffronGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <rect x="240" y="1332" width="180" height="28" rx="7"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+
+          <!-- Broad Proud Torso -->
+          <path d="M225,1025 C280,992 390,992 445,1028 L415,1340 L245,1340 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+
+          <!-- Draped Saffron-Pitambara Angavastra with Cream-Gold Trim -->
+          <path d="M225,1025 C280,1012 345,1115 395,1340 L245,1340 Z"
+            fill="url(#scholar3SaffronGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <path d="M242,1028 L375,1338" stroke="#FFFBEB" stroke-width="6" />
+
+          <!-- Sacred Rudraksha Malas & Janeu -->
+          <path d="M285,1012 Q355,1195 405,1325" fill="none" stroke="#FFFBEB" stroke-width="5.5" />
+          <path d="M295,1015 Q345,1115 395,1015" fill="none" stroke="#78350F" stroke-width="8.5" stroke-dasharray="7 5" />
+
+          <!-- Left Arm Clenched Proudly -->
+          <path d="M235,1040 C185,1105 175,1195 215,1275"
+            fill="none" stroke="url(#brahminSkin)" stroke-width="30" stroke-linecap="round" />
+          <path d="M235,1040 C185,1105 175,1195 215,1275"
+            fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+
+          <!-- Right Arm Raising the Sacred Golden Kamandalu ("संजीवनी मंत्र से फिर से प्राण फूँक दूँगा!") -->
+          <g class="kamandalu-arm-group">
+            <path d="M435,1045 C495,1085 555,1085 605,1055"
+              fill="none" stroke="url(#brahminSkin)" stroke-width="30" stroke-linecap="round" />
+            <path d="M435,1045 C495,1085 555,1085 605,1055"
+              fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+            <!-- Rudraksha Wristlet -->
+            <rect x="572" y="1042" width="20" height="32" rx="5" transform="rotate(-18 582 1058)"
+              fill="#78350F" stroke="#1A110B" stroke-width="3.5" />
+
+            <!-- Radiant Sanjeevani Aura around Golden Kamandalu -->
+            <circle class="sanjeevani-pot-aura" cx="645" cy="1075" r="78" fill="url(#sanjeevaniGoldGlow)" />
+
+            <!-- Sacred Golden Kamandalu Vessel -->
+            <ellipse cx="645" cy="1095" rx="36" ry="44"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+            <!-- Handle & Spout -->
+            <path d="M620,1060 C620,1028 670,1028 670,1060"
+              fill="none" stroke="#1A110B" stroke-width="6" stroke-linecap="round" />
+            <path d="M674,1084 L700,1062 L690,1054 L668,1074"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+            <!-- Glowing Sanjeevani Spark on Spout -->
+            <circle cx="696" cy="1058" r="14" fill="#FFFBEB" />
+          </g>
+
+          <!-- 3RD SCHOLAR'S HEAD (Ascetic Jata-Joot, Ash Tripundra, Talking Mouth) -->
+          <g>
+            <rect x="312" y="955" width="48" height="58" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5" />
+            <!-- Flowing Ascetic Hair Locks -->
+            <path d="M278,865 C255,922 260,992 285,1032 L300,975 Z" fill="#111827" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M398,865 C421,922 416,992 391,1032 L376,975 Z" fill="#111827" stroke="#1A110B" stroke-width="4.5" />
+
+            <path d="M282,832 L394,832 L390,925 C386,964 358,984 338,984 C318,984 290,964 286,925 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+            <!-- High Ascetic Jata-Joot (Topknot) -->
+            <path d="M278,868 C274,806 398,806 398,868 C374,838 304,838 278,868 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="5" />
+            <path d="M310,822 C310,778 366,778 366,822 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="5" />
+            <path d="M314,815 Q338,823 362,815" fill="none" stroke="#78350F" stroke-width="5" stroke-dasharray="5 4" />
+
+            <!-- Ash Tripundra & Crimson Dot -->
+            <path d="M316,854 Q338,858 360,854 M319,862 Q338,866 357,862"
+              fill="none" stroke="#FFFBEB" stroke-width="3" stroke-linecap="round" />
+            <circle cx="338" cy="872" r="4.5" fill="#E63946" />
+
+            <!-- Boastful Eyebrows & Confident Eyes -->
+            <path d="M300,888 Q320,878 334,890" fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round" />
+            <path d="M352,890 Q366,878 386,888" fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round" />
+            <ellipse cx="318" cy="904" rx="11.5" ry="6.8" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="322" cy="904" r="4.4" fill="#111827" />
+            <ellipse cx="366" cy="904" rx="11.5" ry="6.8" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="370" cy="904" r="4.4" fill="#111827" />
+            <path d="M342,900 L338,928 L348,930" fill="none" stroke="#8C4A19" stroke-width="4" stroke-linecap="round" />
+
+            <!-- Speaking Mouth (ONLY 3rd Scholar speaks in Scene 8) -->
+            <g>
+              <ellipse class="scholar3-mouth-open" cx="342" cy="952" rx="13.5" ry="8"
+                fill="#450A0A" stroke="#1A110B" stroke-width="2.5" />
+              <path d="M328,950 Q342,945 356,950" fill="none" stroke="#1A110B" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+          </g>
+        </g>
+
+        <!-- 5. ASSEMBLED LION SKELETON BATHED IN GOLDEN SANJEEVANI GLOW -->
+        <g>
+          <ellipse class="skeleton-gold-glow" cx="670" cy="1505" rx="280" ry="125" fill="url(#sanjeevaniGoldGlow)" />
+          <ellipse cx="670" cy="1565" rx="260" ry="45" fill="#140C06" opacity="0.6" />
+
+          <!-- Assembled Hind Leg & Spine Bones -->
+          <g fill="url(#ivoryBoneGrad)" stroke="#1A110B" stroke-width="4.5" stroke-linejoin="round">
+            <rect x="475" y="1475" width="95" height="18" rx="7" transform="rotate(-35 522 1484)" />
+            <rect x="465" y="1520" width="85" height="16" rx="6" transform="rotate(25 507 1528)" />
+            <rect x="545" y="1438" width="26" height="20" rx="5" />
+            <rect x="578" y="1434" width="26" height="20" rx="5" />
+            <rect x="611" y="1434" width="26" height="20" rx="5" />
+            <rect x="644" y="1438" width="26" height="20" rx="5" />
+          </g>
+
+          <!-- Assembled Ribcage & Front Leg Bones -->
+          <g fill="none" stroke="url(#ivoryBoneGrad)" stroke-width="13" stroke-linecap="round">
+            <path d="M625,1445 Q610,1495 635,1525" />
+            <path d="M655,1445 Q640,1500 665,1530" />
+            <path d="M685,1448 Q670,1500 695,1528" />
+          </g>
+          <g fill="none" stroke="#1A110B" stroke-width="4" stroke-linecap="round">
+            <path d="M625,1445 Q610,1495 635,1525" />
+            <path d="M655,1445 Q640,1500 665,1530" />
+            <path d="M685,1448 Q670,1500 695,1528" />
+          </g>
+          <rect x="705" y="1485" width="90" height="18" rx="7" transform="rotate(35 750 1494)"
+            fill="url(#ivoryBoneGrad)" stroke="#1A110B" stroke-width="4.5" />
+
+          <!-- Assembled Lion Skull -->
+          <g transform="translate(775, 1455) rotate(-4)">
+            <path d="M-30,-32 C-12,-58 38,-58 58,-32 L84,-10 L75,20 L30,24 L-24,18 C-40,6 -40,-15 -30,-32 Z"
+              fill="url(#ivoryBoneGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+            <ellipse cx="16" cy="-20" rx="15" ry="12" fill="#1A110B" />
+            <polygon points="52,18 58,38 65,18" fill="#FFFBEB" stroke="#1A110B" stroke-width="2.5" />
+            <polygon points="68,18 74,36 79,16" fill="#FFFBEB" stroke="#1A110B" stroke-width="2.5" />
+          </g>
+        </g>
+      </g>
+      <!-- CAMERA RIG END -->
+
+      <!-- 6. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

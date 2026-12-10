@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 2 - Scene 5 (5.5s Multi-Stage Discovery)</title>
+  <style>
+    /* Reset and responsive 9:16 frame (renders at exact 1080x1920 in html_to_mp4 & fits mobile preview) */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #06100D;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* =====================================================================
+       EXACT 5.5s MULTI-STAGE TIMELINE (Matches 29.0s - 34.5s Voiceover)
+       "जंगल के बीचों-बीच उन्हें एक मरे हुए शेर की बिखरी हुई हड्डियाँ दिखाई दीं।"
+       - 0.0s - 2.4s (0% - 44%): Wide clearing reveal as the 4 brothers stop in surprise
+       - 2.4s - 5.5s (44% - 100%): Dramatic push-in zoom toward the scattered lion skeleton & skull
+       ===================================================================== */
+
+    @keyframes bonesDiscoveryCam55s {
+      0% {
+        transform: scale(1) translate(0px, -25px);
+      }
+      40% {
+        transform: scale(1.04) translate(0px, -10px);
+      }
+      100% {
+        transform: scale(1.22) translate(0px, -110px);
+      }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 1360px;
+      animation: bonesDiscoveryCam55s 5.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Subtle startled reaction from the 4 brothers leaning in to inspect the bones */
+    @keyframes inspectLean {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .brother-inspect-1 { animation: inspectLean 2.6s ease-in-out infinite; }
+    .brother-inspect-2 { animation: inspectLean 2.8s ease-in-out infinite 0.25s; }
+    .brother-inspect-3 { animation: inspectLean 2.7s ease-in-out infinite 0.5s; }
+    .brother-inspect-4 { animation: inspectLean 3.0s ease-in-out infinite 0.35s; }
+
+    /* Eerie spectral pulse highlighting the scattered lion bones */
+    @keyframes boneHighlightPulse {
+      0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.96);
+      }
+      50% {
+        opacity: 0.65;
+        transform: scale(1.05);
+      }
+    }
+
+    .skeleton-aura {
+      transform-origin: 540px 1460px;
+      animation: boneHighlightPulse 2.4s ease-in-out infinite;
+    }
+
+    /* Alert exclamation / discovery glint above the lion skull */
+    @keyframes discoveryGlint {
+      0%, 18% {
+        opacity: 0;
+        transform: scale(0.5) translateY(15px);
+      }
+      32%, 85% {
+        opacity: 1;
+        transform: scale(1.05) translateY(0px);
+      }
+      100% {
+        opacity: 0.9;
+        transform: scale(1) translateY(-4px);
+      }
+    }
+
+    .skull-discovery-sigil {
+      transform-origin: 540px 1245px;
+      animation: discoveryGlint 5.4s ease-out forwards;
+    }
+
+    /* Sunbeam & floating forest spores */
+    @keyframes beamShimmer {
+      0%, 100% { opacity: 0.16; }
+      50% { opacity: 0.32; }
+    }
+
+    .forest-sunbeams {
+      animation: beamShimmer 3.2s ease-in-out infinite;
+    }
+
+    @keyframes sporeFloat {
+      0%, 100% { transform: translate(0px, 0px); opacity: 0.35; }
+      50% { transform: translate(16px, -22px); opacity: 0.9; }
+    }
+
+    .spore-1 { animation: sporeFloat 3.0s ease-in-out infinite; }
+    .spore-2 { animation: sporeFloat 3.6s ease-in-out infinite 0.8s; }
+    .spore-3 { animation: sporeFloat 2.8s ease-in-out infinite 1.4s; }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Deep Mystical Jungle Canopy Sky -->
+        <linearGradient id="jungleSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#051B16" />
+          <stop offset="40%" stop-color="#0D3B2E" />
+          <stop offset="78%" stop-color="#14532D" />
+          <stop offset="100%" stop-color="#062018" />
+        </linearGradient>
+
+        <linearGradient id="treeTrunkDark" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#1C110A" />
+          <stop offset="50%" stop-color="#3E2312" />
+          <stop offset="100%" stop-color="#140B06" />
+        </linearGradient>
+
+        <linearGradient id="clearingGroundGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3F2E1D" />
+          <stop offset="45%" stop-color="#5C4026" />
+          <stop offset="85%" stop-color="#2D1D10" />
+          <stop offset="100%" stop-color="#140C06" />
+        </linearGradient>
+
+        <!-- Ivory Bone & Skull Shading -->
+        <linearGradient id="ivoryBoneGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFBEB" />
+          <stop offset="55%" stop-color="#E2E8F0" />
+          <stop offset="100%" stop-color="#94A3B8" />
+        </linearGradient>
+
+        <radialGradient id="boneMysteryGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.65" />
+          <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#2D1D10" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Locked Character Sheet Gradients for Episode 2 Four Brothers -->
+        <linearGradient id="brahminSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="65%" stop-color="#D4844A" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+
+        <!-- 1st Scholar: Deep Blue-Slate (#1E3A8A / #3B82F6) -->
+        <linearGradient id="scholar1BlueGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3B82F6" />
+          <stop offset="55%" stop-color="#1E3A8A" />
+          <stop offset="100%" stop-color="#172554" />
+        </linearGradient>
+
+        <!-- 2nd Scholar: Deep Crimson-Maroon (#991B1B / #DC2626) -->
+        <linearGradient id="scholar2RedGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#DC2626" />
+          <stop offset="55%" stop-color="#991B1B" />
+          <stop offset="100%" stop-color="#450A0A" />
+        </linearGradient>
+
+        <!-- 3rd Scholar: Saffron-Pitambara (#D97706 / #FACC15) -->
+        <linearGradient id="scholar3SaffronGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FACC15" />
+          <stop offset="50%" stop-color="#D97706" />
+          <stop offset="100%" stop-color="#78350F" />
+        </linearGradient>
+
+        <!-- 4th Brother (Subuddhi): Olive-Green (#15803D / #4ADE80) & White Dhoti -->
+        <linearGradient id="subuddhiGreenGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4ADE80" />
+          <stop offset="55%" stop-color="#15803D" />
+          <stop offset="100%" stop-color="#052E16" />
+        </linearGradient>
+
+        <!-- Ornate Amar Chitra Katha Border Gradient -->
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <!-- CAMERA RIG START -->
+      <g class="camera-rig">
+        <!-- 1. Dense Jungle Backdrop -->
+        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#jungleSkyGrad)" />
+
+        <!-- Background Jungle Tree Trunks & Vines -->
+        <g stroke="#1A110B" stroke-width="5" stroke-linejoin="round">
+          <path d="M10,1380 L30,240 L125,240 L145,1380 Z" fill="url(#treeTrunkDark)" />
+          <path d="M210,1260 L225,320 L280,320 L295,1260 Z" fill="url(#treeTrunkDark)" opacity="0.85" />
+          <path d="M800,1260 L815,320 L870,320 L885,1260 Z" fill="url(#treeTrunkDark)" opacity="0.85" />
+          <path d="M940,1380 L960,240 L1065,240 L1085,1380 Z" fill="url(#treeTrunkDark)" />
+
+          <!-- Hanging Vines -->
+          <g fill="none" stroke="#065F46" stroke-width="6" stroke-linecap="round">
+            <path d="M180,240 Q170,460 195,660" />
+            <path d="M440,210 Q455,410 435,580" />
+            <path d="M660,210 Q645,410 665,580" />
+            <path d="M900,240 Q915,460 890,660" />
+          </g>
+
+          <!-- Top Canopy -->
+          <path d="M-80,340 C80,420 260,370 400,290 C540,370 720,370 860,290 C980,360 1080,380 1160,330 L1160,-80 L-80,-80 Z"
+            fill="#022C22" />
+        </g>
+
+        <!-- Filtered Sunbeams lighting the Forest Clearing -->
+        <polygon class="forest-sunbeams" points="340,220 740,220 960,1640 120,1640" fill="#FEF08A" />
+
+        <!-- 2. FOREST CLEARING GROUND -->
+        <path d="M-80,1150 Q540,1080 1160,1150 L1160,2000 L-80,2000 Z"
+          fill="url(#clearingGroundGrad)" stroke="#1A110B" stroke-width="5" />
+
+        <!-- 3. THE FOUR BRAHMIN BROTHERS STANDING AROUND THE CLEARING LOOKING DOWN IN SURPRISE (Silent Narrator Scene) -->
+
+        <!-- Scholar 1 (Far Left: Deep Blue-Slate Angavastra) -->
+        <g class="brother-inspect-1">
+          <path d="M125,995 C158,972 222,975 248,1005 L262,1340 L115,1340 Z"
+            fill="url(#scholar1BlueGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <path d="M142,1000 L225,1215" stroke="#FFD166" stroke-width="5" />
+          <!-- Hand raised in curiosity -->
+          <path d="M238,1025 C268,1055 288,1095 298,1135"
+            fill="none" stroke="url(#brahminSkin)" stroke-width="20" stroke-linecap="round" />
+          <path d="M238,1025 C268,1055 288,1095 298,1135"
+            fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
+          <!-- Head tilted down looking at the bones -->
+          <g transform="rotate(14 190 935)">
+            <rect x="168" y="942" width="34" height="44" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M154,860 L218,860 L214,922 C210,944 194,956 186,956 C178,956 162,944 158,922 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M152,884 C150,846 220,846 220,884 Z" fill="#111827" />
+            <circle cx="164" cy="846" r="14" fill="#111827" />
+            <circle cx="182" cy="908" r="4" fill="#111827" />
+            <circle cx="204" cy="908" r="4" fill="#111827" />
+            <ellipse cx="192" cy="936" rx="6" ry="4.5" fill="#450A0A" stroke="#1A110B" stroke-width="2" />
+          </g>
+        </g>
+
+        <!-- Scholar 2 (Mid-Left: Deep Crimson-Maroon Angavastra) -->
+        <g class="brother-inspect-2">
+          <path d="M315,965 C345,945 405,948 430,975 L442,1290 L305,1290 Z"
+            fill="url(#scholar2RedGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <path d="M332,970 L408,1180" stroke="#FFD166" stroke-width="4.5" />
+          <g transform="rotate(12 375 910)">
+            <rect x="355" y="914" width="32" height="42" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M342,835 L404,835 L400,895 C396,916 380,928 373,928 C366,928 350,916 346,895 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M340,858 C338,822 406,822 406,858 Z" fill="#111827" />
+            <circle cx="394" cy="822" r="14" fill="#111827" />
+            <circle cx="368" cy="882" r="3.8" fill="#111827" />
+            <circle cx="390" cy="882" r="3.8" fill="#111827" />
+            <line x1="366" y1="908" x2="388" y2="908" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- Scholar 3 (Mid-Right: Saffron-Pitambara Angavastra + Jata-Joot) -->
+        <g class="brother-inspect-3">
+          <path d="M645,965 C675,945 735,948 760,975 L772,1290 L635,1290 Z"
+            fill="url(#scholar3SaffronGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <path d="M745,970 L668,1180" stroke="#FFFBEB" stroke-width="4.5" />
+          <g transform="rotate(-12 705 910)">
+            <rect x="688" y="914" width="32" height="42" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M674,835 L736,835 L732,895 C728,916 712,928 705,928 C698,928 682,916 678,895 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M672,858 C670,822 738,822 738,858 Z" fill="#111827" />
+            <path d="M690,828 C690,805 720,805 720,828 Z" fill="#111827" />
+            <circle cx="688" cy="882" r="3.8" fill="#111827" />
+            <circle cx="710" cy="882" r="3.8" fill="#111827" />
+            <line x1="690" y1="908" x2="712" y2="908" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- 4th Brother — Subuddhi (Far Right: Olive-Green Angavastra & White Dhoti, Cautious & Alert) -->
+        <g class="brother-inspect-4">
+          <path d="M832,995 C862,972 925,975 952,1005 L965,1340 L818,1340 Z"
+            fill="url(#subuddhiGreenGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <!-- Hand raised cautiously -->
+          <path d="M838,1025 C808,1055 788,1095 778,1135"
+            fill="none" stroke="url(#brahminSkin)" stroke-width="20" stroke-linecap="round" />
+          <path d="M838,1025 C808,1055 788,1095 778,1135"
+            fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
+          <g transform="rotate(-14 890 935)">
+            <rect x="875" y="942" width="34" height="44" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M860,860 L924,860 L920,922 C916,944 900,956 892,956 C884,956 868,944 864,922 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M858,884 C856,846 926,846 926,884 Z" fill="#111827" />
+            <circle cx="914" cy="846" r="14" fill="#111827" />
+            <circle cx="876" cy="908" r="4" fill="#111827" />
+            <circle cx="898" cy="908" r="4" fill="#111827" />
+            <line x1="878" y1="936" x2="900" y2="936" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- 4. SCATTERED SKELETON & SKULL OF THE DEAD LION IN THE CENTER CLEARING -->
+        <g>
+          <!-- Mystery Glow around the Scattered Bones -->
+          <ellipse class="skeleton-aura" cx="540" cy="1480" rx="340" ry="135" fill="url(#boneMysteryGlow)" />
+
+          <!-- Ground Shadow under Bones -->
+          <ellipse cx="540" cy="1510" rx="310" ry="65" fill="#140C06" opacity="0.65" />
+
+          <!-- Scattered Ribcage Bones (Disconnected on Dirt) -->
+          <g fill="none" stroke="url(#ivoryBoneGrad)" stroke-width="14" stroke-linecap="round">
+            <path d="M460,1415 Q495,1375 545,1405" />
+            <path d="M495,1445 Q535,1400 585,1435" />
+            <path d="M535,1475 Q575,1430 625,1465" />
+            <path d="M430,1455 Q465,1495 515,1485" />
+          </g>
+          <g fill="none" stroke="#1A110B" stroke-width="4" stroke-linecap="round">
+            <path d="M460,1415 Q495,1375 545,1405" />
+            <path d="M495,1445 Q535,1400 585,1435" />
+            <path d="M535,1475 Q575,1430 625,1465" />
+            <path d="M430,1455 Q465,1495 515,1485" />
+          </g>
+
+          <!-- Scattered Femur / Leg Bones & Claw Bones -->
+          <g fill="url(#ivoryBoneGrad)" stroke="#1A110B" stroke-width="4.5" stroke-linejoin="round">
+            <!-- Long Femur Bone Left -->
+            <g transform="rotate(-24 335 1485)">
+              <rect x="265" y="1475" width="140" height="20" rx="8" />
+              <circle cx="265" cy="1474" r="14" />
+              <circle cx="265" cy="1496" r="14" />
+              <circle cx="405" cy="1474" r="14" />
+              <circle cx="405" cy="1496" r="14" />
+            </g>
+
+            <!-- Long Femur Bone Right -->
+            <g transform="rotate(18 715 1445)">
+              <rect x="645" y="1435" width="145" height="20" rx="8" />
+              <circle cx="645" cy="1434" r="14" />
+              <circle cx="645" cy="1456" r="14" />
+              <circle cx="790" cy="1434" r="14" />
+              <circle cx="790" cy="1456" r="14" />
+            </g>
+
+            <!-- Spine Vertebrae Fragments -->
+            <rect x="575" y="1370" width="24" height="18" rx="5" transform="rotate(15 587 1379)" />
+            <rect x="608" y="1382" width="24" height="18" rx="5" transform="rotate(28 620 1391)" />
+            <rect x="638" y="1402" width="24" height="18" rx="5" transform="rotate(40 650 1411)" />
+
+            <!-- Lower Leg & Paw Bones in Foreground -->
+            <g transform="rotate(12 455 1565)">
+              <rect x="395" y="1556" width="115" height="16" rx="6" />
+              <circle cx="395" cy="1555" r="11" />
+              <circle cx="395" cy="1573" r="11" />
+              <circle cx="510" cy="1564" r="12" />
+            </g>
+          </g>
+
+          <!-- PROMINENT LION SKULL WITH LARGE FANGS (Centerpiece Clue!) -->
+          <g transform="translate(565, 1485) rotate(-8)">
+            <!-- Cranium & Snout -->
+            <path d="M-35,-38 C-15,-68 45,-68 68,-38 L98,-12 L88,24 L35,28 L-28,22 C-48,8 -48,-18 -35,-38 Z"
+              fill="url(#ivoryBoneGrad)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+            <!-- Cheekbone Arch (Zygomatic) -->
+            <path d="M-15,-5 Q15,15 45,-5" fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+            <!-- Dark Hollow Eye Socket -->
+            <ellipse cx="18" cy="-24" rx="18" ry="14" fill="#1A110B" />
+            <!-- Nasal Cavity -->
+            <polygon points="75,-16 94,-8 78,4" fill="#1A110B" />
+            <!-- Upper Razor Lion Fangs -->
+            <polygon points="62,22 68,46 76,22" fill="#FFFBEB" stroke="#1A110B" stroke-width="3" />
+            <polygon points="80,22 86,44 92,20" fill="#FFFBEB" stroke="#1A110B" stroke-width="3" />
+            <!-- Detached Lower Jawbone with Lower Fangs nearby -->
+            <path d="M12,52 L85,46 L92,62 L24,68 Z"
+              fill="url(#ivoryBoneGrad)" stroke="#1A110B" stroke-width="4.5" stroke-linejoin="round" />
+            <polygon points="72,48 76,34 82,47" fill="#FFFBEB" stroke="#1A110B" stroke-width="2.5" />
+          </g>
+
+          <!-- Discovery Alert Emblem above the Lion Skull -->
+          <g class="skull-discovery-sigil" pointer-events="none">
+            <circle cx="540" cy="1245" r="36" fill="#14192E" opacity="0.9" stroke="#FFD166" stroke-width="5" />
+            <rect x="534" y="1224" width="12" height="26" rx="5" fill="#FACC15" />
+            <circle cx="540" cy="1262" r="6.5" fill="#E63946" />
+          </g>
+        </g>
+
+        <!-- Floating Mystical Forest Spores -->
+        <g fill="#FEF08A">
+          <circle class="spore-1" cx="280" cy="1240" r="5" />
+          <circle class="spore-2" cx="760" cy="1220" r="6" fill="#4ADE80" />
+          <circle class="spore-3" cx="540" cy="1340" r="4.5" />
+        </g>
+      </g>
+      <!-- CAMERA RIG END -->
+
+      <!-- 5. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

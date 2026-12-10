@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 2 - Scene 12 (5.0s Climbing Tall Tree)</title>
+  <style>
+    /* Reset and responsive 9:16 frame (renders at exact 1080x1920 in html_to_mp4 & fits mobile preview) */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #06100D;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* =====================================================================
+       EXACT 5.0s MULTI-STAGE TIMELINE (Matches 75.0s - 80.0s Voiceover)
+       "चौथा भाई बोला, ठीक है, पर एक क्षण रुको, मुझे इस ऊँचे पेड़ पर चढ़ जाने दो!"
+       - 0.0s - 2.5s (0% - 50%): Subuddhi speaks on ground pointing up toward the tall tree branch
+       - 2.5s - 5.0s (50% - 100%): Camera tilts upward as Subuddhi climbs onto the high branch & settles safely!
+       ===================================================================== */
+
+    @keyframes climbTiltCam50s {
+      0% {
+        transform: scale(1.04) translate(-12px, -45px);
+      }
+      46% {
+        transform: scale(1.06) translate(-16px, -35px);
+      }
+      65% {
+        transform: scale(1.1) translate(12px, 55px);
+      }
+      100% {
+        transform: scale(1.12) translate(18px, 72px);
+      }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 1020px;
+      animation: climbTiltCam50s 5.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Subuddhi climbing from ground (y=1220) up onto the high branch (y=655) between 2.5s and 4.5s */
+    @keyframes subuddhiClimbAction {
+      0%, 48% {
+        transform: translate(0px, 0px) scale(1);
+      }
+      62% {
+        transform: translate(-35px, -210px) scale(0.88);
+      }
+      78% {
+        transform: translate(-85px, -415px) scale(0.76);
+      }
+      90%, 100% {
+        transform: translate(-125px, -555px) scale(0.72);
+      }
+    }
+
+    .subuddhi-climber {
+      transform-origin: 760px 1220px;
+      animation: subuddhiClimbAction 5.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Pointing/climbing arm motion */
+    @keyframes climbArmSwing {
+      0%, 48% {
+        transform: rotate(-18deg) translate(0px, 0px);
+      }
+      65% {
+        transform: rotate(-42deg) translate(-10px, -18px);
+      }
+      85%, 100% {
+        transform: rotate(8deg) translate(4px, 6px);
+      }
+    }
+
+    .subuddhi-arm {
+      transform-origin: 720px 1045px;
+      animation: climbArmSwing 5.9s ease-in-out forwards;
+    }
+
+    /* Lip-sync animation ONLY for 4th Brother during speaking phase (0.0s - 2.5s) */
+    @keyframes subuddhiSpeakPhase {
+      0%, 6% { transform: scaleY(0.35); }
+      14% { transform: scaleY(1.22); }
+      24% { transform: scaleY(0.55); }
+      34% { transform: scaleY(1.28); }
+      44% { transform: scaleY(0.45); }
+      52%, 100% { transform: scaleY(0.2); }
+    }
+
+    .subuddhi-mouth-open {
+      transform-origin: 750px 948px;
+      animation: subuddhiSpeakPhase 5.9s ease-in-out forwards;
+    }
+
+    /* Glowing climb trajectory arc from ground to high branch */
+    @keyframes climbPathGlow {
+      0%, 45% {
+        opacity: 0.3;
+        stroke-dashoffset: 380;
+      }
+      75% {
+        opacity: 0.95;
+        stroke-dashoffset: 0;
+      }
+      100% {
+        opacity: 0.5;
+        stroke-dashoffset: -120;
+      }
+    }
+
+    .climb-trajectory-arrow {
+      animation: climbPathGlow 5.9s ease-out forwards;
+    }
+
+    /* Subtle idle breathing for the 3 arrogant scholars below (Silent) */
+    @keyframes scholarImpatient {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .scholars-below {
+      animation: scholarImpatient 2.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Deep Mystical Jungle Canopy Sky -->
+        <linearGradient id="jungleSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#051B16" />
+          <stop offset="42%" stop-color="#0D3B2E" />
+          <stop offset="80%" stop-color="#14532D" />
+          <stop offset="100%" stop-color="#062018" />
+        </linearGradient>
+
+        <linearGradient id="treeTrunkDark" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#1C110A" />
+          <stop offset="50%" stop-color="#3E2312" />
+          <stop offset="100%" stop-color="#140B06" />
+        </linearGradient>
+
+        <linearGradient id="clearingGroundGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3F2E1D" />
+          <stop offset="45%" stop-color="#5C4026" />
+          <stop offset="85%" stop-color="#2D1D10" />
+          <stop offset="100%" stop-color="#140C06" />
+        </linearGradient>
+
+        <!-- Lion Body Gradients (Locked Character Sheet) -->
+        <linearGradient id="lionFurGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F59E0B" />
+          <stop offset="50%" stop-color="#D97706" />
+          <stop offset="100%" stop-color="#92400E" />
+        </linearGradient>
+
+        <linearGradient id="lionManeGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#78350F" />
+          <stop offset="55%" stop-color="#451A03" />
+          <stop offset="100%" stop-color="#1C0A00" />
+        </linearGradient>
+
+        <!-- Locked Character Sheet Colors for Episode 2 Four Brothers -->
+        <linearGradient id="brahminSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="65%" stop-color="#D4844A" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+
+        <!-- 1st Scholar: Deep Blue-Slate (#1E3A8A / #3B82F6) -->
+        <linearGradient id="scholar1BlueGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3B82F6" />
+          <stop offset="100%" stop-color="#172554" />
+        </linearGradient>
+
+        <!-- 2nd Scholar: Deep Crimson-Maroon (#991B1B / #DC2626) -->
+        <linearGradient id="scholar2RedGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#DC2626" />
+          <stop offset="100%" stop-color="#450A0A" />
+        </linearGradient>
+
+        <!-- 3rd Scholar: Saffron-Pitambara (#D97706 / #FACC15) -->
+        <linearGradient id="scholar3SaffronGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FACC15" />
+          <stop offset="100%" stop-color="#78350F" />
+        </linearGradient>
+
+        <!-- 4th Brother (Subuddhi): Olive-Green (#15803D / #4ADE80) & White Dhoti -->
+        <linearGradient id="subuddhiGreenGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4ADE80" />
+          <stop offset="55%" stop-color="#15803D" />
+          <stop offset="100%" stop-color="#052E16" />
+        </linearGradient>
+
+        <linearGradient id="whiteDhotiGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFFFF" />
+          <stop offset="100%" stop-color="#CBD5E1" />
+        </linearGradient>
+
+        <!-- Ornate Amar Chitra Katha Border Gradient -->
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <!-- CAMERA RIG START -->
+      <g class="camera-rig">
+        <!-- 1. Dense Jungle Backdrop -->
+        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#jungleSkyGrad)" />
+
+        <!-- 2. TALL CLIMBABLE JUNGLE TREE ON UPPER/MID RIGHT WITH STRONG BRANCH AT y=665 -->
+        <g stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round">
+          <!-- Tall Trunk extending high up -->
+          <path d="M845,1480 C855,1120 865,760 855,320 L985,320 C995,760 985,1120 995,1480 Z"
+            fill="url(#treeTrunkDark)" />
+          <!-- Sturdy High Branch extending leftward to x=585, y=665 -->
+          <path d="M860,655 C765,645 665,650 585,675 C655,695 765,695 860,705 Z"
+            fill="url(#treeTrunkDark)" />
+          <!-- Lush Foliage Cluster on the High Branch -->
+          <path d="M555,655 C545,595 625,565 715,585 C795,565 885,595 875,655 C825,678 625,678 555,655 Z"
+            fill="#065F46" />
+          <!-- Left Background Trunk -->
+          <path d="M10,1380 L30,240 L125,240 L145,1380 Z" fill="url(#treeTrunkDark)" />
+          <!-- Top Jungle Canopy -->
+          <path d="M-80,340 C80,420 260,370 400,290 C540,370 720,370 860,290 C980,360 1080,380 1160,330 L1160,-80 L-80,-80 Z"
+            fill="#022C22" />
+        </g>
+
+        <!-- Glowing Climb Trajectory Arc from Ground to the High Branch -->
+        <g class="climb-trajectory-arrow" pointer-events="none">
+          <path d="M775,1120 C755,945 715,785 655,695"
+            fill="none" stroke="#4ADE80" stroke-width="7" stroke-dasharray="18 12" stroke-linecap="round" />
+          <polygon points="642,678 644,710 656,696 672,698" fill="#4ADE80" stroke="#1A110B" stroke-width="2.5" />
+        </g>
+
+        <!-- 3. FOREST CLEARING GROUND -->
+        <path d="M-80,1150 Q540,1080 1160,1150 L1160,2000 L-80,2000 Z"
+          fill="url(#clearingGroundGrad)" stroke="#1A110B" stroke-width="5" />
+
+        <!-- 4. THREE SCHOLARS & LIFELESS LION ON LEFT/CENTER (Silent) -->
+        <g class="scholars-below">
+          <!-- 1st Scholar (Far Left: Deep Blue-Slate - Silent) -->
+          <g>
+            <path d="M55,1035 C85,1015 138,1018 162,1045 L172,1350 L45,1350 Z"
+              fill="url(#scholar1BlueGrad)" stroke="#1A110B" stroke-width="4.5" />
+            <rect x="92" y="984" width="30" height="40" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M78,908 L136,908 L132,966 C128,986 114,998 107,998 C100,998 86,986 82,966 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M76,930 C74,895 138,895 138,930 Z" fill="#111827" />
+            <circle cx="88" cy="896" r="13" fill="#111827" />
+            <circle cx="98" cy="952" r="3.6" fill="#111827" />
+            <circle cx="118" cy="952" r="3.6" fill="#111827" />
+            <path d="M98,978 Q108,985 118,978" fill="none" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- 2nd Scholar (Mid-Left: Deep Crimson-Maroon - Silent) -->
+          <g>
+            <path d="M195,1015 C225,995 278,998 302,1025 L312,1330 L185,1330 Z"
+              fill="url(#scholar2RedGrad)" stroke="#1A110B" stroke-width="4.5" />
+            <rect x="232" y="964" width="30" height="40" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M218,888 L276,888 L272,946 C268,966 254,978 247,978 C240,978 226,966 222,946 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M216,910 C214,875 278,875 278,910 Z" fill="#111827" />
+            <circle cx="266" cy="876" r="13" fill="#111827" />
+            <circle cx="238" cy="932" r="3.6" fill="#111827" />
+            <circle cx="258" cy="932" r="3.6" fill="#111827" />
+            <path d="M238,958 Q248,965 258,958" fill="none" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- 3rd Scholar (Center-Left: Saffron-Pitambara + Jata-Joot - Ready to pour Kamandalu, Silent) -->
+          <g>
+            <path d="M355,1005 C388,982 448,985 474,1015 L485,1350 L345,1350 Z"
+              fill="url(#scholar3SaffronGrad)" stroke="#1A110B" stroke-width="5" />
+            <path d="M372,1010 L452,1235" stroke="#FFFBEB" stroke-width="5" />
+            <ellipse cx="332" cy="1185" rx="22" ry="28" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+            <rect x="398" y="952" width="32" height="42" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M384,872 L446,872 L442,932 C438,954 422,966 415,966 C408,966 392,954 388,932 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M382,896 C380,858 448,858 448,896 Z" fill="#111827" />
+            <path d="M400,866 C400,842 430,842 430,866 Z" fill="#111827" />
+            <circle cx="406" cy="918" r="3.8" fill="#111827" />
+            <circle cx="428" cy="918" r="3.8" fill="#111827" />
+            <path d="M406,946 Q417,953 428,946" fill="none" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- Formed Golden Lion lying lifeless in Lower Left Foreground -->
+          <g transform="translate(-85, 55) scale(0.9)">
+            <ellipse cx="460" cy="1575" rx="310" ry="48" fill="#140C06" opacity="0.7" />
+            <path d="M235,1425 C275,1365 465,1355 575,1395 C615,1435 605,1525 555,1552 L295,1552 C240,1535 215,1475 235,1425 Z"
+              fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="6.5" stroke-linejoin="round" />
+            <path d="M515,1475 L675,1535 C698,1542 698,1565 672,1568 L505,1555 Z"
+              fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="6" />
+            <path d="M515,1375 C545,1315 645,1310 685,1365 C715,1415 695,1495 635,1525 C575,1545 515,1495 505,1435 Z"
+              fill="url(#lionManeGrad)" stroke="#1A110B" stroke-width="6.5" />
+            <g transform="translate(645, 1418)">
+              <circle cx="-18" cy="-42" r="18" fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="5" />
+              <circle cx="32" cy="-38" r="18" fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="5" />
+              <path d="M-32,-28 C-12,-55 48,-52 68,-25 L92,5 C95,28 75,44 45,45 L-18,38 C-42,22 -42,-8 -32,-28 Z"
+                fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="6" />
+              <path d="M8,-14 Q24,-4 40,-14" fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+              <polygon points="74,-4 92,4 78,16" fill="#1A110B" />
+            </g>
+          </g>
+        </g>
+
+        <!-- 5. 4TH BROTHER — SUBUDDHI (OLIVE-GREEN ANGAVASTRA) SPEAKING THEN CLIMBING THE TALL TREE -->
+        <g class="subuddhi-climber">
+          <!-- White Dhoti -->
+          <path d="M665,1355 L835,1355 L865,1800 L765,1800 L750,1545 L725,1800 L625,1800 Z"
+            fill="url(#whiteDhotiGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <rect x="660" y="1342" width="180" height="28" rx="7"
+            fill="#15803D" stroke="#1A110B" stroke-width="5" />
+
+          <!-- Torso & Olive-Green Angavastra -->
+          <path d="M645,1025 C700,992 810,992 865,1028 L835,1350 L665,1350 Z"
+            fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path d="M645,1025 C700,1012 765,1115 815,1350 L665,1350 Z"
+            fill="url(#subuddhiGreenGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+
+          <!-- Arm Pointing Up / Reaching for High Tree Branch -->
+          <g class="subuddhi-arm">
+            <path d="M652,1045 C615,985 595,925 585,875"
+              fill="none" stroke="url(#brahminSkin)" stroke-width="28" stroke-linecap="round" />
+            <path d="M652,1045 C615,985 595,925 585,875"
+              fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+          </g>
+
+          <!-- 4TH BROTHER'S HEAD (Speaks in 0.0s - 2.5s, then silent while climbing) -->
+          <g>
+            <rect x="726" y="955" width="48" height="58" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5" />
+            <path d="M696,832 L808,832 L804,925 C800,964 772,984 752,984 C732,984 704,964 700,925 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+            <path d="M692,868 C688,806 812,806 812,868 C788,838 718,838 692,868 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="5" />
+            <circle cx="796" cy="816" r="21" fill="#111827" stroke="#1A110B" stroke-width="5" />
+
+            <!-- Eyes glancing up toward the High Branch -->
+            <ellipse cx="730" cy="902" rx="11.5" ry="6.8" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="726" cy="900" r="4.4" fill="#111827" />
+            <ellipse cx="774" cy="902" rx="11.5" ry="6.8" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="770" cy="900" r="4.4" fill="#111827" />
+
+            <path d="M752,898 L748,926 L758,928" fill="none" stroke="#8C4A19" stroke-width="4" stroke-linecap="round" />
+
+            <!-- Speaking Mouth (0.0s - 2.5s) -->
+            <g>
+              <ellipse class="subuddhi-mouth-open" cx="752" cy="952" rx="13.5" ry="8"
+                fill="#450A0A" stroke="#1A110B" stroke-width="2.5" />
+              <path d="M738,950 Q752,945 766,950" fill="none" stroke="#1A110B" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+          </g>
+        </g>
+      </g>
+      <!-- CAMERA RIG END -->
+
+      <!-- 6. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 2 - Scene 9 (7.5s Lion Body Formation)</title>
+  <style>
+    /* Reset and responsive 9:16 frame (renders at exact 1080x1920 in html_to_mp4 & fits mobile preview) */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #06100D;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* =====================================================================
+       EXACT 7.5s MULTI-STAGE TIMELINE (Matches 55.5s - 63.0s Voiceover)
+       "पहले और दूसरे मित्र ने मंत्र पढ़ा, और देखते ही देखते हड्डियाँ जुड़कर एक विशाल, मांसल शेर का शरीर बन गईं!"
+       - 0.0s - 3.5s (0% - 47%): 1st & 2nd Scholars chant; Blue arcane rays fuse skeleton
+       - 3.5s - 7.5s (47% - 100%): Crimson vital energy wraps skeleton into a massive muscular golden lion body!
+       ===================================================================== */
+
+    @keyframes transformationCam75s {
+      0% {
+        transform: scale(1) translate(0px, 0px);
+      }
+      45% {
+        transform: scale(1.06) translate(0px, -18px);
+      }
+      100% {
+        transform: scale(1.16) translate(0px, -48px);
+      }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 1320px;
+      animation: transformationCam75s 8.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Stage 1 (0.0s - 3.8s): Blue Arcane Energy Aura & Rays from 1st Scholar */
+    @keyframes blueSpellTimeline {
+      0% {
+        opacity: 0.25;
+        transform: scale(0.92);
+      }
+      22% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+      48% {
+        opacity: 0.85;
+        transform: scale(1);
+      }
+      62%, 100% {
+        opacity: 0;
+        transform: scale(0.85);
+      }
+    }
+
+    .blue-spell-layer {
+      transform-origin: 540px 1440px;
+      animation: blueSpellTimeline 8.4s ease-in-out forwards;
+    }
+
+    /* Stage 2 (3.2s - 7.5s): Crimson Vital Energy Aura & Rays from 2nd Scholar */
+    @keyframes crimsonSpellTimeline {
+      0%, 36% {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      52% {
+        opacity: 1;
+        transform: scale(1.08);
+      }
+      85%, 100% {
+        opacity: 0.85;
+        transform: scale(1.02);
+      }
+    }
+
+    .crimson-spell-layer {
+      transform-origin: 540px 1440px;
+      animation: crimsonSpellTimeline 8.4s ease-in-out forwards;
+    }
+
+    /* Skeleton Fading Out as Muscular Lion Body Forms Over It (3.5s - 5.5s) */
+    @keyframes skeletonToFleshFade {
+      0%, 42% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      68%, 100% {
+        opacity: 0;
+        transform: scale(1.03);
+      }
+    }
+
+    .lion-skeleton-stage {
+      transform-origin: 540px 1470px;
+      animation: skeletonToFleshFade 8.4s ease-in-out forwards;
+    }
+
+    /* Massive Muscular Lion Body Materializing in Crimson-Gold Light (3.5s - 7.5s) */
+    @keyframes lionBodyMaterialize {
+      0%, 38% {
+        opacity: 0;
+        transform: scale(0.9) translateY(15px);
+      }
+      62% {
+        opacity: 1;
+        transform: scale(1.03) translateY(0px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0px);
+      }
+    }
+
+    .lion-muscular-body {
+      transform-origin: 540px 1470px;
+      animation: lionBodyMaterialize 8.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Scholars Chanting Posture (Silent Narrator Scene - No Lip Movement) */
+    @keyframes chantSway {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .chanting-scholars {
+      animation: chantSway 2.4s ease-in-out infinite;
+    }
+
+    /* Rotating Sacred Mantra Yantra Ring on Ground around the Lion */
+    @keyframes groundYantraSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .ground-yantra {
+      transform-origin: 540px 1510px;
+      animation: groundYantraSpin 18s linear infinite;
+    }
+
+    /* Floating mystical energy particles */
+    @keyframes sparkRise {
+      0% { transform: translateY(15px); opacity: 0; }
+      35% { opacity: 1; }
+      100% { transform: translateY(-180px); opacity: 0; }
+    }
+
+    .spark-1 { animation: sparkRise 2.8s ease-out infinite; }
+    .spark-2 { animation: sparkRise 3.2s ease-out infinite 0.8s; }
+    .spark-3 { animation: sparkRise 2.6s ease-out infinite 1.5s; }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Deep Mystical Jungle Canopy Sky -->
+        <linearGradient id="jungleSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#051B16" />
+          <stop offset="42%" stop-color="#0D3B2E" />
+          <stop offset="80%" stop-color="#14532D" />
+          <stop offset="100%" stop-color="#062018" />
+        </linearGradient>
+
+        <linearGradient id="treeTrunkDark" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#1C110A" />
+          <stop offset="50%" stop-color="#3E2312" />
+          <stop offset="100%" stop-color="#140B06" />
+        </linearGradient>
+
+        <linearGradient id="clearingGroundGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3F2E1D" />
+          <stop offset="45%" stop-color="#5C4026" />
+          <stop offset="85%" stop-color="#2D1D10" />
+          <stop offset="100%" stop-color="#140C06" />
+        </linearGradient>
+
+        <!-- Blue & Crimson Mantra Auras -->
+        <radialGradient id="blueSpellAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.95" />
+          <stop offset="42%" stop-color="#3B82F6" stop-opacity="0.52" />
+          <stop offset="75%" stop-color="#1D4ED8" stop-opacity="0.2" />
+          <stop offset="100%" stop-color="#140C06" stop-opacity="0" />
+        </radialGradient>
+
+        <radialGradient id="crimsonSpellAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FECACA" stop-opacity="0.95" />
+          <stop offset="42%" stop-color="#EF4444" stop-opacity="0.55" />
+          <stop offset="75%" stop-color="#991B1B" stop-opacity="0.24" />
+          <stop offset="100%" stop-color="#140C06" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Ivory Bone & Locked Golden-Brown Lion Gradients (#D97706 / #92400E) -->
+        <linearGradient id="ivoryBoneGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFFBEB" />
+          <stop offset="55%" stop-color="#E2E8F0" />
+          <stop offset="100%" stop-color="#94A3B8" />
+        </linearGradient>
+
+        <linearGradient id="lionFurGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F59E0B" />
+          <stop offset="50%" stop-color="#D97706" />
+          <stop offset="100%" stop-color="#92400E" />
+        </linearGradient>
+
+        <linearGradient id="lionManeGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#78350F" />
+          <stop offset="55%" stop-color="#451A03" />
+          <stop offset="100%" stop-color="#1C0A00" />
+        </linearGradient>
+
+        <!-- Locked Character Sheet Colors for Episode 2 Four Brothers -->
+        <linearGradient id="brahminSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="65%" stop-color="#D4844A" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+
+        <!-- 1st Scholar: Deep Blue-Slate (#1E3A8A / #3B82F6) -->
+        <linearGradient id="scholar1BlueGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3B82F6" />
+          <stop offset="100%" stop-color="#172554" />
+        </linearGradient>
+
+        <!-- 2nd Scholar: Deep Crimson-Maroon (#991B1B / #DC2626) -->
+        <linearGradient id="scholar2RedGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#DC2626" />
+          <stop offset="100%" stop-color="#450A0A" />
+        </linearGradient>
+
+        <!-- 3rd Scholar: Saffron-Pitambara (#D97706 / #FACC15) -->
+        <linearGradient id="scholar3SaffronGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FACC15" />
+          <stop offset="100%" stop-color="#78350F" />
+        </linearGradient>
+
+        <!-- 4th Brother (Subuddhi): Olive-Green (#15803D / #4ADE80) -->
+        <linearGradient id="subuddhiGreenGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4ADE80" />
+          <stop offset="100%" stop-color="#052E16" />
+        </linearGradient>
+
+        <!-- Ornate Amar Chitra Katha Border Gradient -->
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <!-- CAMERA RIG START -->
+      <g class="camera-rig">
+        <!-- 1. Dense Jungle Backdrop -->
+        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#jungleSkyGrad)" />
+
+        <!-- Jungle Tree Trunks & Canopy -->
+        <g stroke="#1A110B" stroke-width="5" stroke-linejoin="round">
+          <path d="M10,1380 L30,240 L125,240 L145,1380 Z" fill="url(#treeTrunkDark)" />
+          <path d="M940,1380 L960,240 L1065,240 L1085,1380 Z" fill="url(#treeTrunkDark)" />
+          <path d="M-80,340 C80,420 260,370 400,290 C540,370 720,370 860,290 C980,360 1080,380 1160,330 L1160,-80 L-80,-80 Z"
+            fill="#022C22" />
+        </g>
+
+        <!-- 2. FOREST CLEARING GROUND -->
+        <path d="M-80,1150 Q540,1080 1160,1150 L1160,2000 L-80,2000 Z"
+          fill="url(#clearingGroundGrad)" stroke="#1A110B" stroke-width="5" />
+
+        <!-- 3. FOUR BROTHERS IN BACKGROUND (1st & 2nd Chanting Spells, 3rd & 4th Watching - Silent Narrator Scene) -->
+        <g class="chanting-scholars">
+          <!-- 1st Scholar (Left: Deep Blue-Slate - Raising Mantra Hand) -->
+          <g>
+            <path d="M155,985 C188,962 252,965 278,995 L292,1310 L145,1310 Z"
+              fill="url(#scholar1BlueGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+            <path d="M172,990 L255,1205" stroke="#FFD166" stroke-width="5" />
+            <!-- Raised Mantra Arm -->
+            <path d="M268,1015 C305,1045 335,1075 365,1095"
+              fill="none" stroke="url(#brahminSkin)" stroke-width="22" stroke-linecap="round" />
+            <path d="M268,1015 C305,1045 335,1075 365,1095"
+              fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
+            <circle cx="368" cy="1098" r="16" fill="#60A5FA" opacity="0.85" />
+            <!-- Head (Silent) -->
+            <rect x="200" y="932" width="34" height="44" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M186,850 L250,850 L246,912 C242,934 226,946 218,946 C210,946 194,934 190,912 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M184,874 C182,836 252,836 252,874 Z" fill="#111827" />
+            <circle cx="196" cy="836" r="14" fill="#111827" />
+            <circle cx="212" cy="898" r="4" fill="#111827" />
+            <circle cx="234" cy="898" r="4" fill="#111827" />
+            <line x1="210" y1="926" x2="232" y2="926" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- 2nd Scholar (Center-Left: Deep Crimson-Maroon - Raising Mantra Hand) -->
+          <g>
+            <path d="M365,965 C395,945 455,948 480,975 L492,1280 L355,1280 Z"
+              fill="url(#scholar2RedGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+            <path d="M382,970 L458,1180" stroke="#FFD166" stroke-width="4.5" />
+            <!-- Raised Crimson Mantra Arm -->
+            <path d="M468,995 C495,1035 515,1065 535,1088"
+              fill="none" stroke="url(#brahminSkin)" stroke-width="22" stroke-linecap="round" />
+            <path d="M468,995 C495,1035 515,1065 535,1088"
+              fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
+            <circle cx="538" cy="1092" r="16" fill="#EF4444" opacity="0.85" />
+            <!-- Head (Silent) -->
+            <rect x="405" y="914" width="32" height="42" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M392,835 L454,835 L450,895 C446,916 430,928 423,928 C416,928 400,916 396,895 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M390,858 C388,822 456,822 456,858 Z" fill="#111827" />
+            <circle cx="444" cy="822" r="14" fill="#111827" />
+            <circle cx="414" cy="882" r="3.8" fill="#111827" />
+            <circle cx="436" cy="882" r="3.8" fill="#111827" />
+            <line x1="414" y1="908" x2="436" y2="908" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- 3rd Scholar (Center-Right: Saffron-Pitambara + Jata-Joot - Watching eagerly, Silent) -->
+          <g>
+            <path d="M605,965 C635,945 695,948 720,975 L732,1280 L595,1280 Z"
+              fill="url(#scholar3SaffronGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+            <rect x="645" y="914" width="32" height="42" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M632,835 L694,835 L690,895 C686,916 670,928 663,928 C656,928 640,916 636,895 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M630,858 C628,822 696,822 696,858 Z" fill="#111827" />
+            <path d="M648,828 C648,805 678,805 678,828 Z" fill="#111827" />
+            <circle cx="652" cy="882" r="3.8" fill="#111827" />
+            <circle cx="674" cy="882" r="3.8" fill="#111827" />
+            <path d="M652,908 Q663,915 674,908" fill="none" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- 4th Brother — Subuddhi (Far Right: Olive-Green Angavastra - Stepping back in alarm, Silent) -->
+          <g>
+            <path d="M815,995 C845,972 908,975 935,1005 L948,1310 L802,1310 Z"
+              fill="url(#subuddhiGreenGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+            <rect x="858" y="942" width="34" height="44" fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M844,860 L908,860 L904,922 C900,944 884,956 876,956 C868,956 852,944 848,922 Z"
+              fill="url(#brahminSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M842,884 C840,846 910,846 910,884 Z" fill="#111827" />
+            <circle cx="898" cy="846" r="14" fill="#111827" />
+            <circle cx="862" cy="908" r="4" fill="#111827" />
+            <circle cx="884" cy="908" r="4" fill="#111827" />
+            <line x1="864" y1="936" x2="886" y2="936" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- 4. ROTATING MANTRA YANTRA CIRCLE ON CLEARING GROUND -->
+        <g transform="translate(0, 860) scale(1, 0.38)">
+          <g class="ground-yantra" fill="none" stroke="#FFD166">
+            <circle cx="540" cy="1720" r="350" stroke-width="6" stroke-dasharray="24 14" opacity="0.75" />
+            <polygon points="540,1370 635,1625 890,1720 635,1815 540,2070 445,1815 190,1720 445,1625"
+              stroke="#38BDF8" stroke-width="5" opacity="0.65" />
+          </g>
+        </g>
+
+        <!-- 5. STAGE 1 (0.0s - 3.5s): BLUE ARCANE RAYS & ASSEMBLED LION SKELETON -->
+        <g class="blue-spell-layer">
+          <ellipse cx="540" cy="1480" rx="360" ry="155" fill="url(#blueSpellAura)" />
+          <path d="M368,1098 L390,1440 M368,1098 L540,1440 M368,1098 L690,1440"
+            fill="none" stroke="#60A5FA" stroke-width="7" stroke-dasharray="18 12" stroke-linecap="round" />
+        </g>
+
+        <!-- LION SKELETON (Fades out smoothly as flesh & golden fur wrap around it) -->
+        <g class="lion-skeleton-stage">
+          <g fill="url(#ivoryBoneGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round">
+            <!-- Hind & Front Leg Bones -->
+            <rect x="335" y="1445" width="115" height="22" rx="8" transform="rotate(-35 392 1456)" />
+            <rect x="325" y="1505" width="105" height="20" rx="7" transform="rotate(25 377 1515)" />
+            <rect x="635" y="1465" width="110" height="22" rx="8" transform="rotate(35 690 1476)" />
+            <!-- Spine -->
+            <rect x="425" y="1405" width="32" height="24" rx="6" />
+            <rect x="465" y="1400" width="32" height="24" rx="6" />
+            <rect x="505" y="1400" width="32" height="24" rx="6" />
+            <rect x="545" y="1405" width="32" height="24" rx="6" />
+          </g>
+          <!-- Ribcage -->
+          <g fill="none" stroke="url(#ivoryBoneGrad)" stroke-width="15" stroke-linecap="round">
+            <path d="M525,1415 Q505,1480 538,1515" />
+            <path d="M565,1415 Q545,1485 578,1520" />
+            <path d="M605,1418 Q585,1485 618,1518" />
+          </g>
+          <!-- Lion Skull -->
+          <g transform="translate(715, 1425) rotate(-4)">
+            <path d="M-36,-38 C-14,-68 46,-68 70,-38 L100,-12 L90,24 L36,28 L-28,22 C-48,8 -48,-18 -36,-38 Z"
+              fill="url(#ivoryBoneGrad)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+            <ellipse cx="18" cy="-24" rx="18" ry="14" fill="#1A110B" />
+            <polygon points="62,22 68,46 76,22" fill="#FFFBEB" stroke="#1A110B" stroke-width="3" />
+          </g>
+        </g>
+
+        <!-- 6. STAGE 2 (3.5s - 7.5s): CRIMSON VITAL RAYS & MASSIVE MUSCULAR GOLDEN LION BODY (STILL LIFELESS / EYES CLOSED) -->
+        <g class="crimson-spell-layer">
+          <ellipse cx="540" cy="1480" rx="370" ry="165" fill="url(#crimsonSpellAura)" />
+          <path d="M538,1092 L390,1440 M538,1092 L540,1440 M538,1092 L710,1420"
+            fill="none" stroke="#F87171" stroke-width="8" stroke-dasharray="18 12" stroke-linecap="round" />
+        </g>
+
+        <g class="lion-muscular-body">
+          <!-- Heavy Ground Shadow -->
+          <ellipse cx="540" cy="1575" rx="330" ry="52" fill="#140C06" opacity="0.72" />
+
+          <!-- Muscular Tail with Dark Tuft -->
+          <path d="M315,1425 C255,1415 225,1465 255,1515"
+            fill="none" stroke="url(#lionFurGrad)" stroke-width="20" stroke-linecap="round" />
+          <path d="M315,1425 C255,1415 225,1465 255,1515"
+            fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+          <ellipse cx="258" cy="1520" rx="18" ry="12" transform="rotate(35 258 1520)"
+            fill="url(#lionManeGrad)" stroke="#1A110B" stroke-width="4" />
+
+          <!-- Powerful Hind Legs & Paws lying on ground -->
+          <path d="M310,1435 C285,1495 315,1555 385,1562 L445,1562 C455,1542 435,1528 405,1528 L375,1495 Z"
+            fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+
+          <!-- Massive Muscular Golden-Brown Lion Torso (Recumbent / Lifeless Statue before Scene 13) -->
+          <path d="M305,1425 C345,1365 535,1355 645,1395 C685,1435 675,1525 625,1552 L365,1552 C310,1535 285,1475 305,1425 Z"
+            fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="6.5" stroke-linejoin="round" />
+          <!-- Muscular Shoulder & Rib Contours -->
+          <path d="M445,1425 Q485,1475 465,1525 M535,1415 Q575,1465 565,1515"
+            fill="none" stroke="#78350F" stroke-width="4.5" stroke-linecap="round" />
+
+          <!-- Heavy Forelegs & Large Claws Extended Forward -->
+          <path d="M585,1475 L745,1535 C768,1542 768,1565 742,1568 L575,1555 Z"
+            fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path d="M615,1495 L775,1552 C798,1558 798,1580 772,1582 L605,1568 Z"
+            fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+
+          <!-- Thick Shaggy Dark Brown Mane (Ayala) -->
+          <path d="M585,1375 C615,1315 715,1310 755,1365 C785,1415 765,1495 705,1525 C645,1545 585,1495 575,1435 Z"
+            fill="url(#lionManeGrad)" stroke="#1A110B" stroke-width="6.5" stroke-linejoin="round" />
+
+          <!-- Massive Lion Head (Eyes Closed — Lifeless Statue yet!) -->
+          <g transform="translate(715, 1418)">
+            <!-- Rounded Lion Ears -->
+            <circle cx="-18" cy="-42" r="18" fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="5" />
+            <circle cx="32" cy="-38" r="18" fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="5" />
+            <!-- Face & Broad Muzzle -->
+            <path d="M-32,-28 C-12,-55 48,-52 68,-25 L92,5 C95,28 75,44 45,45 L-18,38 C-42,22 -42,-8 -32,-28 Z"
+              fill="url(#lionFurGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+            <!-- Closed Heavy Eyelids (Still Lifeless Statue until 3rd Friend breathes life!) -->
+            <path d="M8,-14 Q24,-4 40,-14" fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+            <!-- Dark Lion Nose & Closed Jaws -->
+            <polygon points="74,-4 92,4 78,16" fill="#1A110B" />
+            <path d="M42,28 Q68,32 88,22" fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- Rising Mystical Sparks -->
+        <g fill="#FEF08A">
+          <circle class="spark-1" cx="420" cy="1460" r="6" fill="#60A5FA" />
+          <circle class="spark-2" cx="640" cy="1450" r="7" fill="#F87171" />
+          <circle class="spark-3" cx="540" cy="1420" r="5.5" />
+        </g>
+      </g>
+      <!-- CAMERA RIG END -->
+
+      <!-- 7. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>
