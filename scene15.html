@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 3 - Scene 15 (2.712s)</title>
+  <style>
+    :root {
+      --dur: 2.712s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #050814;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes heroicBowPush {
+      0% { transform: scale(1.02) translate(16px, 14px); }
+      100% { transform: scale(1.12) translate(-20px, -24px); }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 980px;
+      animation: heroicBowPush calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes archerRoarPosture {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(-0.8deg); }
+    }
+
+    .dhanurdhar-speaker {
+      transform-origin: 330px 1340px;
+      animation: archerRoarPosture 2.1s ease-in-out infinite;
+    }
+
+    @keyframes agniBowTension {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-10px); }
+    }
+
+    .bow-tension-group {
+      transform-origin: 415px 1045px;
+      animation: agniBowTension 1.4s ease-in-out infinite;
+    }
+
+    /* Lip-sync animation ONLY for Achook Dhanurdhar */
+    @keyframes archerTalk {
+      0%, 100% { transform: scaleY(0.35); }
+      20% { transform: scaleY(1.25); }
+      45% { transform: scaleY(0.5); }
+      70% { transform: scaleY(1.32); }
+      88% { transform: scaleY(0.42); }
+    }
+
+    .archer-mouth-open {
+      transform-origin: 330px 962px;
+      animation: archerTalk 0.4s ease-in-out infinite;
+    }
+
+    @keyframes agniTipBlaze {
+      0%, 100% { transform: scale(0.92); filter: drop-shadow(0 0 12px #EF4444); }
+      50% { transform: scale(1.18); filter: drop-shadow(0 0 28px #FACC15); }
+    }
+
+    .agniban-tip-glow {
+      transform-origin: 642px 1045px;
+      animation: agniTipBlaze 0.8s ease-in-out infinite;
+    }
+
+    @keyframes demonSnarlSway {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .demon-opponent {
+      animation: demonSnarlSway 2.3s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="battleSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#050814" />
+          <stop offset="40%" stop-color="#0F2557" />
+          <stop offset="76%" stop-color="#3A0CA3" />
+          <stop offset="100%" stop-color="#1E1B4B" />
+        </linearGradient>
+
+        <radialGradient id="fireArrowAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.98" />
+          <stop offset="38%" stop-color="#FFB703" stop-opacity="0.65" />
+          <stop offset="72%" stop-color="#D62828" stop-opacity="0.3" />
+          <stop offset="100%" stop-color="#0F2557" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="suitorSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="65%" stop-color="#D4844A" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+
+        <linearGradient id="dhanurdharCrimsonGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#F59E0B" />
+          <stop offset="48%" stop-color="#D62828" />
+          <stop offset="100%" stop-color="#7F1D1D" />
+        </linearGradient>
+
+        <linearGradient id="goldBowGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF3A8" />
+          <stop offset="45%" stop-color="#FFB703" />
+          <stop offset="100%" stop-color="#B45309" />
+        </linearGradient>
+
+        <linearGradient id="demonBodyGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#4C1D95" />
+          <stop offset="52%" stop-color="#2E1065" />
+          <stop offset="100%" stop-color="#090514" />
+        </linearGradient>
+
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <g class="camera-rig">
+        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#battleSkyGrad)" />
+
+        <!-- Trikut Parvat Jagged Rocky Peaks & Battlefield Plateau -->
+        <g stroke="#1A110B" stroke-width="6" stroke-linejoin="round">
+          <polygon points="-80,1450 220,560 520,1450" fill="#1E1B4B" />
+          <polygon points="560,1450 860,520 1160,1450" fill="#312E81" />
+          <rect x="-80" y="1435" width="1240" height="540" fill="#0F172A" />
+          <rect x="-80" y="1420" width="1240" height="26" fill="#312E81" />
+        </g>
+
+        <!-- MAYAVI DANAV ON RIGHT (Roaring silently in defiance - NO lip-sync) -->
+        <g class="demon-opponent">
+          <g pointer-events="none">
+            <rect x="695" y="610" width="290" height="60" rx="30"
+              fill="#3B0764" opacity="0.95" stroke="#EF4444" stroke-width="4.5" />
+            <text x="840" y="650" text-anchor="middle" fill="#FFFBEB" font-size="30" font-weight="800">
+              मायावी दानव
+            </text>
+          </g>
+
+          <!-- Giant Demon Silhouette/Form on Mountain Ledge -->
+          <path d="M715,865 C765,815 915,815 965,865 L945,1425 L735,1425 Z"
+            fill="url(#demonBodyGrad)" stroke="#090514" stroke-width="7" stroke-linejoin="round" />
+          <!-- Curved Horns -->
+          <path d="M775,785 C730,735 720,675 758,645 C748,695 765,735 798,765 Z"
+            fill="#1E1B4B" stroke="#FFD166" stroke-width="4" />
+          <path d="M905,785 C950,735 960,675 922,645 C932,695 915,735 882,765 Z"
+            fill="#1E1B4B" stroke="#FFD166" stroke-width="4" />
+          <!-- Demon Head -->
+          <path d="M775,735 L905,735 L895,845 C885,882 860,895 840,895 C820,895 795,882 785,845 Z"
+            fill="url(#demonBodyGrad)" stroke="#090514" stroke-width="6.5" />
+          <!-- Glowing Red Eyes -->
+          <polygon points="798,788 830,800 802,810" fill="#EF4444" />
+          <polygon points="882,788 850,800 878,810" fill="#EF4444" />
+          <!-- Closed Fanged Snarl (Silent!) -->
+          <path d="M804,845 Q840,832 876,845" fill="none" stroke="#090514" stroke-width="5" stroke-linecap="round" />
+          <polygon points="814,844 820,862 826,844" fill="#FFFBEB" />
+          <polygon points="854,844 860,862 866,844" fill="#FFFBEB" />
+        </g>
+
+        <!-- HINDI CHARACTER NAME BADGE ABOVE DHANURDHAR -->
+        <g pointer-events="none">
+          <rect x="145" y="715" width="370" height="66" rx="33"
+            fill="#7F1D1D" opacity="0.95" stroke="#F59E0B" stroke-width="5" />
+          <text x="330" y="759" text-anchor="middle" fill="#FFFBEB" font-size="33" font-weight="800" letter-spacing="1">
+            अचूक धनुर्धर
+          </text>
+        </g>
+
+        <!-- SPEAKER: THIRD SUITOR — ACHOOK DHANURDHAR (ONLY Dhanurdhar speaks in Scene 15!) -->
+        <g class="dhanurdhar-speaker">
+          <ellipse cx="330" cy="1435" rx="185" ry="30" fill="#FFB703" opacity="0.3" />
+
+          <!-- Quiver -->
+          <g transform="rotate(-22 255 1030)">
+            <rect x="235" y="965" width="38" height="155" rx="8" fill="#78350F" stroke="#1A110B" stroke-width="5" />
+            <polygon points="242,965 232,935 252,945" fill="#00F5D4" stroke="#1A110B" stroke-width="2.5" />
+            <polygon points="256,965 256,930 272,945" fill="#FFB703" stroke="#1A110B" stroke-width="2.5" />
+          </g>
+
+          <!-- Crimson-Saffron Dhoti -->
+          <path d="M235,1320 L415,1320 L445,1720 L345,1720 L330,1490 L305,1720 L205,1720 Z"
+            fill="url(#dhanurdharCrimsonGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <rect x="230" y="1308" width="190" height="26" rx="7" fill="url(#goldBowGrad)" stroke="#1A110B" stroke-width="5" />
+
+          <!-- Torso & Armor -->
+          <path d="M225,1030 C275,1000 375,1000 425,1030 L415,1315 L235,1315 Z"
+            fill="url(#dhanurdharCrimsonGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path d="M242,1032 L385,1312" stroke="#FFD166" stroke-width="7" />
+          <path d="M408,1032 L265,1312" stroke="#FFD166" stroke-width="7" />
+          <circle cx="325" cy="1172" r="18" fill="url(#goldBowGrad)" stroke="#1A110B" stroke-width="4" />
+
+          <!-- BLAZING AGNIBAAN & GOLDEN BOW -->
+          <g class="bow-tension-group">
+            <path d="M415,1045 L555,1045" fill="none" stroke="url(#suitorSkin)" stroke-width="28" stroke-linecap="round" />
+            <path d="M415,1045 L555,1045" fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+            <path d="M245,1050 C295,1085 355,1075 415,1045" fill="none" stroke="url(#suitorSkin)" stroke-width="26" stroke-linecap="round" />
+            <path d="M245,1050 C295,1085 355,1075 415,1045" fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+
+            <!-- Golden Kodanda Bow -->
+            <path d="M510,855 C595,945 595,1145 510,1235"
+              fill="none" stroke="url(#goldBowGrad)" stroke-width="14" stroke-linecap="round" />
+            <path d="M510,855 C595,945 595,1145 510,1235"
+              fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
+            <polyline points="510,855 415,1045 510,1235"
+              fill="none" stroke="#FFFBEB" stroke-width="4" stroke-linejoin="round" />
+
+            <!-- Blazing Agnibaan (Fire Arrow) -->
+            <circle class="agniban-tip-glow" cx="642" cy="1045" r="52" fill="url(#fireArrowAura)" />
+            <line x1="415" y1="1045" x2="635" y2="1045" stroke="#EF4444" stroke-width="9" stroke-linecap="round" />
+            <line x1="415" y1="1045" x2="635" y2="1045" stroke="#FEF08A" stroke-width="4" stroke-linecap="round" />
+            <polygon points="658,1045 624,1028 632,1045 624,1062" fill="#FFB703" stroke="#D62828" stroke-width="3" />
+          </g>
+
+          <!-- Archer's Head (Fierce Roar & Talking Mouth) -->
+          <g>
+            <rect x="302" y="960" width="48" height="56" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5" />
+            <path d="M274,845 L386,845 L382,932 C378,968 350,986 330,986 C310,986 282,968 278,932 Z"
+              fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+            <path d="M270,880 C266,820 394,820 390,880 C368,852 292,852 270,880 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="5" />
+            <rect x="272" y="866" width="116" height="14" rx="5" fill="url(#goldBowGrad)" stroke="#1A110B" stroke-width="3.5" />
+            <circle cx="330" cy="873" r="8" fill="#D62828" stroke="#1A110B" stroke-width="2.5" />
+
+            <!-- Fierce Eyebrows & Eyes -->
+            <path d="M292,894 L324,904 M336,904 L368,894" stroke="#111827" stroke-width="6" stroke-linecap="round" />
+            <ellipse cx="308" cy="914" rx="11.5" ry="6.8" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="313" cy="914" r="4.4" fill="#111827" />
+            <ellipse cx="354" cy="914" rx="11.5" ry="6.8" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="359" cy="914" r="4.4" fill="#111827" />
+
+            <path d="M330,910 L326,936 L335,938" fill="none" stroke="#8C4A19" stroke-width="4" stroke-linecap="round" />
+
+            <!-- Speaking Mouth (ONLY Dhanurdhar speaks in Scene 15!) -->
+            <g>
+              <ellipse class="archer-mouth-open" cx="330" cy="962" rx="14.5" ry="9"
+                fill="#450A0A" stroke="#1A110B" stroke-width="2.5" />
+              <path d="M315,960 Q330,954 345,960" fill="none" stroke="#1A110B" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 3 - Scene 17 (3.176s)</title>
+  <style>
+    :root {
+      --dur: 3.176s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #050814;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes chasmDownwardTilt {
+      0% { transform: scale(1.04) translate(0px, 95px); }
+      100% { transform: scale(1.14) translate(-18px, -110px); }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 960px;
+      animation: chasmDownwardTilt calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes demonCollapseHurl {
+      0% { transform: translate(0px, 0px) rotate(0deg); }
+      35% { transform: translate(24px, 14px) rotate(8deg); }
+      100% { transform: translate(-48px, 130px) rotate(-26deg); opacity: 0.78; }
+    }
+
+    .demon-opponent {
+      transform-origin: 310px 820px;
+      animation: demonCollapseHurl calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes smokeWingFlapLeft {
+      0%, 100% { transform: rotate(0deg) scaleX(1); }
+      50% { transform: rotate(-14deg) scaleX(1.08); }
+    }
+
+    @keyframes smokeWingFlapRight {
+      0%, 100% { transform: rotate(0deg) scaleX(1); }
+      50% { transform: rotate(14deg) scaleX(1.08); }
+    }
+
+    .demon-wing-left {
+      transform-origin: 220px 680px;
+      animation: smokeWingFlapLeft 1.1s ease-in-out infinite;
+    }
+
+    .demon-wing-right {
+      transform-origin: 410px 680px;
+      animation: smokeWingFlapRight 1.1s ease-in-out infinite;
+    }
+
+    @keyframes redEyeMenace {
+      0%, 100% { filter: drop-shadow(0 0 10px #EF4444); }
+      50% { filter: drop-shadow(0 0 24px #FCA5A5); }
+    }
+
+    .demon-eyes {
+      animation: redEyeMenace 0.9s ease-in-out infinite;
+    }
+
+    @keyframes princessHurlToChasm {
+      0% { transform: translate(-140px, -135px) rotate(-10deg); }
+      38% { transform: translate(0px, -25px) rotate(8deg); }
+      100% { transform: translate(110px, 340px) rotate(24deg); }
+    }
+
+    .princess-chasm-fall {
+      transform-origin: 685px 965px;
+      animation: princessHurlToChasm calc(var(--dur) + 1s) cubic-bezier(0.28, 0.08, 0.65, 0.95) forwards;
+    }
+
+    @keyframes agniWoundPulse {
+      0%, 100% { opacity: 0.75; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+
+    .agni-wound-glow {
+      transform-origin: 315px 760px;
+      animation: agniWoundPulse 0.65s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="battleSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#050814" />
+          <stop offset="40%" stop-color="#0F2557" />
+          <stop offset="76%" stop-color="#3A0CA3" />
+          <stop offset="100%" stop-color="#1E1B4B" />
+        </linearGradient>
+
+        <radialGradient id="fireArrowAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.98" />
+          <stop offset="38%" stop-color="#FFB703" stop-opacity="0.65" />
+          <stop offset="72%" stop-color="#D62828" stop-opacity="0.3" />
+          <stop offset="100%" stop-color="#0F2557" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="demonBodyGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#4C1D95" />
+          <stop offset="52%" stop-color="#2E1065" />
+          <stop offset="100%" stop-color="#090514" />
+        </linearGradient>
+
+        <linearGradient id="smokeWingGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#581C87" stop-opacity="0.9" />
+          <stop offset="60%" stop-color="#1E1B4B" stop-opacity="0.8" />
+          <stop offset="100%" stop-color="#050814" stop-opacity="0.2" />
+        </linearGradient>
+
+        <linearGradient id="princessSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F6BD8C" />
+          <stop offset="65%" stop-color="#E8A26B" />
+          <stop offset="100%" stop-color="#C47843" />
+        </linearGradient>
+
+        <linearGradient id="chandraprabhaLehenga" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#C084FC" />
+          <stop offset="45%" stop-color="#7E22CE" />
+          <stop offset="100%" stop-color="#3B0764" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <g class="camera-rig">
+        <rect x="-80" y="-120" width="1240" height="2180" fill="url(#battleSkyGrad)" />
+
+        <g fill="#FEF3C7" opacity="0.78">
+          <circle cx="150" cy="180" r="3" />
+          <circle cx="480" cy="140" r="2.5" />
+          <circle cx="880" cy="200" r="3.5" />
+        </g>
+
+        <!-- Trikut Parvat Jagged Peaks, Left Cliff Ledge & Deep Chasm Abyss -->
+        <g stroke="#1A110B" stroke-width="6" stroke-linejoin="round">
+          <polygon points="-80,1220 220,460 520,1220" fill="#1E1B4B" />
+          <polygon points="640,1220 900,440 1160,1220" fill="#312E81" />
+          <!-- Left Cliff Ledge -->
+          <polygon points="-80,1040 420,1040 505,1230 465,2040 -80,2040" fill="#0F172A" />
+          <rect x="-80" y="1025" width="500" height="24" fill="#312E81" />
+          <!-- Deep Chasm Abyss on Right & Bottom -->
+          <polygon points="420,1040 1160,960 1160,2040 465,2040" fill="#050814" />
+        </g>
+
+        <!-- Speed Lines Showing Fall Toward the Chasm -->
+        <g stroke="#93C5FD" stroke-width="3.5" stroke-linecap="round" opacity="0.32">
+          <line x1="600" y1="840" x2="670" y2="1220" />
+          <line x1="780" y1="810" x2="850" y2="1240" />
+          <line x1="690" y1="1120" x2="770" y2="1560" />
+        </g>
+
+        <!-- DYING MAYAVI DANAV ON CLIFF EDGE (Copied from Ep 3 Scene 10 & Scene 15, Silent) -->
+        <g class="demon-opponent">
+          <g pointer-events="none">
+            <rect x="165" y="425" width="300" height="60" rx="30"
+              fill="#3B0764" opacity="0.95" stroke="#EF4444" stroke-width="4.5" />
+            <text x="315" y="465" text-anchor="middle" fill="#FFFBEB" font-size="30" font-weight="800">
+              मायावी दानव
+            </text>
+          </g>
+
+          <!-- Illusionist Smoke Wings -->
+          <path class="demon-wing-left"
+            d="M220,680 C110,580 10,610 -25,735 C55,715 115,745 155,795 C185,760 205,735 225,725 Z"
+            fill="url(#smokeWingGrad)" stroke="#090514" stroke-width="5" stroke-linejoin="round" />
+          <path class="demon-wing-right"
+            d="M410,680 C520,580 610,610 645,735 C565,715 505,745 465,795 C435,760 415,735 395,725 Z"
+            fill="url(#smokeWingGrad)" stroke="#090514" stroke-width="5" stroke-linejoin="round" />
+
+          <!-- Demon Torso & Golden Skull Armor -->
+          <path d="M190,665 C240,615 390,615 440,665 L420,1035 L210,1035 Z"
+            fill="url(#demonBodyGrad)" stroke="#090514" stroke-width="7" stroke-linejoin="round" />
+          <path d="M225,685 Q315,765 405,685" fill="none" stroke="url(#goldCrownGrad)" stroke-width="11" stroke-linecap="round" />
+          <circle cx="315" cy="730" r="16" fill="#D62828" stroke="#FFD166" stroke-width="4" />
+
+          <!-- Agniban Pierced Through Demon's Chest -->
+          <g class="agni-wound-glow">
+            <circle cx="315" cy="765" r="48" fill="url(#fireArrowAura)" />
+            <line x1="210" y1="815" x2="435" y2="705" stroke="#EF4444" stroke-width="9" stroke-linecap="round" />
+            <line x1="210" y1="815" x2="435" y2="705" stroke="#FEF08A" stroke-width="4" stroke-linecap="round" />
+            <polygon points="452,696 420,698 432,718" fill="#FFB703" stroke="#D62828" stroke-width="3" />
+          </g>
+
+          <!-- Demon Head with Curved Horns & Glowing Red Eyes (Silent Closed Snarl) -->
+          <g>
+            <path d="M250,585 C205,535 195,475 233,445 C223,495 240,535 273,565 Z"
+              fill="#1E1B4B" stroke="#FFD166" stroke-width="4" />
+            <path d="M380,585 C425,535 435,475 397,445 C407,495 390,535 357,565 Z"
+              fill="#1E1B4B" stroke="#FFD166" stroke-width="4" />
+            <path d="M250,535 L380,535 L370,645 C360,682 335,695 315,695 C295,695 270,682 260,645 Z"
+              fill="url(#demonBodyGrad)" stroke="#090514" stroke-width="6.5" />
+            <g class="demon-eyes">
+              <polygon points="273,588 305,600 277,610" fill="#EF4444" />
+              <polygon points="357,588 325,600 353,610" fill="#EF4444" />
+            </g>
+            <!-- Closed Mouth (Zero Lip-Sync) -->
+            <path d="M279,645 Q315,632 351,645" fill="none" stroke="#090514" stroke-width="5" stroke-linecap="round" />
+            <polygon points="289,644 295,662 301,644" fill="#FFFBEB" />
+            <polygon points="329,644 335,662 341,644" fill="#FFFBEB" />
+          </g>
+
+          <!-- Clawed Arm Hurling Rajkumari Chandraprabha Toward the Chasm -->
+          <path d="M425,705 C495,735 555,775 615,825"
+            fill="none" stroke="url(#demonBodyGrad)" stroke-width="38" stroke-linecap="round" />
+          <path d="M425,705 C495,735 555,775 615,825"
+            fill="none" stroke="#090514" stroke-width="6" stroke-linecap="round" />
+        </g>
+
+        <!-- RAJKUMARI CHANDRAPRABHA HURLED TOWARD THE DEEP CHASM (Copied from Ep 3 Scene 10, Silent) -->
+        <g class="princess-chasm-fall">
+          <g pointer-events="none">
+            <rect x="505" y="695" width="370" height="58" rx="29"
+              fill="#14192E" opacity="0.95" stroke="#FFD166" stroke-width="4.5" />
+            <text x="690" y="734" text-anchor="middle" fill="#FFD166" font-size="29" font-weight="800">
+              राजकुमारी चंद्रप्रभा
+            </text>
+          </g>
+
+          <g transform="translate(685, 965) rotate(16)">
+            <!-- Flowing Purple-Rani Silk Lehenga & Gold Zari Border -->
+            <path d="M-45,35 L55,35 L115,215 L-95,215 Z"
+              fill="url(#chandraprabhaLehenga)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+            <path d="M-88,195 L108,195" stroke="#FFD166" stroke-width="12" />
+
+            <!-- Torso & Crimson Choli -->
+            <path d="M-38,-45 C-15,-58 25,-58 48,-45 L55,35 L-45,35 Z"
+              fill="#9D174D" stroke="#1A110B" stroke-width="5" />
+            <!-- Golden Odhni Fluttering -->
+            <path d="M-45,-40 C-115,-10 -155,45 -185,95 C-135,85 -95,55 -45,25 Z"
+              fill="#FDE68A" opacity="0.85" stroke="#D97706" stroke-width="4" />
+
+            <!-- Princess Head (Mouth Closed / Silent) -->
+            <rect x="-12" y="-82" width="24" height="36" fill="url(#princessSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M-36,-152 L36,-152 L32,-98 C28,-74 10,-60 0,-60 C-10,-60 -28,-74 -32,-98 Z"
+              fill="url(#princessSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M-40,-130 C-44,-172 44,-172 40,-130 C26,-150 -26,-150 -40,-130 Z" fill="#111827" />
+            <path d="M-32,-162 L-18,-188 L0,-170 L18,-188 L32,-162 Z"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3.5" />
+            <path d="M-8,-144 A8,8 0 0,0 8,-144" fill="none" stroke="#FFD166" stroke-width="3" stroke-linecap="round" />
+            <circle cx="-14" cy="-116" r="4" fill="#111827" />
+            <circle cx="14" cy="-116" r="4" fill="#111827" />
+            <path d="M-8,-86 Q0,-92 8,-86" fill="none" stroke="#9D174D" stroke-width="3.2" stroke-linecap="round" />
+          </g>
+        </g>
+      </g>
+
+      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

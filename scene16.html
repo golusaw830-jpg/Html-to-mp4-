@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 3 - Scene 16 (3.172s)</title>
+  <style>
+    :root {
+      --dur: 3.172s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #050814;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Impact shake & push-in on Trikut Parvat cliff as the Agnibaan strikes the demon */
+    @keyframes arrowImpactShakeCam {
+      0% { transform: scale(1.02) translate(0px, 0px); }
+      22% { transform: scale(1.09) translate(-16px, -12px); }
+      28% { transform: scale(1.11) translate(16px, -22px); }
+      34% { transform: scale(1.1) translate(-12px, -16px); }
+      100% { transform: scale(1.14) translate(0px, -28px); }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 1040px;
+      animation: arrowImpactShakeCam calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Golden-crimson explosion flash at arrow impact */
+    @keyframes impactFlash {
+      0%, 16%, 46%, 100% { opacity: 0; }
+      26%, 34% { opacity: 0.92; }
+    }
+
+    .impact-flash-group {
+      transform-origin: 565px 1045px;
+      animation: impactFlash calc(var(--dur) + 1s) ease-out forwards;
+    }
+
+    /* Blazing Agnibaan flying across & piercing through the demon's chest */
+    @keyframes arrowPierceFlight {
+      0% { transform: translate(-240px, 0px) scaleX(0.9); opacity: 0.9; }
+      25% { transform: translate(190px, 0px) scaleX(1.15); opacity: 1; }
+      100% { transform: translate(235px, 0px) scaleX(1.05); opacity: 1; }
+    }
+
+    .piercing-arrow {
+      transform-origin: 540px 1045px;
+      animation: arrowPierceFlight calc(var(--dur) + 1s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Demon recoiling & staggering backward on impact */
+    @keyframes demonRecoil {
+      0%, 20% { transform: translate(0px, 0px) rotate(0deg); }
+      35% { transform: translate(34px, -14px) rotate(8deg); }
+      65% { transform: translate(52px, 18px) rotate(14deg); }
+      100% { transform: translate(62px, 32px) rotate(18deg); }
+    }
+
+    .demon-hit-group {
+      transform-origin: 680px 1040px;
+      animation: demonRecoil calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Archer stance in background-left (Silent Narrator Scene - No Lip Movement) */
+    @keyframes archerFollowThrough {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .archer-follow {
+      animation: archerFollowThrough 2.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="clashSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#050814" />
+          <stop offset="40%" stop-color="#0F2557" />
+          <stop offset="76%" stop-color="#3A0CA3" />
+          <stop offset="100%" stop-color="#1E1B4B" />
+        </linearGradient>
+
+        <radialGradient id="impactBurstGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFBEB" stop-opacity="1" />
+          <stop offset="35%" stop-color="#FFB703" stop-opacity="0.8" />
+          <stop offset="70%" stop-color="#EF4444" stop-opacity="0.35" />
+          <stop offset="100%" stop-color="#0F2557" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="suitorSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+
+        <linearGradient id="dhanurdharCrimsonGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#F59E0B" />
+          <stop offset="50%" stop-color="#D62828" />
+          <stop offset="100%" stop-color="#7F1D1D" />
+        </linearGradient>
+
+        <linearGradient id="goldBowGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF3A8" />
+          <stop offset="45%" stop-color="#FFB703" />
+          <stop offset="100%" stop-color="#B45309" />
+        </linearGradient>
+
+        <linearGradient id="demonBodyGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#4C1D95" />
+          <stop offset="52%" stop-color="#2E1065" />
+          <stop offset="100%" stop-color="#090514" />
+        </linearGradient>
+
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <g class="camera-rig">
+        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#clashSkyGrad)" />
+
+        <!-- Trikut Parvat Cliffs & Battlefield Floor -->
+        <g stroke="#1A110B" stroke-width="6" stroke-linejoin="round">
+          <polygon points="-80,1450 220,560 520,1450" fill="#1E1B4B" />
+          <polygon points="560,1450 860,520 1160,1450" fill="#312E81" />
+          <rect x="-80" y="1435" width="1240" height="540" fill="#0F172A" />
+          <rect x="-80" y="1420" width="1240" height="26" fill="#312E81" />
+        </g>
+
+        <!-- DHANURDHAR ON LEFT (Silent Narrator Scene - No Lip Movement) -->
+        <g class="archer-follow">
+          <g pointer-events="none">
+            <rect x="95" y="715" width="320" height="62" rx="31"
+              fill="#7F1D1D" opacity="0.95" stroke="#F59E0B" stroke-width="4.5" />
+            <text x="255" y="756" text-anchor="middle" fill="#FFFBEB" font-size="30" font-weight="800">
+              अचूक धनुर्धर
+            </text>
+          </g>
+
+          <path d="M185,1320 L345,1320 L372,1700 L282,1700 L268,1490 L245,1700 L158,1700 Z"
+            fill="url(#dhanurdharCrimsonGrad)" stroke="#1A110B" stroke-width="5.5" />
+          <path d="M178,1035 C222,1008 308,1008 352,1035 L345,1315 L185,1315 Z"
+            fill="url(#dhanurdharCrimsonGrad)" stroke="#1A110B" stroke-width="6" />
+          <!-- Golden Bow & String -->
+          <path d="M355,870 C425,950 425,1130 355,1210" fill="none" stroke="url(#goldBowGrad)" stroke-width="12" stroke-linecap="round" />
+          <line x1="355" y1="870" x2="355" y2="1210" stroke="#FFFBEB" stroke-width="3.5" />
+          <path d="M342,1040 L435,1040" fill="none" stroke="url(#suitorSkin)" stroke-width="24" stroke-linecap="round" />
+
+          <!-- Head (Silent Closed Mouth) -->
+          <rect x="242" y="965" width="44" height="52" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5" />
+          <path d="M216,855 L314,855 L310,938 C306,970 282,986 265,986 C248,986 224,970 220,938 Z"
+            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5.5" />
+          <path d="M212,885 C210,830 318,830 316,885 C296,860 232,860 212,885 Z" fill="#111827" />
+          <rect x="214" y="872" width="100" height="12" rx="4" fill="url(#goldBowGrad)" stroke="#1A110B" stroke-width="3" />
+          <circle cx="246" cy="916" r="4.2" fill="#111827" />
+          <circle cx="286" cy="916" r="4.2" fill="#111827" />
+          <path d="M250,956 Q265,964 280,956" fill="none" stroke="#1A110B" stroke-width="3.5" stroke-linecap="round" />
+        </g>
+
+        <!-- MAYAVI DANAV TAKING THE PIERCING AGNIBAAN HIT ON RIGHT -->
+        <g class="demon-hit-group">
+          <g pointer-events="none">
+            <rect x="655" y="610" width="290" height="60" rx="30"
+              fill="#3B0764" opacity="0.95" stroke="#EF4444" stroke-width="4.5" />
+            <text x="800" y="650" text-anchor="middle" fill="#FFFBEB" font-size="30" font-weight="800">
+              मायावी दानव
+            </text>
+          </g>
+
+          <!-- Demon Torso & Legs -->
+          <path d="M675,865 C725,815 875,815 925,865 L905,1425 L695,1425 Z"
+            fill="url(#demonBodyGrad)" stroke="#090514" stroke-width="7" stroke-linejoin="round" />
+          <!-- Curved Horns -->
+          <path d="M735,785 C690,735 680,675 718,645 C708,695 725,735 758,765 Z"
+            fill="#1E1B4B" stroke="#FFD166" stroke-width="4" />
+          <path d="M865,785 C910,735 920,675 882,645 C892,695 875,735 842,765 Z"
+            fill="#1E1B4B" stroke="#FFD166" stroke-width="4" />
+          <!-- Demon Head -->
+          <path d="M735,735 L865,735 L855,845 C845,882 820,895 800,895 C780,895 755,882 745,845 Z"
+            fill="url(#demonBodyGrad)" stroke="#090514" stroke-width="6.5" />
+          <!-- Glowing Red Eyes -->
+          <polygon points="758,788 790,800 762,810" fill="#EF4444" />
+          <polygon points="842,788 810,800 838,810" fill="#EF4444" />
+          <!-- Shocked Fanged Mouth (Silent!) -->
+          <ellipse cx="800" cy="852" rx="22" ry="14" fill="#450A0A" stroke="#090514" stroke-width="3.5" />
+          <polygon points="784,840 790,858 796,840" fill="#FFFBEB" />
+          <polygon points="804,840 810,858 816,840" fill="#FFFBEB" />
+        </g>
+
+        <!-- PIERCING BLAZING AGNIBAAN STREAK -->
+        <g class="piercing-arrow" pointer-events="none">
+          <line x1="430" y1="1045" x2="625" y2="1045" stroke="#EF4444" stroke-width="14" stroke-linecap="round" opacity="0.75" />
+          <line x1="445" y1="1045" x2="640" y2="1045" stroke="#FFFBEB" stroke-width="6" stroke-linecap="round" />
+          <polygon points="665,1045 625,1025 634,1045 625,1065" fill="#FFB703" stroke="#D62828" stroke-width="3.5" />
+        </g>
+
+        <!-- IMPACT FLASH & SPARKS AT CHEST -->
+        <g class="impact-flash-group" pointer-events="none">
+          <circle cx="565" cy="1045" r="145" fill="url(#impactBurstGrad)" />
+          <g stroke="#FEF08A" stroke-width="5" stroke-linecap="round">
+            <line x1="565" y1="935" x2="565" y2="975" />
+            <line x1="565" y1="1115" x2="565" y2="1155" />
+            <line x1="455" y1="1045" x2="495" y2="1045" />
+            <line x1="635" y1="1045" x2="675" y2="1045" />
+          </g>
+        </g>
+      </g>
+
+      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

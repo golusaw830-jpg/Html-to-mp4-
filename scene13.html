@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 3 - Scene 13 (2.872s)</title>
+  <style>
+    :root {
+      --dur: 2.872s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #050814;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes rathkarPushZoom {
+      0% { transform: scale(1.02) translate(16px, 12px); }
+      100% { transform: scale(1.11) translate(-18px, -22px); }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 980px;
+      animation: rathkarPushZoom calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes rathkarSpeakPosture {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(-0.8deg); }
+    }
+
+    .rathkar-speaker-group {
+      transform-origin: 330px 1340px;
+      animation: rathkarSpeakPosture 2.2s ease-in-out infinite;
+    }
+
+    @keyframes beckonArmMotion {
+      0%, 100% { transform: rotate(0deg) translate(0px, 0px); }
+      50% { transform: rotate(-8deg) translate(10px, -12px); }
+    }
+
+    .beckon-arm {
+      transform-origin: 415px 1045px;
+      animation: beckonArmMotion 1.4s ease-in-out infinite;
+    }
+
+    /* Lip-sync animation ONLY for Mayavi Rathkar */
+    @keyframes rathkarTalk {
+      0%, 100% { transform: scaleY(0.35); }
+      20% { transform: scaleY(1.24); }
+      45% { transform: scaleY(0.5); }
+      70% { transform: scaleY(1.3); }
+      88% { transform: scaleY(0.42); }
+    }
+
+    .rathkar-mouth-open {
+      transform-origin: 330px 962px;
+      animation: rathkarTalk 0.42s ease-in-out infinite;
+    }
+
+    @keyframes yantraSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .spinning-yantra {
+      transform-origin: 215px 1245px;
+      animation: yantraSpin 5s linear infinite;
+    }
+
+    @keyframes chariotDescendHover {
+      0% { transform: translate(35px, -45px) scale(0.92); opacity: 0.7; }
+      50% { transform: translate(0px, -10px) scale(1.02); opacity: 1; }
+      100% { transform: translate(-8px, -22px) scale(1.04); opacity: 1; }
+    }
+
+    .grand-flying-chariot {
+      transform-origin: 735px 860px;
+      animation: chariotDescendHover calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes wheelSpinFast {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .wheel-a { transform-origin: 645px 960px; animation: wheelSpinFast 2.2s linear infinite; }
+    .wheel-b { transform-origin: 835px 960px; animation: wheelSpinFast 2.2s linear infinite; }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="nightChariotSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#050814" />
+          <stop offset="40%" stop-color="#0F2557" />
+          <stop offset="78%" stop-color="#3A0CA3" />
+          <stop offset="100%" stop-color="#070913" />
+        </linearGradient>
+
+        <radialGradient id="chariotEmeraldAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.95" />
+          <stop offset="38%" stop-color="#FFB703" stop-opacity="0.52" />
+          <stop offset="72%" stop-color="#00F5D4" stop-opacity="0.24" />
+          <stop offset="100%" stop-color="#0F2557" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="suitorSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="65%" stop-color="#D4844A" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+
+        <linearGradient id="rathkarEmeraldGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#34D399" />
+          <stop offset="52%" stop-color="#047857" />
+          <stop offset="100%" stop-color="#064E3B" />
+        </linearGradient>
+
+        <linearGradient id="goldChariotGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF3A8" />
+          <stop offset="45%" stop-color="#FFB703" />
+          <stop offset="100%" stop-color="#B45309" />
+        </linearGradient>
+
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <g class="camera-rig">
+        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#nightChariotSky)" />
+
+        <g fill="#FEF3C7" opacity="0.8">
+          <circle cx="150" cy="190" r="3" />
+          <circle cx="340" cy="140" r="2.5" />
+          <circle cx="780" cy="170" r="3.5" />
+          <circle cx="920" cy="290" r="2.5" />
+        </g>
+
+        <!-- Night Forest Silhouettes & Ground -->
+        <path d="M-80,1280 Q240,1150 540,1240 Q840,1140 1160,1260 L1160,2000 L-80,2000 Z" fill="#070913" />
+        <path d="M-80,1420 Q540,1360 1160,1420 L1160,2000 L-80,2000 Z"
+          fill="#0B132B" stroke="#1A110B" stroke-width="5" />
+
+        <!-- GRAND FLYING GOLDEN CHARIOT DESCENDING ON RIGHT -->
+        <g class="grand-flying-chariot">
+          <circle cx="745" cy="860" r="245" fill="url(#chariotEmeraldAura)" />
+          <!-- Celestial Wind Wings -->
+          <g fill="url(#goldChariotGrad)" stroke="#1A110B" stroke-width="4.5" stroke-linejoin="round">
+            <path d="M865,835 L995,785 L960,835 L1005,860 L865,885 Z" />
+            <path d="M865,885 L1005,900 L965,930 L865,920 Z" />
+          </g>
+          <!-- Chariot Body & Canopy -->
+          <path d="M585,830 L875,830 L845,935 L615,935 Z"
+            fill="url(#goldChariotGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path d="M610,830 L610,755 Q730,680 850,755 L850,830 Z"
+            fill="#047857" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+          <line x1="730" y1="698" x2="730" y2="645" stroke="#FFB703" stroke-width="6" stroke-linecap="round" />
+          <polygon points="730,645 790,660 730,675" fill="#D62828" stroke="#1A110B" stroke-width="3.5" />
+
+          <!-- Spinning Chariot Wheels -->
+          <g class="wheel-a">
+            <circle cx="645" cy="960" r="42" fill="none" stroke="url(#goldChariotGrad)" stroke-width="9" />
+            <circle cx="645" cy="960" r="12" fill="#00F5D4" stroke="#1A110B" stroke-width="3" />
+            <line x1="645" y1="918" x2="645" y2="1002" stroke="#FFD166" stroke-width="4.5" />
+            <line x1="603" y1="960" x2="687" y2="960" stroke="#FFD166" stroke-width="4.5" />
+          </g>
+          <g class="wheel-b">
+            <circle cx="835" cy="960" r="42" fill="none" stroke="url(#goldChariotGrad)" stroke-width="9" />
+            <circle cx="835" cy="960" r="12" fill="#00F5D4" stroke="#1A110B" stroke-width="3" />
+            <line x1="835" y1="918" x2="835" y2="1002" stroke="#FFD166" stroke-width="4.5" />
+            <line x1="793" y1="960" x2="877" y2="960" stroke="#FFD166" stroke-width="4.5" />
+          </g>
+        </g>
+
+        <!-- HINDI CHARACTER NAME BADGE ABOVE RATHKAR -->
+        <g pointer-events="none">
+          <rect x="145" y="715" width="370" height="66" rx="33"
+            fill="#064E3B" opacity="0.95" stroke="#34D399" stroke-width="5" />
+          <text x="330" y="759" text-anchor="middle" fill="#FFFBEB" font-size="33" font-weight="800" letter-spacing="1">
+            मायावी रथकार
+          </text>
+        </g>
+
+        <!-- SPEAKER: SECOND SUITOR — MAYAVI RATHKAR (ONLY Rathkar speaks in Scene 13!) -->
+        <g class="rathkar-speaker-group">
+          <ellipse cx="330" cy="1448" rx="185" ry="30" fill="#00F5D4" opacity="0.28" />
+
+          <!-- Emerald Dhoti -->
+          <path d="M235,1320 L415,1320 L445,1720 L345,1720 L330,1490 L305,1720 L205,1720 Z"
+            fill="url(#rathkarEmeraldGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <rect x="230" y="1308" width="190" height="26" rx="7" fill="url(#goldChariotGrad)" stroke="#1A110B" stroke-width="5" />
+
+          <!-- Torso & Emerald Angavastra -->
+          <path d="M225,1030 C275,1000 375,1000 425,1030 L415,1315 L235,1315 Z"
+            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path d="M225,1030 C275,1018 338,1115 388,1315 L235,1315 Z"
+            fill="url(#rathkarEmeraldGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <path d="M240,1032 L372,1312" stroke="#FFD166" stroke-width="6" />
+
+          <!-- Left Hand Holding Spinning Vastu Yantra -->
+          <path d="M235,1045 C195,1105 185,1175 215,1235"
+            fill="none" stroke="url(#suitorSkin)" stroke-width="28" stroke-linecap="round" />
+          <path d="M235,1045 C195,1105 185,1175 215,1235"
+            fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+          <g class="spinning-yantra">
+            <circle cx="215" cy="1245" r="36" fill="#064E3B" stroke="url(#goldChariotGrad)" stroke-width="6" />
+            <polygon points="215,1215 241,1260 189,1260" fill="none" stroke="#00F5D4" stroke-width="3.5" />
+          </g>
+
+          <!-- Right Arm Beckoning Toward the Flying Chariot -->
+          <g class="beckon-arm">
+            <path d="M415,1045 C465,995 510,955 548,925"
+              fill="none" stroke="url(#suitorSkin)" stroke-width="28" stroke-linecap="round" />
+            <path d="M415,1045 C465,995 510,955 548,925"
+              fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+            <path d="M548,925 L578,902" stroke="url(#suitorSkin)" stroke-width="12" stroke-linecap="round" />
+          </g>
+
+          <!-- Rathkar's Head with Golden Pagdi (Talking Mouth) -->
+          <g>
+            <rect x="302" y="960" width="48" height="56" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5" />
+            <path d="M274,845 L386,845 L382,932 C378,968 350,986 330,986 C310,986 282,968 278,932 Z"
+              fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+            <path d="M266,874 C262,814 398,814 394,874 C372,858 290,858 266,874 Z"
+              fill="url(#goldChariotGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+            <circle cx="330" cy="842" r="10" fill="#D62828" stroke="#FFD166" stroke-width="3" />
+            <path d="M326,866 L334,866 L332,896 L328,896 Z" fill="#D62828" />
+
+            <path d="M292,906 Q310,896 324,908" fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round" />
+            <path d="M336,908 Q350,896 368,906" fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round" />
+            <ellipse cx="308" cy="920" rx="11.5" ry="6.8" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="312" cy="920" r="4.4" fill="#111827" />
+            <ellipse cx="354" cy="920" rx="11.5" ry="6.8" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="358" cy="920" r="4.4" fill="#111827" />
+
+            <path d="M330,916 L326,942 L335,944" fill="none" stroke="#8C4A19" stroke-width="4" stroke-linecap="round" />
+
+            <!-- Speaking Mouth (ONLY Rathkar speaks in Scene 13!) -->
+            <g>
+              <ellipse class="rathkar-mouth-open" cx="330" cy="962" rx="13.5" ry="8"
+                fill="#450A0A" stroke="#1A110B" stroke-width="2.5" />
+              <path d="M316,960 Q330,955 344,960" fill="none" stroke="#1A110B" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

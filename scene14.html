@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 3 - Scene 14 (3.596s)</title>
+  <style>
+    :root {
+      --dur: 3.596s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #050814;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* High-speed tracking camera following the golden chariot landing on Trikut Parvat */
+    @keyframes chariotLandingCam {
+      0% { transform: scale(1.02) translate(25px, -25px); }
+      65% { transform: scale(1.08) translate(-10px, 12px); }
+      100% { transform: scale(1.12) translate(-20px, 24px); }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 1020px;
+      animation: chariotLandingCam calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Golden Vimana Chariot flying like a storm from upper-left sky & landing on Trikut Parvat peak */
+    @keyframes stormFlightToPeak {
+      0% { transform: translate(-260px, -340px) rotate(12deg) scale(0.75); }
+      55% { transform: translate(-25px, -30px) rotate(3deg) scale(0.98); }
+      75% { transform: translate(0px, 6px) rotate(-1deg) scale(1.01); }
+      100% { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+    }
+
+    .vimana-chariot-rig {
+      transform-origin: 540px 1080px;
+      animation: stormFlightToPeak calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Spinning golden wheels */
+    @keyframes wheelSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .wheel-left { transform-origin: 410px 1190px; animation: wheelSpin 1.6s linear infinite; }
+    .wheel-right { transform-origin: 670px 1190px; animation: wheelSpin 1.6s linear infinite; }
+
+    /* Storm wind trails streaking across the night sky */
+    @keyframes stormWindStreak {
+      0% { stroke-dashoffset: 240; opacity: 0.9; }
+      70% { stroke-dashoffset: 0; opacity: 0.65; }
+      100% { stroke-dashoffset: -120; opacity: 0.2; }
+    }
+
+    .storm-trail {
+      animation: stormWindStreak calc(var(--dur) + 1s) ease-out forwards;
+    }
+
+    /* Touchdown dust & golden energy shockwave on the mountain ledge */
+    @keyframes landingDustBurst {
+      0%, 50% { opacity: 0; transform: scale(0.5); }
+      72% { opacity: 0.92; transform: scale(1.12); }
+      100% { opacity: 0.35; transform: scale(1.3); }
+    }
+
+    .touchdown-shockwave {
+      transform-origin: 540px 1230px;
+      animation: landingDustBurst calc(var(--dur) + 1s) ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="trikutNightSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#050814" />
+          <stop offset="40%" stop-color="#0F2557" />
+          <stop offset="76%" stop-color="#3A0CA3" />
+          <stop offset="100%" stop-color="#070913" />
+        </linearGradient>
+
+        <radialGradient id="moonHaloGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.95" />
+          <stop offset="35%" stop-color="#FDE68A" stop-opacity="0.6" />
+          <stop offset="68%" stop-color="#00BBF9" stop-opacity="0.2" />
+          <stop offset="100%" stop-color="#0F2557" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="trikutPeakGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#312E81" />
+          <stop offset="45%" stop-color="#1E1B4B" />
+          <stop offset="100%" stop-color="#070913" />
+        </linearGradient>
+
+        <linearGradient id="goldChariotGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF3A8" />
+          <stop offset="45%" stop-color="#FFB703" />
+          <stop offset="100%" stop-color="#B45309" />
+        </linearGradient>
+
+        <linearGradient id="suitorSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <g class="camera-rig">
+        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#trikutNightSky)" />
+
+        <!-- Starfield & Full Moon -->
+        <g fill="#FEF3C7" opacity="0.8">
+          <circle cx="150" cy="190" r="3" />
+          <circle cx="340" cy="140" r="2.5" />
+          <circle cx="620" cy="170" r="3" />
+          <circle cx="940" cy="420" r="2.5" />
+        </g>
+        <circle cx="820" cy="310" r="260" fill="url(#moonHaloGrad)" />
+        <circle cx="820" cy="310" r="115" fill="#FFFBEB" stroke="#FDE68A" stroke-width="4" />
+
+        <!-- Storm Wind & Golden Flight Trails across Sky -->
+        <g fill="none" stroke-linecap="round">
+          <path class="storm-trail" d="M80,480 Q280,680 460,960" stroke="#FFB703" stroke-width="12" stroke-dasharray="32 18" />
+          <path class="storm-trail" d="M140,420 Q340,630 520,920" stroke="#00F5D4" stroke-width="7" stroke-dasharray="22 14" />
+        </g>
+
+        <!-- TRIKUT PARVAT (THREE-PEAKED MOUNTAIN & DARK DEMON CAVE) -->
+        <g stroke="#1A110B" stroke-width="6" stroke-linejoin="round">
+          <!-- Left Peak -->
+          <polygon points="-80,1780 180,760 440,1780" fill="url(#trikutPeakGrad)" />
+          <!-- Right Peak -->
+          <polygon points="640,1780 900,720 1160,1780" fill="url(#trikutPeakGrad)" />
+          <!-- Central Peak & Rocky Landing Plateau -->
+          <polygon points="140,1960 540,860 940,1960" fill="#1E1B4B" />
+          <!-- Flat Rocky Ledge at y=1225 where Chariot Lands -->
+          <path d="M220,1225 L860,1225 L960,1960 L120,1960 Z" fill="#0F172A" />
+          <rect x="220" y="1215" width="640" height="22" rx="6" fill="#312E81" />
+
+          <!-- Dark Demon Cave Entrance in Lower Cliff -->
+          <path d="M410,1960 L410,1520 Q540,1390 670,1520 L670,1960 Z" fill="#050814" stroke="#D62828" stroke-width="6" />
+          <!-- Glowing Red Demon Eyes peering out from Cave -->
+          <ellipse cx="495" cy="1615" rx="16" ry="8" fill="#EF4444" />
+          <ellipse cx="585" cy="1615" rx="16" ry="8" fill="#EF4444" />
+        </g>
+
+        <!-- Touchdown Golden Shockwave -->
+        <ellipse class="touchdown-shockwave" cx="540" cy="1230" rx="280" ry="38"
+          fill="none" stroke="#00F5D4" stroke-width="6" />
+
+        <!-- GOLDEN FLYING CHARIOT WITH ALL FOUR HEROES ABOARD (Silent Narrator Scene) -->
+        <g class="vimana-chariot-rig">
+          <!-- HINDI CHARACTER NAME BADGES ABOVE THE 4 SUITORS IN THE CHARIOT -->
+          <g pointer-events="none">
+            <rect x="195" y="755" width="190" height="44" rx="22" fill="#0F2557" opacity="0.95" stroke="#60A5FA" stroke-width="3.5" />
+            <text x="290" y="784" text-anchor="middle" fill="#FFFBEB" font-size="19" font-weight="800">दिव्यदृष्टि ज्ञानी</text>
+
+            <rect x="365" y="695" width="190" height="44" rx="22" fill="#064E3B" opacity="0.95" stroke="#34D399" stroke-width="3.5" />
+            <text x="460" y="724" text-anchor="middle" fill="#FFFBEB" font-size="19" font-weight="800">मायावी रथकार</text>
+
+            <rect x="535" y="755" width="190" height="44" rx="22" fill="#7F1D1D" opacity="0.95" stroke="#F59E0B" stroke-width="3.5" />
+            <text x="630" y="784" text-anchor="middle" fill="#FFFBEB" font-size="19" font-weight="800">अचूक धनुर्धर</text>
+
+            <rect x="715" y="695" width="150" height="44" rx="22" fill="#78350F" opacity="0.95" stroke="#FACC15" stroke-width="3.5" />
+            <text x="790" y="724" text-anchor="middle" fill="#FFFBEB" font-size="21" font-weight="800">महाबली</text>
+          </g>
+
+          <!-- Four Suitors Standing Aboard the Golden Chariot -->
+          <!-- 1. Gyani -->
+          <g>
+            <path d="M295,975 C315,960 355,960 375,975 L382,1075 L288,1075 Z" fill="#1D4ED8" stroke="#1A110B" stroke-width="4" />
+            <circle cx="335" cy="935" r="24" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M312,928 C312,904 358,904 358,928 Z" fill="#111827" />
+          </g>
+          <!-- 2. Rathkar -->
+          <g>
+            <path d="M415,965 C435,950 475,950 495,965 L502,1075 L408,1075 Z" fill="#047857" stroke="#1A110B" stroke-width="4" />
+            <circle cx="455" cy="925" r="24" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M430,918 C430,892 480,892 480,918 Z" fill="url(#goldChariotGrad)" stroke="#1A110B" stroke-width="3.5" />
+          </g>
+          <!-- 3. Dhanurdhar -->
+          <g>
+            <path d="M545,965 C565,950 605,950 625,965 L632,1075 L538,1075 Z" fill="#B91C1C" stroke="#1A110B" stroke-width="4" />
+            <path d="M625,885 Q655,965 625,1045" fill="none" stroke="url(#goldChariotGrad)" stroke-width="7" stroke-linecap="round" />
+            <circle cx="585" cy="925" r="24" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M562,918 C562,894 608,894 608,918 Z" fill="#111827" />
+          </g>
+          <!-- 4. Mahabali -->
+          <g>
+            <path d="M665,975 C688,958 732,958 755,975 L762,1075 L658,1075 Z" fill="#B45309" stroke="#1A110B" stroke-width="4" />
+            <circle cx="710" cy="935" r="25" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M686,928 C686,904 734,904 734,928 Z" fill="#111827" />
+          </g>
+
+          <!-- Celestial Wind Wings on Chariot -->
+          <g fill="url(#goldChariotGrad)" stroke="#1A110B" stroke-width="4" stroke-linejoin="round">
+            <path d="M325,1085 L205,1045 L235,1085 L195,1105 L325,1125 Z" />
+            <path d="M755,1085 L875,1045 L845,1085 L885,1105 L755,1125 Z" />
+          </g>
+
+          <!-- Ornate Golden Vimana Chariot Hull -->
+          <path d="M315,1065 L765,1065 L732,1175 L348,1175 Z"
+            fill="url(#goldChariotGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path d="M345,1115 L735,1115" stroke="#D62828" stroke-width="8" stroke-dasharray="18 12" />
+
+          <!-- Spinning Golden Wheels -->
+          <g class="wheel-left">
+            <circle cx="410" cy="1190" r="38" fill="none" stroke="url(#goldChariotGrad)" stroke-width="9" />
+            <circle cx="410" cy="1190" r="11" fill="#00F5D4" stroke="#1A110B" stroke-width="3" />
+            <line x1="410" y1="1152" x2="410" y2="1228" stroke="#FFD166" stroke-width="4" />
+            <line x1="372" y1="1190" x2="448" y2="1190" stroke="#FFD166" stroke-width="4" />
+          </g>
+          <g class="wheel-right">
+            <circle cx="670" cy="1190" r="38" fill="none" stroke="url(#goldChariotGrad)" stroke-width="9" />
+            <circle cx="670" cy="1190" r="11" fill="#00F5D4" stroke="#1A110B" stroke-width="3" />
+            <line x1="670" y1="1152" x2="670" y2="1228" stroke="#FFD166" stroke-width="4" />
+            <line x1="632" y1="1190" x2="708" y2="1190" stroke="#FFD166" stroke-width="4" />
+          </g>
+        </g>
+      </g>
+
+      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

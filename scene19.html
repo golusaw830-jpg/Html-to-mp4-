@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 3 - Scene 19 (2.772s)</title>
+  <style>
+    :root {
+      --dur: 2.772s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #050814;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes midAirCatchCam {
+      0% { transform: scale(1.03) translate(-24px, 32px); }
+      100% { transform: scale(1.13) translate(16px, -28px); }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 960px;
+      animation: midAirCatchCam calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes mahabaliMidAirCatch {
+      0% { transform: translate(-95px, 110px) rotate(-6deg); }
+      55% { transform: translate(12px, -22px) rotate(2deg); }
+      100% { transform: translate(36px, -42px) rotate(0deg); }
+    }
+
+    .mahabali-hero-group {
+      transform-origin: 540px 1040px;
+      animation: mahabaliMidAirCatch calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes goldenAuraPulse {
+      0%, 100% { opacity: 0.55; transform: scale(0.95); }
+      50% { opacity: 0.95; transform: scale(1.08); }
+    }
+
+    .power-aura-halo {
+      transform-origin: 560px 1020px;
+      animation: goldenAuraPulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes odhniMidAirFlow {
+      0%, 100% { transform: rotate(0deg) skewX(0deg); }
+      50% { transform: rotate(-6deg) skewX(6deg); }
+    }
+
+    .golden-odhni {
+      transform-origin: 645px 965px;
+      animation: odhniMidAirFlow 1.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="battleSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#050814" />
+          <stop offset="40%" stop-color="#0F2557" />
+          <stop offset="76%" stop-color="#3A0CA3" />
+          <stop offset="100%" stop-color="#1E1B4B" />
+        </linearGradient>
+
+        <radialGradient id="vajraSunAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.96" />
+          <stop offset="38%" stop-color="#FFB703" stop-opacity="0.62" />
+          <stop offset="72%" stop-color="#D62828" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#0F2557" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="suitorSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="65%" stop-color="#D4844A" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+
+        <linearGradient id="mahabaliPitambaraGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FEF08A" />
+          <stop offset="48%" stop-color="#FACC15" />
+          <stop offset="100%" stop-color="#B45309" />
+        </linearGradient>
+
+        <linearGradient id="princessSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F6BD8C" />
+          <stop offset="65%" stop-color="#E8A26B" />
+          <stop offset="100%" stop-color="#C47843" />
+        </linearGradient>
+
+        <linearGradient id="chandraprabhaLehenga" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#C084FC" />
+          <stop offset="45%" stop-color="#7E22CE" />
+          <stop offset="100%" stop-color="#3B0764" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF3A8" />
+          <stop offset="45%" stop-color="#FFB703" />
+          <stop offset="100%" stop-color="#9A3412" />
+        </linearGradient>
+
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <g class="camera-rig">
+        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#battleSkyGrad)" />
+
+        <g fill="#FEF3C7" opacity="0.82">
+          <circle cx="170" cy="180" r="3" />
+          <circle cx="420" cy="140" r="2.5" />
+          <circle cx="840" cy="190" r="3.5" />
+          <circle cx="940" cy="310" r="2.5" />
+        </g>
+
+        <!-- Trikut Parvat Cliff Left & Deep Chasm Drop on Right -->
+        <g stroke="#1A110B" stroke-width="6" stroke-linejoin="round">
+          <polygon points="-80,1450 220,560 440,1450" fill="#1E1B4B" />
+          <polygon points="780,1450 960,520 1160,1450" fill="#312E81" />
+          <!-- Left Cliff Ledge -->
+          <polygon points="-80,1320 265,1320 340,1520 310,2020 -80,2020" fill="#0F172A" />
+          <!-- Deep Chasm Abyss Below -->
+          <polygon points="265,1320 1160,1320 1160,2020 310,2020" fill="#050814" />
+        </g>
+
+        <!-- Speed & Wind Lines Showing Mid-Air Leap -->
+        <g stroke="#FFD166" stroke-width="3.5" stroke-linecap="round" opacity="0.32">
+          <line x1="160" y1="1260" x2="360" y2="1080" />
+          <line x1="210" y1="1380" x2="420" y2="1190" />
+          <line x1="680" y1="620" x2="880" y2="440" />
+        </g>
+
+        <!-- MAHABALI CATCHING RAJKUMARI CHANDRAPRABHA MID-AIR (Zero Lip-Sync) -->
+        <g class="mahabali-hero-group">
+          <!-- Golden Protective Glow -->
+          <circle class="power-aura-halo" cx="560" cy="1020" r="380" fill="url(#vajraSunAura)" />
+          <circle cx="560" cy="1020" r="285" fill="none" stroke="#FFD166" stroke-width="5" stroke-dasharray="22 14" opacity="0.7" />
+
+          <!-- Hindi Name Badges -->
+          <g pointer-events="none">
+            <rect x="240" y="610" width="260" height="58" rx="29"
+              fill="#78350F" opacity="0.95" stroke="#FACC15" stroke-width="4.5" />
+            <text x="370" y="649" text-anchor="middle" fill="#FFFBEB" font-size="31" font-weight="800">
+              महाबली
+            </text>
+
+            <rect x="520" y="675" width="370" height="58" rx="29"
+              fill="#14192E" opacity="0.95" stroke="#FFD166" stroke-width="4.5" />
+            <text x="705" y="714" text-anchor="middle" fill="#FFD166" font-size="29" font-weight="800">
+              राजकुमारी चंद्रप्रभा
+            </text>
+          </g>
+
+          <!-- Mahabali Mid-Air Leaping Legs & Pitambara Dhoti -->
+          <path d="M350,1235 L525,1235 L495,1475 L410,1455 L425,1345 L310,1425 L265,1360 Z"
+            fill="url(#mahabaliPitambaraGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <rect x="345" y="1222" width="185" height="30" rx="8"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+          <circle cx="438" cy="1237" r="14" fill="#D62828" stroke="#1A110B" stroke-width="3.5" />
+
+          <!-- Mahabali Herculean Torso -->
+          <path d="M315,935 C375,895 525,895 575,945 L525,1230 L350,1230 Z"
+            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+          <path d="M335,932 L515,1230 L455,1230 L315,995 Z"
+            fill="url(#mahabaliPitambaraGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <path d="M375,920 Q445,1025 515,920" fill="none" stroke="url(#goldCrownGrad)" stroke-width="10" stroke-linecap="round" />
+          <circle cx="445" cy="980" r="13" fill="#D62828" stroke="#1A110B" stroke-width="3.5" />
+
+          <!-- Mahabali's Back Supporting Arm -->
+          <path d="M555,955 C635,965 695,1015 735,1065"
+            fill="none" stroke="url(#suitorSkin)" stroke-width="36" stroke-linecap="round" />
+          <path d="M555,955 C635,965 695,1015 735,1065"
+            fill="none" stroke="#1A110B" stroke-width="6" stroke-linecap="round" />
+
+          <!-- RAJKUMARI CHANDRAPRABHA CAUGHT SAFELY IN HIS ARMS (Silent) -->
+          <g transform="translate(655, 1025) rotate(-18)">
+            <!-- Flowing Purple-Rani Silk Lehenga & Gold Zari Border -->
+            <path d="M-45,35 L55,35 L115,215 L-95,215 Z"
+              fill="url(#chandraprabhaLehenga)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+            <path d="M-88,195 L108,195" stroke="#FFD166" stroke-width="12" />
+
+            <!-- Crimson Choli -->
+            <path d="M-38,-45 C-15,-58 25,-58 48,-45 L55,35 L-45,35 Z"
+              fill="#9D174D" stroke="#1A110B" stroke-width="5" />
+            <!-- Golden Odhni -->
+            <path class="golden-odhni" d="M-45,-40 C-115,-10 -155,45 -185,95 C-135,85 -95,55 -45,25 Z"
+              fill="#FDE68A" opacity="0.88" stroke="#D97706" stroke-width="4" />
+
+            <!-- Princess Head (Relieved, Mouth Closed) -->
+            <rect x="-12" y="-82" width="24" height="36" fill="url(#princessSkin)" stroke="#1A110B" stroke-width="4" />
+            <path d="M-36,-152 L36,-152 L32,-98 C28,-74 10,-60 0,-60 C-10,-60 -28,-74 -32,-98 Z"
+              fill="url(#princessSkin)" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M-40,-130 C-44,-172 44,-172 40,-130 C26,-150 -26,-150 -40,-130 Z" fill="#111827" />
+            <path d="M-32,-162 L-18,-188 L0,-170 L18,-188 L32,-162 Z"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3.5" />
+            <path d="M-8,-144 A8,8 0 0,0 8,-144" fill="none" stroke="#FFD166" stroke-width="3" stroke-linecap="round" />
+            <circle cx="-14" cy="-116" r="4" fill="#111827" />
+            <circle cx="14" cy="-116" r="4" fill="#111827" />
+            <path d="M-10,-86 Q0,-79 10,-86" fill="none" stroke="#9D174D" stroke-width="3.5" stroke-linecap="round" />
+          </g>
+
+          <!-- Mahabali's Front Muscular Arm Cradling Chandraprabha -->
+          <path d="M335,960 C395,1065 525,1125 655,1115"
+            fill="none" stroke="url(#suitorSkin)" stroke-width="42" stroke-linecap="round" />
+          <path d="M335,960 C395,1065 525,1125 655,1115"
+            fill="none" stroke="#1A110B" stroke-width="6.5" stroke-linecap="round" />
+          <rect x="368" y="1020" width="56" height="19" rx="6" transform="rotate(38 396 1029)"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+
+          <!-- Mahabali's Head (Heroic & Silent Closed Smile) -->
+          <g transform="translate(-95, -55)">
+            <rect x="506" y="925" width="68" height="65" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5.5" />
+            <path d="M476,798 L604,798 L598,895 C594,936 562,958 540,958 C518,958 486,936 482,895 Z"
+              fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+            <path d="M472,836 C468,772 612,772 608,836 C582,806 498,806 472,836 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="5.5" />
+            <rect x="474" y="820" width="132" height="16" rx="5" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+            <path d="M535,840 L545,840 L542,870 L538,870 Z" fill="#D62828" />
+
+            <path d="M494,864 Q514,854 530,866" fill="none" stroke="#111827" stroke-width="6.5" stroke-linecap="round" />
+            <path d="M550,866 Q566,854 586,864" fill="none" stroke="#111827" stroke-width="6.5" stroke-linecap="round" />
+            <ellipse cx="512" cy="882" rx="12.5" ry="7.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="515" cy="882" r="4.8" fill="#111827" />
+            <ellipse cx="568" cy="882" rx="12.5" ry="7.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="571" cy="882" r="4.8" fill="#111827" />
+
+            <path d="M540,878 L535,908 L546,910" fill="none" stroke="#8C4A19" stroke-width="4.5" stroke-linecap="round" />
+            <!-- Silent Closed Smile -->
+            <path d="M520,932 Q540,944 560,932" fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
+          </g>
+        </g>
+      </g>
+
+      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

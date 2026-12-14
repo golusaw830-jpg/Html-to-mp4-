@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 3 - Scene 6 (4.188s)</title>
+  <style>
+    :root {
+      --dur: 4.188s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #070913;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes gyaniZoomIn {
+      0% { transform: scale(1) translate(0px, 14px); }
+      100% { transform: scale(1.1) translate(0px, -22px); }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 980px;
+      animation: gyaniZoomIn calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes chakraSpinCW {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes chakraSpinCCW {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .astrology-wheel-outer {
+      transform-origin: 540px 880px;
+      animation: chakraSpinCW 16s linear infinite;
+    }
+
+    .astrology-wheel-inner {
+      transform-origin: 540px 880px;
+      animation: chakraSpinCCW 11s linear infinite;
+    }
+
+    @keyframes thirdEyePulse {
+      0%, 100% {
+        transform: scale(0.95);
+        filter: drop-shadow(0 0 10px #00BBF9);
+      }
+      50% {
+        transform: scale(1.12);
+        filter: drop-shadow(0 0 26px #00F5D4);
+      }
+    }
+
+    .divine-third-eye {
+      transform-origin: 540px 878px;
+      animation: thirdEyePulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes gyaniLevitate {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .gyani-body-group {
+      transform-origin: 540px 1240px;
+      animation: gyaniLevitate 2.6s ease-in-out infinite;
+    }
+
+    @keyframes starDrift {
+      0%, 100% { opacity: 0.35; transform: translateY(0px); }
+      50% { opacity: 0.95; transform: translateY(-20px); }
+    }
+
+    .orb-1 { animation: starDrift 3.0s ease-in-out infinite; }
+    .orb-2 { animation: starDrift 3.6s ease-in-out infinite 0.8s; }
+    .orb-3 { animation: starDrift 2.8s ease-in-out infinite 1.4s; }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="cosmicSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#050814" />
+          <stop offset="40%" stop-color="#0F2557" />
+          <stop offset="78%" stop-color="#3A0CA3" />
+          <stop offset="100%" stop-color="#070913" />
+        </linearGradient>
+
+        <radialGradient id="divineCyanAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.95" />
+          <stop offset="35%" stop-color="#00BBF9" stop-opacity="0.52" />
+          <stop offset="70%" stop-color="#1D4ED8" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#0F2557" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="suitorSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="65%" stop-color="#D4844A" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+
+        <linearGradient id="gyaniBlueGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#60A5FA" />
+          <stop offset="52%" stop-color="#1D4ED8" />
+          <stop offset="100%" stop-color="#172554" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <g class="camera-rig">
+        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#cosmicSkyGrad)" />
+
+        <g fill="#FEF3C7" opacity="0.8">
+          <circle cx="150" cy="210" r="3" />
+          <circle cx="320" cy="140" r="2.5" />
+          <circle cx="760" cy="160" r="3.5" />
+          <circle cx="910" cy="270" r="2.5" />
+          <circle cx="190" cy="430" r="2" />
+          <circle cx="890" cy="460" r="2.5" />
+        </g>
+
+        <!-- Three Worlds Cosmic Rings (Trilok Darshan) -->
+        <g opacity="0.35" fill="none" stroke="#00BBF9" stroke-width="3">
+          <ellipse cx="540" cy="480" rx="340" ry="70" />
+          <ellipse cx="540" cy="880" rx="430" ry="110" />
+          <ellipse cx="540" cy="1340" rx="380" ry="85" />
+        </g>
+
+        <!-- Divine Astrological Chakra Halo behind Gyani -->
+        <circle cx="540" cy="880" r="390" fill="url(#divineCyanAura)" />
+        <g class="astrology-wheel-outer" fill="none" stroke="#FFB703">
+          <circle cx="540" cy="880" r="310" stroke-width="4.5" stroke-dasharray="22 12" opacity="0.85" />
+          <circle cx="540" cy="880" r="282" stroke-width="2.5" opacity="0.65" />
+          <polygon points="540,565 615,805 855,880 615,955 540,1195 465,955 225,880 465,805"
+            stroke="#00BBF9" stroke-width="3.5" opacity="0.75" />
+        </g>
+        <g class="astrology-wheel-inner" fill="none" stroke="#00F5D4">
+          <circle cx="540" cy="880" r="215" stroke-width="3.5" stroke-dasharray="14 10" opacity="0.85" />
+          <rect x="388" y="728" width="304" height="304" stroke="#FFD166" stroke-width="3" opacity="0.7" />
+          <rect x="388" y="728" width="304" height="304" transform="rotate(45 540 880)" stroke="#00BBF9" stroke-width="3" opacity="0.7" />
+        </g>
+
+        <!-- HINDI CHARACTER NAME BADGE ABOVE HEAD -->
+        <g pointer-events="none">
+          <rect x="355" y="555" width="370" height="66" rx="33"
+            fill="#0F2557" opacity="0.94" stroke="#60A5FA" stroke-width="5" />
+          <text x="540" y="599" text-anchor="middle" fill="#FFFBEB" font-size="33" font-weight="800" letter-spacing="1">
+            दिव्यदृष्टि ज्ञानी
+          </text>
+        </g>
+
+        <!-- Palace Marble Terrace Pedestal -->
+        <g stroke="#1A110B" stroke-width="5" stroke-linejoin="round">
+          <rect x="-80" y="1440" width="1240" height="540" fill="#0F2557" />
+          <rect x="-80" y="1425" width="1240" height="30" fill="url(#goldCrownGrad)" />
+        </g>
+
+        <!-- FIRST SUITOR: DIVYADRISHTI GYANI (Silent Betaal Story Narration - No Lip Movement) -->
+        <g class="gyani-body-group">
+          <ellipse cx="540" cy="1440" rx="220" ry="38" fill="#00BBF9" opacity="0.35" />
+
+          <!-- Cross-Legged Padmasana & Deep Blue-Sky Dhoti -->
+          <path d="M350,1395 C340,1345 435,1325 540,1325 C645,1325 740,1345 730,1395 C720,1438 615,1448 540,1448 C465,1448 360,1438 350,1395 Z"
+            fill="url(#gyaniBlueGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path d="M415,1375 Q540,1405 665,1375" fill="none" stroke="#FFD166" stroke-width="5" stroke-linecap="round" />
+
+          <!-- Torso & Draped Blue-Sky Angavastra -->
+          <path d="M432,1095 C475,1065 605,1065 648,1095 L638,1330 L442,1330 Z"
+            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path d="M432,1095 C475,1084 548,1188 625,1330 L442,1330 Z"
+            fill="url(#gyaniBlueGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <path d="M446,1098 L606,1328" stroke="#FFD166" stroke-width="6" />
+
+          <!-- Sacred Thread & Rudraksha -->
+          <path d="M485,1085 Q540,1165 595,1085" fill="none" stroke="#78350F" stroke-width="8" stroke-dasharray="7 5" />
+
+          <!-- Left Arm & Hand Holding Glowing Astrological Mirror/Chakra -->
+          <path d="M435,1105 C392,1175 372,1255 385,1335"
+            fill="none" stroke="url(#suitorSkin)" stroke-width="28" stroke-linecap="round" />
+          <path d="M435,1105 C392,1175 372,1255 385,1335"
+            fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+
+          <!-- Right Arm Holding Glowing Divyadrishti Mirror -->
+          <path d="M645,1105 C695,1155 725,1205 715,1255"
+            fill="none" stroke="url(#suitorSkin)" stroke-width="28" stroke-linecap="round" />
+          <path d="M645,1105 C695,1155 725,1205 715,1255"
+            fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+          <g transform="translate(715, 1185)">
+            <rect x="-6" y="42" width="12" height="45" rx="4" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3.5" />
+            <circle cx="0" cy="0" r="46" fill="#0F2557" stroke="url(#goldCrownGrad)" stroke-width="7" />
+            <circle cx="0" cy="0" r="34" fill="#00BBF9" opacity="0.85" />
+            <path d="M-20,0 Q0,-16 20,0 Q0,16 -20,0 Z" fill="#FFFBEB" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="0" cy="0" r="7" fill="#0F2557" />
+          </g>
+
+          <!-- GYANI'S HEAD (Closed Meditative Eyes, Glowing Third Eye on Forehead, Silent Closed Lips) -->
+          <g>
+            <rect x="516" y="1032" width="48" height="58" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5" />
+            <path d="M484,905 L596,905 L592,1002 C588,1042 560,1062 540,1062 C520,1062 492,1042 488,1002 Z"
+              fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+            <path d="M480,942 C476,880 604,880 604,942 C578,912 502,912 480,942 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="5" />
+            <circle cx="496" cy="888" r="22" fill="#111827" stroke="#1A110B" stroke-width="5" />
+
+            <!-- Glowing Third Eye (Divyadrishti Netra) on Forehead -->
+            <g class="divine-third-eye">
+              <path d="M522,924 Q540,910 558,924 Q540,938 522,924 Z"
+                fill="#00F5D4" stroke="#FFD166" stroke-width="3" />
+              <circle cx="540" cy="924" r="5.5" fill="#0F2557" />
+            </g>
+
+            <!-- Serene Eyebrows & Closed Meditative Eyes -->
+            <path d="M500,956 Q518,948 534,958" fill="none" stroke="#111827" stroke-width="5" stroke-linecap="round" />
+            <path d="M546,958 Q562,948 580,956" fill="none" stroke="#111827" stroke-width="5" stroke-linecap="round" />
+            <path d="M504,974 Q518,982 532,974" fill="none" stroke="#1A110B" stroke-width="4" stroke-linecap="round" />
+            <path d="M548,974 Q562,982 576,974" fill="none" stroke="#1A110B" stroke-width="4" stroke-linecap="round" />
+
+            <path d="M540,972 L536,1000 L545,1002" fill="none" stroke="#8C4A19" stroke-width="4" stroke-linecap="round" />
+            <!-- Silent Calm Smile -->
+            <path d="M524,1022 Q540,1032 556,1022" fill="none" stroke="#1A110B" stroke-width="4" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <g fill="#00F5D4">
+          <circle class="orb-1" cx="340" cy="1120" r="6" />
+          <circle class="orb-2" cx="740" cy="1060" r="7" fill="#FFB703" />
+          <circle class="orb-3" cx="540" cy="1240" r="5.5" />
+        </g>
+      </g>
+
+      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

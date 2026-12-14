@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 3 - Scene 31 (3.028s)</title>
+  <style>
+    :root {
+      --dur: 3.028s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #050814;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes heroicMarchPushIn {
+      0% { transform: scale(1.03) translate(22px, 16px); }
+      100% { transform: scale(1.13) translate(-28px, -24px); }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 980px;
+      animation: heroicMarchPushIn calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes vikramMarchStride {
+      0% { transform: translate(35px, 0px); }
+      25% { transform: translate(15px, -11px); }
+      50% { transform: translate(-5px, 0px); }
+      75% { transform: translate(-25px, -11px); }
+      100% { transform: translate(-45px, 0px); }
+    }
+
+    .vikram-group {
+      transform-origin: 640px 1450px;
+      animation: vikramMarchStride calc(var(--dur) + 1s) ease-in-out forwards;
+    }
+
+    @keyframes capeBillow {
+      0%, 100% { transform: skewX(0deg) scaleX(1); }
+      50% { transform: skewX(8deg) scaleX(1.06); }
+    }
+
+    .saffron-cape {
+      transform-origin: 680px 1050px;
+      animation: capeBillow 1.5s ease-in-out infinite;
+    }
+
+    @keyframes swordGlint {
+      0%, 100% { filter: drop-shadow(0 0 6px #E0FBFC); }
+      50% { filter: drop-shadow(0 0 22px #FFFFFF); }
+    }
+
+    .sword-glint-group {
+      animation: swordGlint 1.3s ease-in-out infinite;
+    }
+
+    @keyframes mauliFlutter {
+      0%, 100% { transform: rotate(0deg) skewX(0deg); }
+      50% { transform: rotate(6deg) skewX(-8deg); }
+    }
+
+    .mauli-ribbon {
+      transform-origin: 254px 865px;
+      animation: mauliFlutter 1.7s ease-in-out infinite;
+    }
+
+    @keyframes fireflyFloat {
+      0%, 100% { transform: translate(0px, 0px); opacity: 0.35; }
+      50% { transform: translate(18px, -24px); opacity: 0.92; }
+    }
+
+    .firefly-1 { animation: fireflyFloat 3.1s ease-in-out infinite; }
+    .firefly-2 { animation: fireflyFloat 3.8s ease-in-out infinite 0.8s; }
+    .firefly-3 { animation: fireflyFloat 2.9s ease-in-out infinite 1.4s; }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="nightSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#050814" />
+          <stop offset="48%" stop-color="#0F2557" />
+          <stop offset="85%" stop-color="#3A0CA3" />
+          <stop offset="100%" stop-color="#070913" />
+        </linearGradient>
+
+        <radialGradient id="moonGlowGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFBEB" stop-opacity="1" />
+          <stop offset="32%" stop-color="#FEF3C7" stop-opacity="0.88" />
+          <stop offset="58%" stop-color="#FFB703" stop-opacity="0.25" />
+          <stop offset="100%" stop-color="#0F2557" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="vikramSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="60%" stop-color="#D98A4E" />
+          <stop offset="100%" stop-color="#A85D2A" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+
+        <linearGradient id="saffronClothGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FF9F1C" />
+          <stop offset="55%" stop-color="#F77F00" />
+          <stop offset="100%" stop-color="#B84A00" />
+        </linearGradient>
+
+        <linearGradient id="swordBladeGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#94A3B8" />
+          <stop offset="45%" stop-color="#FFFFFF" />
+          <stop offset="55%" stop-color="#E0FBFC" />
+          <stop offset="100%" stop-color="#64748B" />
+        </linearGradient>
+
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <g class="camera-rig">
+        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#nightSkyGrad)" />
+
+        <g fill="#FEF3C7" opacity="0.78">
+          <circle cx="140" cy="180" r="3" />
+          <circle cx="520" cy="150" r="2.5" />
+          <circle cx="890" cy="210" r="3.5" />
+          <circle cx="940" cy="390" r="2.5" />
+        </g>
+
+        <circle cx="290" cy="440" r="340" fill="url(#moonGlowGrad)" />
+        <circle cx="290" cy="440" r="145" fill="#FFFBEB" stroke="#FDE68A" stroke-width="4" />
+
+        <!-- Ancient Banyan Tree with Sacred Red Mauli on Left (Copied EXACTLY from Ep 3 Scene 3) -->
+        <g>
+          <path d="M-60,1440 Q260,1240 580,1370 Q860,1260 1160,1410 L1160,1980 L-60,1980 Z" fill="#070913" />
+          <path d="M135,1340 C145,1120 155,920 130,780 C75,710 35,610 85,530 C130,455 245,420 350,465 C435,500 470,585 415,655 C355,675 305,710 265,775 C240,930 250,1130 275,1340 Z"
+            fill="#111827" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path d="M25,585 C10,480 110,390 245,395 C385,390 495,475 470,585 C430,635 350,625 260,625 C165,630 65,635 25,585 Z"
+            fill="#0D1F22" stroke="#1A110B" stroke-width="5" />
+          <g stroke="#111827" stroke-linecap="round" fill="none">
+            <path d="M340,625 Q332,780 345,930" stroke-width="8" />
+            <path d="M110,615 Q102,770 115,910" stroke-width="7" />
+          </g>
+          <path d="M150,860 Q202,876 254,858 M148,874 Q202,890 256,872"
+            fill="none" stroke="#D62828" stroke-width="8" stroke-linecap="round" />
+          <g class="mauli-ribbon">
+            <path d="M254,865 Q295,885 335,862" fill="none" stroke="#D62828" stroke-width="6" stroke-linecap="round" />
+            <path d="M255,880 Q290,910 328,895" fill="none" stroke="#D62828" stroke-width="5" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- RAJA VIKRAMADITYA MARCHING FEARLESSLY TOWARD THE BANYAN TREE WITH SWORD (Zero Lip-Sync) -->
+        <g class="vikram-group">
+          <!-- Flowing Saffron Cape Billowing Behind Vikram as He Marches Left Toward the Tree -->
+          <path class="saffron-cape"
+            d="M745,1035 C855,1125 945,1320 985,1550 C915,1532 865,1558 815,1525 C795,1355 750,1190 695,1085 Z"
+            fill="url(#saffronClothGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path class="saffron-cape" d="M974,1542 C915,1526 868,1550 818,1518" fill="none" stroke="#FFD166" stroke-width="6" />
+
+          <!-- Vikram's Athletic Torso (Copied EXACTLY from Ep 3 Scene 2 & Scene 3) -->
+          <path d="M502,1032 C555,988 765,988 818,1038 C825,1115 785,1255 750,1445 L570,1445 C535,1255 495,1115 502,1032 Z"
+            fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+
+          <path d="M542,1130 Q612,1162 658,1122 M662,1122 Q708,1162 778,1130" fill="none" stroke="#6E3512" stroke-width="5" stroke-linecap="round" />
+          <path d="M570,1125 L570,1360 M515,1215 Q545,1224 565,1215 M575,1215 Q595,1224 625,1215 M520,1275 Q548,1284 566,1275 M574,1275 Q592,1284 620,1275 M528,1335 Q550,1342 566,1335 M574,1335 Q590,1342 612,1335"
+            fill="none" stroke="#6E3512" stroke-width="3.8" stroke-linecap="round" />
+
+          <!-- Sacred Janeu Thread, Rudraksha Mala & Royal Gold Necklace -->
+          <path d="M565,1010 Q658,1215 745,1415" fill="none" stroke="#FFFBEB" stroke-width="6.5" stroke-linecap="round" />
+          <path d="M575,1012 Q660,1110 745,1015" fill="none" stroke="#78350F" stroke-width="9" stroke-linecap="round" />
+          <path d="M555,1018 Q660,1158 765,1022" fill="none" stroke="url(#goldCrownGrad)" stroke-width="11" stroke-linecap="round" />
+          <circle cx="660" cy="1096" r="15" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+          <circle cx="660" cy="1096" r="7.5" fill="#06D6A0" />
+
+          <!-- Left Arm Steady at Side -->
+          <path d="M512,1036 C455,1085 435,1175 462,1255 C482,1275 515,1255 522,1210 L542,1108"
+            fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+          <rect x="456" y="1118" width="52" height="17" rx="6" transform="rotate(-22 482 1126)"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+
+          <!-- Right Arm Gripping Gleaming Sword Upright -->
+          <g class="sword-glint-group">
+            <polygon points="835,1335 1005,765 1030,750 1025,785 865,1345"
+              fill="url(#swordBladeGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+            <line x1="850" y1="1340" x2="1020" y2="767" stroke="#FFFFFF" stroke-width="3" />
+            <rect x="805" y="1330" width="76" height="18" rx="6" transform="rotate(18 843 1339)"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+            <rect x="820" y="1345" width="24" height="58" rx="5" transform="rotate(18 832 1374)"
+              fill="#78350F" stroke="#1A110B" stroke-width="4" />
+            <circle cx="822" cy="1409" r="14" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+
+            <path d="M805,1040 C868,1105 888,1230 860,1340 L810,1333 C818,1240 802,1160 768,1115 Z"
+              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+            <rect x="806" y="1142" width="56" height="17" rx="6" transform="rotate(16 834 1150)"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+            <rect x="814" y="1303" width="50" height="21" rx="5" transform="rotate(12 839 1313)"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+          </g>
+
+          <!-- Saffron Dhoti & Royal Waistband -->
+          <path d="M570,1440 L750,1440 L782,1880 L668,1880 L660,1625 L652,1880 L538,1880 Z"
+            fill="url(#saffronClothGrad)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+          <path d="M608,1470 L588,1870 M636,1470 L628,1870 M686,1470 L698,1870 M716,1470 L738,1870"
+            stroke="#9A3412" stroke-width="4" />
+          <rect x="564" y="1428" width="192" height="32" rx="8"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+          <circle cx="660" cy="1444" r="16" fill="#E63946" stroke="#1A110B" stroke-width="4" />
+
+          <!-- VIKRAMADITYA'S HEAD (Determined Gaze Toward Banyan Tree, Mouth Closed) -->
+          <g>
+            <path d="M618,960 L702,960 L710,1028 L610,1028 Z" fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" />
+            <path d="M588,850 C560,900 560,975 588,1015 C606,990 610,940 610,900 Z" fill="#111827" stroke="#1A110B" stroke-width="5" />
+            <path d="M732,850 C760,900 760,975 732,1015 C714,990 710,940 710,900 Z" fill="#111827" stroke="#1A110B" stroke-width="5" />
+            <path d="M594,825 L726,825 L720,922 C716,962 682,990 660,990 C638,990 604,962 600,922 Z"
+              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+            <circle cx="590" cy="915" r="13" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+            <circle cx="730" cy="915" r="13" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+            <path d="M655,832 L665,832 L662,872 L658,872 Z" fill="#E63946" />
+            <circle cx="660" cy="879" r="4" fill="#FFD166" />
+            <path d="M610,882 Q630,874 648,885" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round" />
+            <path d="M672,885 Q690,874 710,882" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round" />
+            <ellipse cx="629" cy="898" rx="13.5" ry="8" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="625" cy="898" r="5" fill="#111827" />
+            <ellipse cx="691" cy="898" rx="13.5" ry="8" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="687" cy="898" r="5" fill="#111827" />
+            <path d="M660,892 L654,928 L666,931" fill="none" stroke="#6E3512" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M624,948 Q645,936 660,944 Q675,936 696,948 Q680,956 660,949 Q640,956 624,948 Z" fill="#111827" />
+            <!-- Resolute Closed Lips (Zero Lip-Sync) -->
+            <path d="M642,962 Q660,958 678,962 Q660,972 642,962 Z" fill="#9A4E28" stroke="#1A110B" stroke-width="2.5" />
+            <line x1="643" y1="963" x2="677" y2="963" stroke="#1A110B" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M586,835 L598,765 L630,795 L660,730 L690,795 L722,765 L734,835 Z"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+            <rect x="584" y="822" width="152" height="20" rx="6" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+            <circle cx="660" cy="788" r="11" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+          </g>
+        </g>
+
+        <ellipse cx="540" cy="1860" rx="680" ry="130" fill="#050814" opacity="0.9" />
+        <g fill="#06D6A0">
+          <circle class="firefly-1" cx="420" cy="1120" r="5" />
+          <circle class="firefly-2" cx="890" cy="940" r="6" />
+          <circle class="firefly-3" cx="350" cy="760" r="4.5" fill="#FFB703" />
+        </g>
+      </g>
+
+      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

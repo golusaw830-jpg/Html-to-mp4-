@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 3 - Scene 9 (4.052s)</title>
+  <style>
+    :root {
+      --dur: 4.052s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #070913;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes mahabaliHeroZoom {
+      0% { transform: scale(1.02) translate(0px, 20px); }
+      100% { transform: scale(1.11) translate(0px, -24px); }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 980px;
+      animation: mahabaliHeroZoom calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes mahabaliPowerStance {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-8px) scale(1.015); }
+    }
+
+    .mahabali-hero-group {
+      transform-origin: 540px 1340px;
+      animation: mahabaliPowerStance 2.2s ease-in-out infinite;
+    }
+
+    @keyframes mountainBowLeft {
+      0%, 30% { transform: rotate(0deg) translate(0px, 0px); }
+      65%, 100% { transform: rotate(9deg) translate(22px, 18px); }
+    }
+
+    @keyframes mountainBowRight {
+      0%, 30% { transform: rotate(0deg) translate(0px, 0px); }
+      65%, 100% { transform: rotate(-9deg) translate(-22px, 18px); }
+    }
+
+    .mountain-left {
+      transform-origin: 180px 1440px;
+      animation: mountainBowLeft calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .mountain-right {
+      transform-origin: 900px 1440px;
+      animation: mountainBowRight calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes goldenAuraPulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.95); }
+      50% { opacity: 0.9; transform: scale(1.07); }
+    }
+
+    .power-aura-halo {
+      transform-origin: 540px 980px;
+      animation: goldenAuraPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes shockwaveRing {
+      0% { transform: scale(0.75); opacity: 0.9; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+
+    .ground-shockwave {
+      transform-origin: 540px 1455px;
+      animation: shockwaveRing 2.1s ease-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="mightySkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#050814" />
+          <stop offset="40%" stop-color="#0F2557" />
+          <stop offset="76%" stop-color="#3A0CA3" />
+          <stop offset="100%" stop-color="#1E1B4B" />
+        </linearGradient>
+
+        <radialGradient id="vajraSunAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.95" />
+          <stop offset="38%" stop-color="#FFB703" stop-opacity="0.58" />
+          <stop offset="72%" stop-color="#D62828" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#0F2557" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="mountainPeakGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#334155" />
+          <stop offset="55%" stop-color="#1E293B" />
+          <stop offset="100%" stop-color="#070913" />
+        </linearGradient>
+
+        <linearGradient id="suitorSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="65%" stop-color="#D4844A" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+
+        <linearGradient id="mahabaliPitambaraGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FEF08A" />
+          <stop offset="48%" stop-color="#FACC15" />
+          <stop offset="100%" stop-color="#B45309" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF3A8" />
+          <stop offset="45%" stop-color="#FFB703" />
+          <stop offset="100%" stop-color="#9A3412" />
+        </linearGradient>
+
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <g class="camera-rig">
+        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#mightySkyGrad)" />
+
+        <g fill="#FEF3C7" opacity="0.8">
+          <circle cx="150" cy="190" r="3" />
+          <circle cx="340" cy="140" r="2.5" />
+          <circle cx="740" cy="150" r="3.5" />
+          <circle cx="920" cy="270" r="2.5" />
+        </g>
+
+        <!-- Mountains Bowing Down in Awe of Mahabali's Strength -->
+        <g stroke="#1A110B" stroke-width="6" stroke-linejoin="round">
+          <g class="mountain-left">
+            <polygon points="-80,1450 165,680 410,1450" fill="url(#mountainPeakGrad)" />
+            <polygon points="165,680 112,845 165,825 218,845" fill="#94A3B8" />
+          </g>
+          <g class="mountain-right">
+            <polygon points="670,1450 915,680 1160,1450" fill="url(#mountainPeakGrad)" />
+            <polygon points="915,680 862,845 915,825 968,845" fill="#94A3B8" />
+          </g>
+        </g>
+
+        <!-- Radiant Vajra Power Aura behind Mahabali -->
+        <circle class="power-aura-halo" cx="540" cy="980" r="380" fill="url(#vajraSunAura)" />
+
+        <!-- HINDI CHARACTER NAME BADGE ABOVE HEAD -->
+        <g pointer-events="none">
+          <rect x="385" y="615" width="310" height="66" rx="33"
+            fill="#78350F" opacity="0.94" stroke="#FACC15" stroke-width="5" />
+          <text x="540" y="659" text-anchor="middle" fill="#FFFBEB" font-size="35" font-weight="800" letter-spacing="1">
+            महाबली
+          </text>
+        </g>
+
+        <!-- Stone Arena Floor & Shockwave -->
+        <g stroke="#1A110B" stroke-width="5" stroke-linejoin="round">
+          <rect x="-80" y="1450" width="1240" height="530" fill="#0F2557" />
+          <rect x="-80" y="1435" width="1240" height="28" fill="url(#goldCrownGrad)" />
+        </g>
+        <ellipse class="ground-shockwave" cx="540" cy="1455" rx="260" ry="42"
+          fill="none" stroke="#FFB703" stroke-width="5" />
+
+        <!-- FOURTH SUITOR: MAHABALI (Silent Betaal Story Narration - No Lip Movement) -->
+        <g class="mahabali-hero-group">
+          <!-- Pitambara Golden Dhoti -->
+          <path d="M430,1315 L650,1315 L690,1740 L565,1740 L540,1500 L515,1740 L390,1740 Z"
+            fill="url(#mahabaliPitambaraGrad)" stroke="#1A110B" stroke-width="6.5" stroke-linejoin="round" />
+          <path d="M475,1345 L455,1730 M605,1345 L625,1730" stroke="#9A3412" stroke-width="4.5" />
+          <rect x="424" y="1302" width="232" height="32" rx="8"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5.5" />
+          <circle cx="540" cy="1318" r="15" fill="#D62828" stroke="#1A110B" stroke-width="3.5" />
+
+          <!-- Broad Herculean Torso -->
+          <path d="M385,1005 C445,962 635,962 695,1005 C705,1095 675,1215 650,1310 L430,1310 C405,1215 375,1095 385,1005 Z"
+            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+
+          <!-- Sculpted Chest & Abs Contours -->
+          <path d="M425,1105 Q495,1138 538,1098 M542,1098 Q585,1138 655,1105"
+            fill="none" stroke="#6E3512" stroke-width="5.5" stroke-linecap="round" />
+          <path d="M540,1100 L540,1275 M485,1180 Q512,1190 534,1180 M546,1180 Q568,1190 595,1180 M492,1235 Q516,1244 534,1235 M546,1235 Q564,1244 588,1235"
+            fill="none" stroke="#6E3512" stroke-width="4" stroke-linecap="round" />
+
+          <!-- Draped Pitambara Sash & Gold Necklace -->
+          <path d="M405,1002 L645,1310 L575,1310 L385,1065 Z"
+            fill="url(#mahabaliPitambaraGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <path d="M455,990 Q540,1105 625,990" fill="none" stroke="url(#goldCrownGrad)" stroke-width="11" stroke-linecap="round" />
+          <circle cx="540" cy="1055" r="14" fill="#D62828" stroke="#1A110B" stroke-width="3.5" />
+
+          <!-- Massive Flexing Muscular Arms & Gold Bajubands -->
+          <!-- Left Arm -->
+          <path d="M392,1012 C305,1035 265,1125 315,1205 C345,1235 390,1215 410,1165 L425,1095"
+            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+          <rect x="308" y="1068" width="60" height="20" rx="6" transform="rotate(-24 338 1078)"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4.5" />
+          <rect x="322" y="1182" width="48" height="18" rx="5" transform="rotate(18 346 1191)"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+
+          <!-- Right Arm -->
+          <path d="M688,1012 C775,1035 815,1125 765,1205 C735,1235 690,1215 670,1165 L655,1095"
+            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+          <rect x="712" y="1068" width="60" height="20" rx="6" transform="rotate(24 742 1078)"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4.5" />
+          <rect x="710" y="1182" width="48" height="18" rx="5" transform="rotate(-18 734 1191)"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+
+          <!-- Mahabali's Head (Heroic, Calm & Silent Closed Smile) -->
+          <g>
+            <rect x="506" y="925" width="68" height="65" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5.5" />
+            <path d="M476,798 L604,798 L598,895 C594,936 562,958 540,958 C518,958 486,936 482,895 Z"
+              fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+            <path d="M472,836 C468,772 612,772 608,836 C582,806 498,806 472,836 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="5.5" />
+            <!-- Gold Warrior Headband & Tilak -->
+            <rect x="474" y="820" width="132" height="16" rx="5" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+            <path d="M535,840 L545,840 L542,870 L538,870 Z" fill="#D62828" />
+
+            <path d="M494,864 Q514,854 530,866" fill="none" stroke="#111827" stroke-width="6.5" stroke-linecap="round" />
+            <path d="M550,866 Q566,854 586,864" fill="none" stroke="#111827" stroke-width="6.5" stroke-linecap="round" />
+            <ellipse cx="512" cy="882" rx="12.5" ry="7.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="512" cy="882" r="4.8" fill="#111827" />
+            <ellipse cx="568" cy="882" rx="12.5" ry="7.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="568" cy="882" r="4.8" fill="#111827" />
+
+            <path d="M540,878 L535,908 L546,910" fill="none" stroke="#8C4A19" stroke-width="4.5" stroke-linecap="round" />
+            <!-- Silent Confident Smile -->
+            <path d="M520,932 Q540,944 560,932" fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
+          </g>
+        </g>
+      </g>
+
+      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

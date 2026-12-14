@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 3 - Scene 5 (2.208s)</title>
+  <style>
+    :root {
+      --dur: 2.208s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #070913;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes fourSuitorsPan {
+      0% { transform: scale(1.06) translate(-24px, 0px); }
+      100% { transform: scale(1.06) translate(24px, -10px); }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 1050px;
+      animation: fourSuitorsPan calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes suitorSway1 {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .s1 { animation: suitorSway1 2.2s ease-in-out infinite; }
+    .s2 { animation: suitorSway1 2.2s ease-in-out infinite 0.3s; }
+    .s3 { animation: suitorSway1 2.2s ease-in-out infinite 0.6s; }
+    .s4 { animation: suitorSway1 2.2s ease-in-out infinite 0.9s; }
+
+    @keyframes badgePop {
+      0% { opacity: 0; transform: translateY(12px) scale(0.85); }
+      35%, 100% { opacity: 1; transform: translateY(0px) scale(1); }
+    }
+
+    .name-badges {
+      animation: badgePop calc(var(--dur) + 1s) ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="courtSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#070913" />
+          <stop offset="40%" stop-color="#0F2557" />
+          <stop offset="80%" stop-color="#3A0CA3" />
+          <stop offset="100%" stop-color="#1E1B4B" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+
+        <linearGradient id="suitorSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="65%" stop-color="#D4844A" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+
+        <linearGradient id="gyaniBlueGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#60A5FA" />
+          <stop offset="55%" stop-color="#1D4ED8" />
+          <stop offset="100%" stop-color="#1E3A8A" />
+        </linearGradient>
+
+        <linearGradient id="rathkarGreenGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#34D399" />
+          <stop offset="55%" stop-color="#047857" />
+          <stop offset="100%" stop-color="#064E3B" />
+        </linearGradient>
+
+        <linearGradient id="dhanurdharRedGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#F59E0B" />
+          <stop offset="50%" stop-color="#B91C1C" />
+          <stop offset="100%" stop-color="#7F1D1D" />
+        </linearGradient>
+
+        <linearGradient id="mahabaliGoldGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FACC15" />
+          <stop offset="55%" stop-color="#B45309" />
+          <stop offset="100%" stop-color="#78350F" />
+        </linearGradient>
+
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <g class="camera-rig">
+        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#courtSkyGrad)" />
+
+        <!-- Golden Spotlights behind each of the 4 Suitors -->
+        <g opacity="0.22" fill="#FFB703">
+          <polygon points="155,320 225,320 270,1520 110,1520" />
+          <polygon points="385,320 455,320 500,1520 340,1520" />
+          <polygon points="625,320 695,320 740,1520 580,1520" />
+          <polygon points="855,320 925,320 970,1520 810,1520" />
+        </g>
+
+        <!-- Grand Palace Arch & Pillars -->
+        <g stroke="#1A110B" stroke-width="5" stroke-linejoin="round">
+          <path d="M40,240 L1040,240 L1040,420 Q820,310 540,390 Q260,310 40,420 Z" fill="#92400E" />
+          <path d="M40,420 Q260,310 540,390 Q820,310 1040,420" fill="none" stroke="#FFD166" stroke-width="7" />
+          <rect x="30" y="380" width="60" height="1520" fill="#78350F" />
+          <rect x="990" y="380" width="60" height="1520" fill="#78350F" />
+          <rect x="-60" y="1380" width="1200" height="600" fill="#1E1B4B" />
+          <rect x="-60" y="1370" width="1200" height="26" fill="url(#goldCrownGrad)" />
+        </g>
+
+        <!-- HINDI CHARACTER NAME BADGES ABOVE ALL 4 SUITORS -->
+        <g class="name-badges" pointer-events="none">
+          <rect x="82" y="690" width="216" height="54" rx="27" fill="#0F2557" stroke="#60A5FA" stroke-width="4" />
+          <text x="190" y="725" text-anchor="middle" fill="#FFFBEB" font-size="22" font-weight="800">दिव्यदृष्टि ज्ञानी</text>
+
+          <rect x="312" y="640" width="216" height="54" rx="27" fill="#064E3B" stroke="#34D399" stroke-width="4" />
+          <text x="420" y="675" text-anchor="middle" fill="#FFFBEB" font-size="22" font-weight="800">मायावी रथकार</text>
+
+          <rect x="552" y="690" width="216" height="54" rx="27" fill="#7F1D1D" stroke="#F59E0B" stroke-width="4" />
+          <text x="660" y="725" text-anchor="middle" fill="#FFFBEB" font-size="22" font-weight="800">अचूक धनुर्धर</text>
+
+          <rect x="805" y="640" width="170" height="54" rx="27" fill="#78350F" stroke="#FACC15" stroke-width="4" />
+          <text x="890" y="675" text-anchor="middle" fill="#FFFBEB" font-size="24" font-weight="800">महाबली</text>
+        </g>
+
+        <!-- SUITOR 1: DIVYADRISHTI GYANI -->
+        <g class="s1">
+          <path d="M135,1265 L245,1265 L262,1670 L195,1670 L190,1455 L185,1670 L118,1670 Z"
+            fill="url(#gyaniBlueGrad)" stroke="#1A110B" stroke-width="5" />
+          <path d="M128,1045 C160,1022 220,1022 252,1045 L245,1260 L135,1260 Z"
+            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5" />
+          <path d="M128,1045 C160,1035 205,1125 235,1260 L135,1260 Z"
+            fill="url(#gyaniBlueGrad)" stroke="#1A110B" stroke-width="4.5" />
+          <rect x="174" y="990" width="32" height="44" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4" />
+          <path d="M158,905 L222,905 L218,972 C214,995 198,1006 190,1006 C182,1006 166,995 162,972 Z"
+            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4.5" />
+          <path d="M156,930 C154,892 224,892 224,930 Z" fill="#111827" />
+          <ellipse cx="190" cy="924" rx="9" ry="5" fill="#00BBF9" stroke="#FFD166" stroke-width="2" />
+          <circle cx="176" cy="952" r="3.8" fill="#111827" />
+          <circle cx="204" cy="952" r="3.8" fill="#111827" />
+          <path d="M180,980 Q190,987 200,980" fill="none" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+        </g>
+
+        <!-- SUITOR 2: MAYAVI RATHKAR -->
+        <g class="s2">
+          <path d="M365,1265 L475,1265 L492,1670 L425,1670 L420,1455 L415,1670 L348,1670 Z"
+            fill="url(#rathkarGreenGrad)" stroke="#1A110B" stroke-width="5" />
+          <path d="M358,1045 C390,1022 450,1022 482,1045 L475,1260 L365,1260 Z"
+            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5" />
+          <path d="M358,1045 C390,1035 435,1125 465,1260 L365,1260 Z"
+            fill="url(#rathkarGreenGrad)" stroke="#1A110B" stroke-width="4.5" />
+          <rect x="404" y="990" width="32" height="44" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4" />
+          <path d="M388,905 L452,905 L448,972 C444,995 428,1006 420,1006 C412,1006 396,995 392,972 Z"
+            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4.5" />
+          <path d="M382,925 C380,876 460,876 458,925 C438,912 402,912 382,925 Z"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+          <circle cx="420" cy="895" r="7" fill="#D62828" />
+          <circle cx="406" cy="952" r="3.8" fill="#111827" />
+          <circle cx="434" cy="952" r="3.8" fill="#111827" />
+          <path d="M410,980 Q420,987 430,980" fill="none" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+        </g>
+
+        <!-- SUITOR 3: ACHOOK DHANURDHAR -->
+        <g class="s3">
+          <path d="M605,1265 L715,1265 L732,1670 L665,1670 L660,1455 L655,1670 L588,1670 Z"
+            fill="url(#dhanurdharRedGrad)" stroke="#1A110B" stroke-width="5" />
+          <path d="M598,1045 C630,1022 690,1022 722,1045 L715,1260 L605,1260 Z"
+            fill="url(#dhanurdharRedGrad)" stroke="#1A110B" stroke-width="5" />
+          <path d="M585,960 Q545,1120 585,1280" fill="none" stroke="url(#goldCrownGrad)" stroke-width="9" stroke-linecap="round" />
+          <line x1="585" y1="960" x2="585" y2="1280" stroke="#FFFBEB" stroke-width="2.5" />
+          <rect x="644" y="990" width="32" height="44" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4" />
+          <path d="M628,905 L692,905 L688,972 C684,995 668,1006 660,1006 C652,1006 636,995 632,972 Z"
+            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4.5" />
+          <path d="M626,930 C624,892 694,892 694,930 Z" fill="#111827" />
+          <circle cx="646" cy="952" r="3.8" fill="#111827" />
+          <circle cx="674" cy="952" r="3.8" fill="#111827" />
+          <path d="M650,980 Q660,987 670,980" fill="none" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+        </g>
+
+        <!-- SUITOR 4: MAHABALI -->
+        <g class="s4">
+          <path d="M830,1265 L950,1265 L970,1670 L895,1670 L890,1455 L885,1670 L810,1670 Z"
+            fill="url(#mahabaliGoldGrad)" stroke="#1A110B" stroke-width="5" />
+          <path d="M815,1040 C855,1012 925,1012 965,1040 L950,1260 L830,1260 Z"
+            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5.5" />
+          <path d="M815,1040 C855,1030 905,1125 935,1260 L830,1260 Z"
+            fill="url(#mahabaliGoldGrad)" stroke="#1A110B" stroke-width="4.5" />
+          <rect x="945" y="1105" width="32" height="14" rx="4" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3" />
+          <rect x="872" y="988" width="36" height="45" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4" />
+          <path d="M856,902 L924,902 L920,970 C916,994 900,1006 890,1006 C880,1006 864,994 860,970 Z"
+            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4.5" />
+          <path d="M854,928 C852,888 926,888 926,928 Z" fill="#111827" />
+          <circle cx="876" cy="950" r="4" fill="#111827" />
+          <circle cx="904" cy="950" r="4" fill="#111827" />
+          <path d="M880,978 Q890,985 900,978" fill="none" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+        </g>
+      </g>
+
+      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

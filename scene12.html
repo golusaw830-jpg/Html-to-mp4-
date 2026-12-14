@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 3 - Scene 12 (4.464s)</title>
+  <style>
+    :root {
+      --dur: 4.464s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #050814;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes gyaniRevealCam {
+      0% { transform: scale(1.02) translate(16px, 12px); }
+      100% { transform: scale(1.11) translate(-18px, -24px); }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 980px;
+      animation: gyaniRevealCam calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes gyaniSpeakPosture {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(-0.8deg); }
+    }
+
+    .gyani-speaker-group {
+      transform-origin: 330px 1340px;
+      animation: gyaniSpeakPosture 2.3s ease-in-out infinite;
+    }
+
+    @keyframes pointingArmGesture {
+      0%, 100% { transform: rotate(0deg) translate(0px, 0px); }
+      50% { transform: rotate(-6deg) translate(10px, -10px); }
+    }
+
+    .pointing-arm {
+      transform-origin: 415px 1045px;
+      animation: pointingArmGesture 1.6s ease-in-out infinite;
+    }
+
+    /* Lip-sync animation ONLY for Divyadrishti Gyani */
+    @keyframes gyaniTalk {
+      0%, 100% { transform: scaleY(0.35); }
+      20% { transform: scaleY(1.24); }
+      45% { transform: scaleY(0.5); }
+      70% { transform: scaleY(1.3); }
+      88% { transform: scaleY(0.42); }
+    }
+
+    .gyani-mouth-open {
+      transform-origin: 330px 952px;
+      animation: gyaniTalk 0.42s ease-in-out infinite;
+    }
+
+    @keyframes thirdEyeFlash {
+      0%, 100% { filter: drop-shadow(0 0 10px #00BBF9); transform: scale(0.96); }
+      50% { filter: drop-shadow(0 0 26px #00F5D4); transform: scale(1.12); }
+    }
+
+    .third-eye-glow {
+      transform-origin: 330px 884px;
+      animation: thirdEyeFlash 1.2s ease-in-out infinite;
+    }
+
+    @keyframes visionPortalReveal {
+      0%, 12% { opacity: 0; transform: scale(0.72) translateY(18px); }
+      28%, 100% { opacity: 1; transform: scale(1.03) translateY(0px); }
+    }
+
+    .trikut-vision-portal {
+      transform-origin: 735px 745px;
+      animation: visionPortalReveal calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes portalRingSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .portal-spin-ring {
+      transform-origin: 735px 745px;
+      animation: portalRingSpin 14s linear infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="nightForestSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#050814" />
+          <stop offset="40%" stop-color="#0F2557" />
+          <stop offset="78%" stop-color="#3A0CA3" />
+          <stop offset="100%" stop-color="#070913" />
+        </linearGradient>
+
+        <radialGradient id="cyanVisionAura" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.95" />
+          <stop offset="42%" stop-color="#00BBF9" stop-opacity="0.52" />
+          <stop offset="75%" stop-color="#1D4ED8" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#0F2557" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="suitorSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="65%" stop-color="#D4844A" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+
+        <linearGradient id="gyaniBlueGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#60A5FA" />
+          <stop offset="52%" stop-color="#1D4ED8" />
+          <stop offset="100%" stop-color="#172554" />
+        </linearGradient>
+
+        <linearGradient id="princessSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F6BD8C" />
+          <stop offset="100%" stop-color="#C47843" />
+        </linearGradient>
+
+        <linearGradient id="chandraprabhaLehenga" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#C084FC" />
+          <stop offset="50%" stop-color="#7E22CE" />
+          <stop offset="100%" stop-color="#3B0764" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+
+        <clipPath id="trikutPortalClip">
+          <circle cx="735" cy="745" r="185" />
+        </clipPath>
+      </defs>
+
+      <g class="camera-rig">
+        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#nightForestSky)" />
+
+        <g fill="#FEF3C7" opacity="0.8">
+          <circle cx="150" cy="190" r="3" />
+          <circle cx="340" cy="140" r="2.5" />
+          <circle cx="780" cy="170" r="3.5" />
+          <circle cx="920" cy="290" r="2.5" />
+        </g>
+
+        <!-- Night Jungle Silhouettes & Ground -->
+        <path d="M-80,1280 Q240,1150 540,1240 Q840,1140 1160,1260 L1160,2000 L-80,2000 Z"
+          fill="#070913" />
+        <path d="M-80,1420 Q540,1360 1160,1420 L1160,2000 L-80,2000 Z"
+          fill="#0B132B" stroke="#1A110B" stroke-width="5" />
+
+        <!-- DIVYADRISHTI VISION PORTAL SHOWING TRIKUT PARVAT CAVE & RAJKUMARI CHANDRAPRABHA -->
+        <g class="trikut-vision-portal">
+          <circle cx="735" cy="745" r="235" fill="url(#cyanVisionAura)" />
+          <g class="portal-spin-ring" fill="none">
+            <circle cx="735" cy="745" r="205" stroke="#00F5D4" stroke-width="5" stroke-dasharray="22 12" />
+            <circle cx="735" cy="745" r="192" stroke="#FFB703" stroke-width="3" stroke-dasharray="12 8" />
+          </g>
+          <circle cx="735" cy="745" r="185" fill="#1E1B4B" stroke="url(#goldCrownGrad)" stroke-width="8" />
+
+          <g clip-path="url(#trikutPortalClip)">
+            <!-- Trikut Parvat Three-Peaked Mountain -->
+            <polygon points="540,940 650,620 755,940" fill="#312E81" stroke="#070913" stroke-width="4" />
+            <polygon points="715,940 830,600 940,940" fill="#312E81" stroke="#070913" stroke-width="4" />
+            <polygon points="580,940 735,565 890,940" fill="#1E1B4B" stroke="#00BBF9" stroke-width="4" />
+
+            <!-- Dark Cave Entrance at Center of Trikut Parvat -->
+            <path d="M645,940 L645,745 Q735,665 825,745 L825,940 Z"
+              fill="#070913" stroke="#D62828" stroke-width="5" />
+
+            <!-- Captive Rajkumari Chandraprabha Inside the Cave -->
+            <g transform="translate(735, 815)">
+              <path d="M-42,35 L42,35 L62,135 L-62,135 Z"
+                fill="url(#chandraprabhaLehenga)" stroke="#1A110B" stroke-width="4" />
+              <path d="M-58,122 L58,122" stroke="#FFD166" stroke-width="8" />
+              <path d="M-32,-25 C-12,-36 12,-36 32,-25 L42,35 L-42,35 Z"
+                fill="#9D174D" stroke="#1A110B" stroke-width="4" />
+              <rect x="-10" y="-56" width="20" height="28" fill="url(#princessSkin)" stroke="#1A110B" stroke-width="3.5" />
+              <path d="M-30,-112 L30,-112 L26,-68 C22,-48 8,-36 0,-36 C-8,-36 -22,-48 -26,-68 Z"
+                fill="url(#princessSkin)" stroke="#1A110B" stroke-width="4" />
+              <path d="M-34,-92 C-36,-128 36,-128 34,-92 Z" fill="#111827" />
+              <path d="M-7,-106 A7,7 0 0,0 7,-106" fill="none" stroke="#FFD166" stroke-width="2.5" />
+              <circle cx="-11" cy="-82" r="3.2" fill="#111827" />
+              <circle cx="11" cy="-82" r="3.2" fill="#111827" />
+              <path d="M-8,-60 Q0,-66 8,-60" fill="none" stroke="#9D174D" stroke-width="3" stroke-linecap="round" />
+            </g>
+          </g>
+
+          <!-- Hindi Label Tag above Princess in Portal -->
+          <g pointer-events="none">
+            <rect x="575" y="510" width="320" height="52" rx="26"
+              fill="#14192E" opacity="0.94" stroke="#FFD166" stroke-width="4" />
+            <text x="735" y="544" text-anchor="middle" fill="#FFD166" font-size="25" font-weight="800">
+              राजकुमारी चंद्रप्रभा
+            </text>
+          </g>
+        </g>
+
+        <!-- Divine Cyan Sight Beam from Gyani's Third Eye to the Vision Portal -->
+        <line x1="358" y1="884" x2="555" y2="755" stroke="#00F5D4" stroke-width="5" stroke-dasharray="14 10" opacity="0.75" />
+
+        <!-- HINDI CHARACTER NAME BADGE ABOVE GYANI -->
+        <g pointer-events="none">
+          <rect x="145" y="715" width="370" height="66" rx="33"
+            fill="#0F2557" opacity="0.95" stroke="#60A5FA" stroke-width="5" />
+          <text x="330" y="759" text-anchor="middle" fill="#FFFBEB" font-size="33" font-weight="800" letter-spacing="1">
+            दिव्यदृष्टि ज्ञानी
+          </text>
+        </g>
+
+        <!-- SPEAKER: FIRST SUITOR — DIVYADRISHTI GYANI (ONLY Gyani speaks in Scene 12!) -->
+        <g class="gyani-speaker-group">
+          <ellipse cx="330" cy="1448" rx="185" ry="30" fill="#00BBF9" opacity="0.28" />
+
+          <!-- Blue-Sky Dhoti -->
+          <path d="M235,1320 L415,1320 L445,1720 L345,1720 L330,1490 L305,1720 L205,1720 Z"
+            fill="url(#gyaniBlueGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <rect x="230" y="1308" width="190" height="26" rx="7" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+
+          <!-- Torso & Draped Blue-Sky Angavastra -->
+          <path d="M225,1030 C275,1000 375,1000 425,1030 L415,1315 L235,1315 Z"
+            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path d="M225,1030 C275,1018 338,1115 388,1315 L235,1315 Z"
+            fill="url(#gyaniBlueGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <path d="M240,1032 L372,1312" stroke="#FFD166" stroke-width="6" />
+
+          <!-- Left Hand Holding Divyadrishti Mirror -->
+          <path d="M235,1045 C195,1105 185,1175 215,1235"
+            fill="none" stroke="url(#suitorSkin)" stroke-width="28" stroke-linecap="round" />
+          <path d="M235,1045 C195,1105 185,1175 215,1235"
+            fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+          <circle cx="215" cy="1245" r="36" fill="#0F2557" stroke="url(#goldCrownGrad)" stroke-width="6" />
+          <circle cx="215" cy="1245" r="24" fill="#00BBF9" opacity="0.85" />
+
+          <!-- Right Arm Pointing Urgently Toward Trikut Parvat Portal -->
+          <g class="pointing-arm">
+            <path d="M415,1045 C465,995 510,955 548,925"
+              fill="none" stroke="url(#suitorSkin)" stroke-width="28" stroke-linecap="round" />
+            <path d="M415,1045 C465,995 510,955 548,925"
+              fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+            <path d="M548,925 L578,902" stroke="url(#suitorSkin)" stroke-width="12" stroke-linecap="round" />
+            <circle cx="582" cy="898" r="10" fill="#00F5D4" opacity="0.8" />
+          </g>
+
+          <!-- Gyani's Head (Glowing Third Eye, Talking Mouth) -->
+          <g>
+            <rect x="302" y="960" width="48" height="56" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5" />
+            <path d="M274,845 L386,845 L382,932 C378,968 350,986 330,986 C310,986 282,968 278,932 Z"
+              fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+            <path d="M270,880 C266,820 394,820 390,880 C368,852 292,852 270,880 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="5" />
+            <circle cx="286" cy="830" r="20" fill="#111827" stroke="#1A110B" stroke-width="4.5" />
+
+            <!-- Glowing Third Eye -->
+            <g class="third-eye-glow">
+              <path d="M314,884 Q330,872 346,884 Q330,896 314,884 Z"
+                fill="#00F5D4" stroke="#FFD166" stroke-width="2.5" />
+              <circle cx="330" cy="884" r="4.5" fill="#0F2557" />
+            </g>
+
+            <path d="M292,906 Q310,896 324,908" fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round" />
+            <path d="M336,908 Q350,896 368,906" fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round" />
+            <ellipse cx="308" cy="920" rx="11.5" ry="6.8" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="312" cy="920" r="4.4" fill="#111827" />
+            <ellipse cx="354" cy="920" rx="11.5" ry="6.8" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="358" cy="920" r="4.4" fill="#111827" />
+
+            <path d="M330,916 L326,942 L335,944" fill="none" stroke="#8C4A19" stroke-width="4" stroke-linecap="round" />
+
+            <!-- Speaking Mouth (ONLY Gyani speaks in Scene 12!) -->
+            <g>
+              <ellipse class="gyani-mouth-open" cx="330" cy="962" rx="13.5" ry="8"
+                fill="#450A0A" stroke="#1A110B" stroke-width="2.5" />
+              <path d="M316,960 Q330,955 344,960" fill="none" stroke="#1A110B" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>

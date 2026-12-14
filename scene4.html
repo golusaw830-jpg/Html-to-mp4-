@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram Betaal Ep 3 - Scene 4 (4.256s)</title>
+  <style>
+    :root {
+      --dur: 4.256s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #160A24;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .canvas-container {
+      width: min(100vw, calc(100vh * 9 / 16));
+      height: min(100vh, calc(100vw * 16 / 9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes palacePedestalZoom {
+      0% { transform: scale(1) translate(0px, 22px); }
+      100% { transform: scale(1.08) translate(0px, -18px); }
+    }
+
+    .camera-rig {
+      transform-origin: 540px 1040px;
+      animation: palacePedestalZoom calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes princessGrace {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(0.6deg); }
+    }
+
+    .princess-group {
+      transform-origin: 540px 1360px;
+      animation: princessGrace 2.8s ease-in-out infinite;
+    }
+
+    @keyframes odhniFlow {
+      0%, 100% { transform: skewX(0deg) scaleX(1); }
+      50% { transform: skewX(-5deg) scaleX(1.04); }
+    }
+
+    .golden-odhni {
+      transform-origin: 460px 1020px;
+      animation: odhniFlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes wisdomLotusSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .royal-halo {
+      transform-origin: 540px 920px;
+      animation: wisdomLotusSpin 24s linear infinite;
+    }
+
+    @keyframes petalFloat {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+      25% { opacity: 0.9; }
+      100% { transform: translateY(360px) rotate(210deg); opacity: 0; }
+    }
+
+    .petal-1 { animation: petalFloat 4.2s linear infinite; }
+    .petal-2 { animation: petalFloat 4.8s linear infinite 1.2s; }
+    .petal-3 { animation: petalFloat 4.5s linear infinite 2.1s; }
+  </style>
+</head>
+<body>
+  <div class="canvas-container">
+    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="mahishmatiSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1E0B36" />
+          <stop offset="38%" stop-color="#4C1D95" />
+          <stop offset="72%" stop-color="#9D174D" />
+          <stop offset="100%" stop-color="#FFB703" />
+        </linearGradient>
+
+        <linearGradient id="palaceSandstoneGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F59E0B" />
+          <stop offset="50%" stop-color="#B45309" />
+          <stop offset="100%" stop-color="#5C2B0A" />
+        </linearGradient>
+
+        <linearGradient id="royalCrimsonCurtain" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#7F1D1D" />
+          <stop offset="50%" stop-color="#D62828" />
+          <stop offset="100%" stop-color="#450A0A" />
+        </linearGradient>
+
+        <linearGradient id="princessSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F6BD8C" />
+          <stop offset="65%" stop-color="#E8A26B" />
+          <stop offset="100%" stop-color="#C47843" />
+        </linearGradient>
+
+        <linearGradient id="chandraprabhaLehenga" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#C084FC" />
+          <stop offset="45%" stop-color="#7E22CE" />
+          <stop offset="100%" stop-color="#3B0764" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
+        </linearGradient>
+
+        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFD166" />
+          <stop offset="50%" stop-color="#E09F3E" />
+          <stop offset="100%" stop-color="#9E5A08" />
+        </linearGradient>
+      </defs>
+
+      <g class="camera-rig">
+        <rect x="-60" y="-60" width="1200" height="2040" fill="url(#mahishmatiSkyGrad)" />
+        <circle cx="540" cy="720" r="380" fill="#FFFBEB" opacity="0.28" />
+
+        <g fill="#2E1065" opacity="0.65">
+          <path d="M140,860 C165,710 215,620 270,540 C325,620 375,710 400,860 Z" />
+          <path d="M680,860 C705,710 755,620 810,540 C865,620 915,710 940,860 Z" />
+        </g>
+
+        <g stroke="#1A110B" stroke-width="6" stroke-linejoin="round">
+          <path d="M40,220 L1040,220 L1040,420 Q920,335 815,405 Q680,305 540,390 Q400,305 265,405 Q160,335 40,420 Z"
+            fill="url(#palaceSandstoneGrad)" />
+          <path d="M40,420 Q160,335 265,405 Q400,305 540,390 Q680,305 815,405 Q920,335 1040,420"
+            fill="none" stroke="#FFD166" stroke-width="8" />
+          <path d="M110,360 Q220,560 130,980 L40,980 L40,360 Z" fill="url(#royalCrimsonCurtain)" />
+          <path d="M970,360 Q860,560 950,980 L1040,980 L1040,360 Z" fill="url(#royalCrimsonCurtain)" />
+          <rect x="35" y="360" width="90" height="1540" fill="url(#palaceSandstoneGrad)" />
+          <rect x="955" y="360" width="90" height="1540" fill="url(#palaceSandstoneGrad)" />
+          <rect x="95" y="1380" width="890" height="540" fill="#1E1B4B" />
+          <rect x="95" y="1365" width="890" height="36" rx="8" fill="url(#goldCrownGrad)" />
+        </g>
+
+        <g class="royal-halo" fill="none" stroke="#FFD166" pointer-events="none">
+          <circle cx="540" cy="920" r="240" stroke-width="3.5" stroke-dasharray="18 10" opacity="0.65" />
+          <polygon points="540,680 595,865 780,920 595,975 540,1160 485,975 300,920 485,865"
+            stroke="#F472B6" stroke-width="2.5" opacity="0.55" />
+        </g>
+
+        <!-- HINDI CHARACTER NAME BADGE ABOVE HEAD -->
+        <g pointer-events="none">
+          <rect x="325" y="645" width="430" height="68" rx="34"
+            fill="#14192E" opacity="0.92" stroke="url(#borderGold)" stroke-width="5" />
+          <text x="540" y="690" text-anchor="middle" fill="#FFD166" font-size="34" font-weight="800" letter-spacing="1">
+            राजकुमारी चंद्रप्रभा
+          </text>
+        </g>
+
+        <!-- RAJKUMARI CHANDRAPRABHA -->
+        <g class="princess-group">
+          <path d="M585,950 C635,1030 645,1210 615,1370 C600,1360 592,1340 595,1315 C610,1190 600,1060 568,980 Z"
+            fill="#111827" stroke="#1A110B" stroke-width="5" />
+          <g fill="#FFFBEB" stroke="#1A110B" stroke-width="2">
+            <circle cx="606" cy="1025" r="8" />
+            <circle cx="614" cy="1075" r="8" />
+            <circle cx="618" cy="1125" r="8" />
+          </g>
+
+          <path d="M462,1185 L618,1185 L675,1680 L405,1680 Z"
+            fill="url(#chandraprabhaLehenga)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path d="M505,1200 L485,1675 M540,1200 L540,1675 M575,1200 L595,1675"
+            stroke="#4C1D95" stroke-width="4" />
+          <rect x="408" y="1635" width="264" height="42" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+
+          <path d="M472,1020 C505,1002 575,1002 608,1020 L615,1135 L465,1135 Z"
+            fill="#9D174D" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+          <path d="M472,1020 L435,1095 L468,1108 L488,1055 Z" fill="#9D174D" stroke="#1A110B" stroke-width="5" />
+          <path d="M608,1020 L645,1095 L612,1108 L592,1055 Z" fill="#9D174D" stroke="#1A110B" stroke-width="5" />
+
+          <path d="M472,1135 L608,1135 L615,1185 L465,1185 Z"
+            fill="url(#princessSkin)" stroke="#1A110B" stroke-width="5" />
+          <rect x="462" y="1175" width="156" height="22" rx="8" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+
+          <path class="golden-odhni"
+            d="M465,1018 L618,1185 L568,1196 L440,1048 Z"
+            fill="#FDE68A" opacity="0.82" stroke="#D97706" stroke-width="4" stroke-linejoin="round" />
+
+          <path d="M506,1012 Q540,1045 574,1012" fill="none" stroke="url(#goldCrownGrad)" stroke-width="9" stroke-linecap="round" />
+          <path d="M495,1018 Q540,1095 585,1018" fill="none" stroke="url(#goldCrownGrad)" stroke-width="7" stroke-linecap="round" />
+          <circle cx="540" cy="1058" r="10" fill="#7E22CE" stroke="#1A110B" stroke-width="3" />
+
+          <path d="M442,1095 C430,1155 462,1205 512,1215" fill="none" stroke="url(#princessSkin)" stroke-width="22" stroke-linecap="round" />
+          <path d="M442,1095 C430,1155 462,1205 512,1215" fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+          <path d="M638,1095 C650,1155 618,1205 568,1215" fill="none" stroke="url(#princessSkin)" stroke-width="22" stroke-linecap="round" />
+          <path d="M638,1095 C650,1155 618,1205 568,1215" fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+
+          <g transform="translate(540, 1205)">
+            <ellipse cx="0" cy="0" rx="22" ry="12" fill="#F472B6" stroke="#1A110B" stroke-width="3" />
+            <polygon points="0,-24 -12,0 12,0" fill="#FBCFE8" stroke="#1A110B" stroke-width="2.5" />
+            <circle cx="0" cy="-4" r="6" fill="#FFD166" />
+          </g>
+
+          <g>
+            <rect x="522" y="965" width="36" height="48" fill="url(#princessSkin)" stroke="#1A110B" stroke-width="5" />
+            <path d="M488,865 L592,865 L588,935 C584,968 558,988 540,988 C522,988 496,968 492,935 Z"
+              fill="url(#princessSkin)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+            <path d="M482,895 C478,835 520,815 540,835 C560,815 602,835 598,895 C582,865 558,855 540,850 C522,855 498,865 482,895 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+            <path d="M492,845 L506,805 L524,826 L540,792 L556,826 L574,805 L588,845 Z"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4.5" stroke-linejoin="round" />
+            <path d="M528,874 A12,12 0 0,0 552,874" fill="none" stroke="#FFD166" stroke-width="4" stroke-linecap="round" />
+            <circle cx="540" cy="884" r="4.5" fill="#9D174D" />
+            <circle cx="484" cy="922" r="9" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3" />
+            <path d="M475,931 L493,931 L497,948 L471,948 Z" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3" />
+            <circle cx="596" cy="922" r="9" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3" />
+            <path d="M587,931 L605,931 L609,948 L583,948 Z" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3" />
+            <path d="M502,896 Q518,888 532,898" fill="none" stroke="#111827" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M548,898 Q562,888 578,896" fill="none" stroke="#111827" stroke-width="4.5" stroke-linecap="round" />
+            <ellipse cx="517" cy="912" rx="12" ry="7.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="517" cy="912" r="4.8" fill="#111827" />
+            <ellipse cx="563" cy="912" rx="12" ry="7.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="563" cy="912" r="4.8" fill="#111827" />
+            <path d="M540,910 L536,934 L544,936" fill="none" stroke="#9A4E28" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="531" cy="935" r="7" fill="none" stroke="#FFD166" stroke-width="3" />
+            <path d="M525,954 Q540,966 555,954" fill="none" stroke="#9D174D" stroke-width="4.5" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <g fill="#F472B6" stroke="#1A110B" stroke-width="1.5">
+          <ellipse class="petal-1" cx="380" cy="650" rx="10" ry="6" />
+          <ellipse class="petal-2" cx="690" cy="720" rx="11" ry="6" fill="#FACC15" />
+          <ellipse class="petal-3" cx="460" cy="580" rx="9" ry="5" />
+        </g>
+      </g>
+
+      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
+        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
+        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      </g>
+    </svg>
+  </div>
+</body>
+</html>
