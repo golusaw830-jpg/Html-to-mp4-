@@ -3,11 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vikram Betaal Ep 3 - Scene 3 (5.18s)</title>
+  <title>Vikram Betaal Ep 4 - Scene 3</title>
   <style>
-    :root {
-      --dur: 5.18s;
-    }
+    :root { --dur: 6.676s; }
 
     * {
       box-sizing: border-box;
@@ -21,7 +19,7 @@
       margin: 0;
       padding: 0;
       overflow: hidden;
-      background-color: #050814;
+      background-color: #080A14;
       font-family: 'Noto Sans Devanagari', sans-serif;
       display: flex;
       align-items: center;
@@ -41,158 +39,194 @@
       display: block;
     }
 
-    @keyframes warningPanZoom {
-      0% { transform: scale(1.08) translate(22px, -14px); }
-      100% { transform: scale(1.02) translate(-16px, 12px); }
+    /* One-time dramatic camera push-in & subtle pan: calc(var(--dur) + 1s) */
+    @keyframes cameraMove {
+      0% {
+        transform: scale(1) translate(-12px, 0px);
+      }
+      100% {
+        transform: scale(1.08) translate(12px, -24px);
+      }
     }
 
     .camera-rig {
       transform-origin: 540px 960px;
-      animation: warningPanZoom calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: cameraMove calc(var(--dur) + 1s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
     }
 
-    @keyframes vikramWalk {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-11px); }
+    /* Golden Amrit drop hovering above in anticipation */
+    @keyframes amritPulse {
+      0%, 100% {
+        transform: translateY(0px) scale(0.95);
+      }
+      50% {
+        transform: translateY(12px) scale(1.08);
+      }
     }
 
-    .vikram-group {
-      transform-origin: 620px 1450px;
-      animation: vikramWalk 1.65s ease-in-out infinite;
+    .amrit-beacon {
+      transform-origin: 540px 310px;
+      animation: amritPulse 2.4s ease-in-out infinite;
     }
 
-    @keyframes capeFlow {
-      0%, 100% { transform: skewX(0deg) scaleX(1); }
-      50% { transform: skewX(-7deg) scaleX(1.05); }
+    /* Sacred Kund water ripples & golden reflection */
+    @keyframes rippleExpand {
+      0% {
+        transform: scale(0.86);
+        opacity: 0.85;
+      }
+      100% {
+        transform: scale(1.24);
+        opacity: 0.08;
+      }
     }
 
-    .saffron-cape {
-      transform-origin: 515px 1080px;
-      animation: capeFlow 1.8s ease-in-out infinite;
+    .kund-ripple-1 {
+      transform-origin: 540px 1530px;
+      animation: rippleExpand 3.2s ease-out infinite;
     }
 
-    @keyframes betaalHoverFlight {
-      0%, 100% { transform: translate(0px, 0px) rotate(-4deg); }
-      50% { transform: translate(-34px, -64px) rotate(-14deg); }
+    .kund-ripple-2 {
+      transform-origin: 540px 1530px;
+      animation: rippleExpand 3.2s ease-out infinite 1.6s;
     }
 
-    .betaal-body {
-      transform-origin: 450px 1040px;
-      animation: betaalHoverFlight 2.2s ease-in-out infinite;
+    /* Subtle breathing / anticipation posture for the three tapasvis (NO mouth movement) */
+    @keyframes asceticBreathe {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
     }
 
-    @keyframes pointToTree {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-12deg); }
+    .tapasvi-left { animation: asceticBreathe 3.2s ease-in-out infinite; }
+    .tapasvi-mid { animation: asceticBreathe 2.9s ease-in-out infinite 0.5s; }
+    .tapasvi-right { animation: asceticBreathe 3.4s ease-in-out infinite 1.0s; }
+
+    /* Flickering havan / dhuni embers & incense smoke */
+    @keyframes flameFlicker {
+      0%, 100% { transform: scaleY(1) skewX(0deg); opacity: 0.9; }
+      50% { transform: scaleY(1.18) skewX(-5deg); opacity: 1; }
     }
 
-    .betaal-point-arm {
-      transform-origin: 380px 1090px;
-      animation: pointToTree 1.3s ease-in-out infinite;
+    .dhuni-flame {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: flameFlicker 0.85s ease-in-out infinite;
     }
 
-    @keyframes smokeTrailPulse {
-      0%, 100% { opacity: 0.35; transform: scale(0.95); }
-      50% { opacity: 0.85; transform: scale(1.08); }
+    @keyframes smokeDrift {
+      0% { transform: translateY(0px) translateX(0px); opacity: 0.25; }
+      50% { transform: translateY(-48px) translateX(16px); opacity: 0.58; }
+      100% { transform: translateY(-96px) translateX(-12px); opacity: 0.08; }
     }
 
-    .ghost-trail {
-      transform-origin: 420px 1060px;
-      animation: smokeTrailPulse 2.1s ease-in-out infinite;
+    .smoke-stream {
+      animation: smokeDrift 4.4s ease-in-out infinite;
     }
 
-    @keyframes eyePulse {
-      0%, 100% { filter: drop-shadow(0 0 8px #06D6A0); }
-      50% { filter: drop-shadow(0 0 24px #34D399); }
+    /* Floating golden dust motes & fireflies */
+    @keyframes moteFloat {
+      0%, 100% {
+        transform: translate(0px, 0px);
+        opacity: 0.35;
+      }
+      50% {
+        transform: translate(18px, -32px);
+        opacity: 0.96;
+      }
     }
 
-    .betaal-eyes {
-      animation: eyePulse 1s ease-in-out infinite;
-    }
-
-    @keyframes betaalTalk {
-      0%, 100% { transform: translateY(0px) scaleY(1); }
-      20% { transform: translateY(8px) scaleY(1.22); }
-      45% { transform: translateY(1px) scaleY(0.95); }
-      70% { transform: translateY(10px) scaleY(1.26); }
-      88% { transform: translateY(2px) scaleY(1.04); }
-    }
-
-    .betaal-jaw {
-      transform-origin: 415px 1192px;
-      animation: betaalTalk 0.44s ease-in-out infinite;
-    }
-
-    @keyframes mauliFlutter {
-      0%, 100% { transform: rotate(0deg) skewX(0deg); }
-      50% { transform: rotate(6deg) skewX(-8deg); }
-    }
-
-    .mauli-ribbon {
-      transform-origin: 215px 865px;
-      animation: mauliFlutter 1.7s ease-in-out infinite;
-    }
+    .mote-1 { animation: moteFloat 3.1s ease-in-out infinite; }
+    .mote-2 { animation: moteFloat 3.9s ease-in-out infinite 0.7s; }
+    .mote-3 { animation: moteFloat 2.8s ease-in-out infinite 1.4s; }
+    .mote-4 { animation: moteFloat 3.6s ease-in-out infinite 2.0s; }
   </style>
 </head>
 <body>
   <div class="canvas-container">
     <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="nightSkyGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#050814" />
-          <stop offset="48%" stop-color="#0F2557" />
-          <stop offset="85%" stop-color="#3A0CA3" />
-          <stop offset="100%" stop-color="#070913" />
+        <!-- Sacred Twilight Sky & Amber-Violet Forest Atmosphere -->
+        <linearGradient id="sacredTwilightGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0A0918" />
+          <stop offset="36%" stop-color="#271436" />
+          <stop offset="70%" stop-color="#4A2128" />
+          <stop offset="100%" stop-color="#0D1418" />
         </linearGradient>
 
-        <radialGradient id="moonGlowGrad" cx="50%" cy="50%" r="50%">
+        <!-- Heavenly Golden Beam from Above -->
+        <linearGradient id="amritBeamGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FFF3B0" stop-opacity="0.52" />
+          <stop offset="45%" stop-color="#FFD166" stop-opacity="0.2" />
+          <stop offset="100%" stop-color="#06D6A0" stop-opacity="0" />
+        </linearGradient>
+
+        <radialGradient id="amritGlowGrad" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#FFFBEB" stop-opacity="1" />
-          <stop offset="32%" stop-color="#FEF3C7" stop-opacity="0.88" />
-          <stop offset="58%" stop-color="#06D6A0" stop-opacity="0.22" />
-          <stop offset="100%" stop-color="#0F2557" stop-opacity="0" />
+          <stop offset="38%" stop-color="#FFD166" stop-opacity="0.55" />
+          <stop offset="75%" stop-color="#F77F00" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#F77F00" stop-opacity="0" />
         </radialGradient>
 
-        <linearGradient id="vikramSkin" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#E59A5E" />
-          <stop offset="60%" stop-color="#D98A4E" />
-          <stop offset="100%" stop-color="#A85D2A" />
+        <!-- Name Plaque Parchment / Royal Badge Gradient -->
+        <linearGradient id="nameTagGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2B1410" />
+          <stop offset="50%" stop-color="#1A0C0A" />
+          <stop offset="100%" stop-color="#0F0706" />
         </linearGradient>
 
-        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#FFF099" />
-          <stop offset="45%" stop-color="#FFD166" />
-          <stop offset="100%" stop-color="#D97706" />
+        <!-- Character Skin & Robe Gradients -->
+        <!-- Kapalik -->
+        <linearGradient id="kapalikSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#B08968" />
+          <stop offset="60%" stop-color="#8A6548" />
+          <stop offset="100%" stop-color="#583E2B" />
+        </linearGradient>
+        <linearGradient id="kapalikRobe" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#590D22" />
+          <stop offset="55%" stop-color="#370617" />
+          <stop offset="100%" stop-color="#19040C" />
         </linearGradient>
 
-        <linearGradient id="saffronClothGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#FF9F1C" />
-          <stop offset="55%" stop-color="#F77F00" />
-          <stop offset="100%" stop-color="#B84A00" />
+        <!-- Aghori -->
+        <linearGradient id="aghoriSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#9E9791" />
+          <stop offset="55%" stop-color="#78716C" />
+          <stop offset="100%" stop-color="#44403C" />
+        </linearGradient>
+        <linearGradient id="aghoriCloth" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7F1D1D" />
+          <stop offset="60%" stop-color="#450A0A" />
+          <stop offset="100%" stop-color="#1F0505" />
         </linearGradient>
 
-        <linearGradient id="swordBladeGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#94A3B8" />
-          <stop offset="45%" stop-color="#F8FAFC" />
-          <stop offset="55%" stop-color="#E0FBFC" />
-          <stop offset="100%" stop-color="#64748B" />
+        <!-- Vairagi -->
+        <linearGradient id="vairagiSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E09F67" />
+          <stop offset="60%" stop-color="#C67D46" />
+          <stop offset="100%" stop-color="#8C4E22" />
+        </linearGradient>
+        <linearGradient id="vairagiRobe" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FB8500" />
+          <stop offset="55%" stop-color="#D95D14" />
+          <stop offset="100%" stop-color="#8C3205" />
         </linearGradient>
 
-        <linearGradient id="betaalSkin" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#7C8594" />
-          <stop offset="50%" stop-color="#4A5568" />
-          <stop offset="100%" stop-color="#1A202C" />
+        <!-- Sacred Kund Stone & Water -->
+        <linearGradient id="stoneStepGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#6B5A46" />
+          <stop offset="50%" stop-color="#44372A" />
+          <stop offset="100%" stop-color="#221B14" />
         </linearGradient>
 
-        <linearGradient id="betaalHairGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#CBD5E1" />
-          <stop offset="50%" stop-color="#94A3B8" />
-          <stop offset="100%" stop-color="#475569" />
-        </linearGradient>
-
-        <radialGradient id="betaalAuraGrad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#06D6A0" stop-opacity="0.45" />
-          <stop offset="65%" stop-color="#06D6A0" stop-opacity="0.14" />
-          <stop offset="100%" stop-color="#06D6A0" stop-opacity="0" />
+        <radialGradient id="kundWaterGrad" cx="50%" cy="48%" r="55%">
+          <stop offset="0%" stop-color="#72EFDD" />
+          <stop offset="45%" stop-color="#009688" />
+          <stop offset="85%" stop-color="#0A4F4E" />
+          <stop offset="100%" stop-color="#052E32" />
         </radialGradient>
 
         <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
@@ -202,137 +236,240 @@
         </linearGradient>
       </defs>
 
+      <!-- CAMERA RIG START -->
       <g class="camera-rig">
-        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#nightSkyGrad)" />
+        <!-- 1. Sacred Twilight Sky & Forest Backdrop -->
+        <rect x="-60" y="-60" width="1200" height="2040" fill="url(#sacredTwilightGrad)" />
 
-        <g fill="#FEF3C7" opacity="0.75">
-          <circle cx="140" cy="180" r="3" />
-          <circle cx="520" cy="150" r="2.5" />
-          <circle cx="890" cy="210" r="3.5" />
-          <circle cx="940" cy="390" r="2.5" />
+        <!-- Distant Ancient Banyan & Forest Silhouettes -->
+        <g fill="#120C1E" opacity="0.92">
+          <path d="M-40,0 L1120,0 L1120,280 Q860,210 680,275 Q540,195 400,275 Q220,210 -40,280 Z" />
+          <rect x="25" y="160" width="85" height="1220" />
+          <rect x="970" y="160" width="85" height="1220" />
+          <!-- Temple Shikhara (Spire) in Far Mist -->
+          <polygon points="480,740 540,560 600,740" />
+          <rect x="495" y="735" width="90" height="180" />
         </g>
 
-        <circle cx="290" cy="460" r="340" fill="url(#moonGlowGrad)" />
-        <circle cx="290" cy="460" r="145" fill="#FFFBEB" stroke="#FDE68A" stroke-width="4" />
+        <!-- Divine Light Shaft from Above -->
+        <polygon points="340,0 740,0 960,1520 120,1520" fill="url(#amritBeamGrad)" />
 
-        <!-- Ancient Banyan Tree with Sacred Red Mauli -->
+        <!-- 2. THE GOLDEN AMRIT DROP HOVERING HIGH -->
+        <g class="amrit-beacon">
+          <circle cx="540" cy="310" r="165" fill="url(#amritGlowGrad)" />
+          <circle cx="540" cy="310" r="88" fill="none" stroke="#FFD166" stroke-width="2" stroke-dasharray="12 7" opacity="0.7" />
+          <path d="M540,255 C560,288 574,308 574,328 C574,348 558,364 540,364 C522,364 506,348 506,328 C506,308 520,288 540,255 Z"
+            fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+          <ellipse cx="527" cy="318" rx="6" ry="14" transform="rotate(-15 527 318)" fill="#FFFBEB" />
+        </g>
+
+        <!-- Forest Ground Platform -->
+        <path d="M-40,1260 Q540,1195 1120,1260 L1120,1960 L-40,1960 Z"
+          fill="#16141F" stroke="#09080E" stroke-width="6" />
+
+        <!-- 3. THE THREE TAPASVIS AROUND THE KUND (With Character Name Plaques Above Each, NO mouth movement) -->
+
+        <!-- LEFT TAPASVI: KAPALIK -->
+        <g class="tapasvi-left">
+          <!-- Name Plaque Above Kapalik -->
+          <g transform="translate(240, 618)">
+            <line x1="0" y1="30" x2="0" y2="56" stroke="#FFD166" stroke-width="3" stroke-dasharray="5 4" opacity="0.85" />
+            <rect x="-102" y="-30" width="204" height="58" rx="29" fill="url(#nameTagGrad)" stroke="#FFD166" stroke-width="4" />
+            <rect x="-95" y="-23" width="190" height="44" rx="22" fill="none" stroke="#E09F3E" stroke-width="1.5" opacity="0.7" />
+            <circle cx="-78" cy="0" r="5" fill="#E63946" />
+            <circle cx="78" cy="0" r="5" fill="#E63946" />
+            <text x="0" y="11" text-anchor="middle" fill="#FFE66D" font-size="34" font-weight="800" letter-spacing="1">कपालिक</text>
+          </g>
+
+          <!-- Tantric Khatvanga Staff with Glowing Amber Crystal & Skull -->
+          <line x1="126" y1="680" x2="112" y2="1420" stroke="#4A2C18" stroke-width="14" stroke-linecap="round" />
+          <circle cx="127" cy="662" r="24" fill="#E2E8F0" stroke="#1A110B" stroke-width="4" />
+          <circle cx="120" cy="658" r="4" fill="#1A110B" />
+          <circle cx="134" cy="658" r="4" fill="#1A110B" />
+          <circle cx="127" cy="624" r="16" fill="#FF9F1C" stroke="#1A110B" stroke-width="3.5" />
+
+          <!-- Kapalik Body & Dark Tantric Robe -->
+          <path d="M138,940 C190,905 295,905 342,945 L368,1360 L118,1360 Z"
+            fill="url(#kapalikRobe)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path d="M180,925 Q240,1045 300,925"
+            fill="none" stroke="#9A3412" stroke-width="10" stroke-dasharray="10 6" stroke-linecap="round" />
+          <circle cx="240" cy="1008" r="14" fill="#FFD166" stroke="#1A110B" stroke-width="3.5" />
+
+          <!-- Kapalik Arms -->
+          <path d="M148,955 C115,910 112,845 124,790"
+            fill="none" stroke="url(#kapalikSkin)" stroke-width="24" stroke-linecap="round" />
+          <path d="M148,955 C115,910 112,845 124,790"
+            fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+          <path d="M332,960 C372,1010 385,1075 362,1115"
+            fill="none" stroke="url(#kapalikSkin)" stroke-width="22" stroke-linecap="round" />
+          <path d="M332,960 C372,1010 385,1075 362,1115"
+            fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+
+          <!-- Kapalik Head (Closed Firm Lips) -->
+          <g transform="rotate(-10 240 850)">
+            <circle cx="240" cy="735" r="36" fill="#18121E" stroke="#1A110B" stroke-width="5" />
+            <path d="M182,810 C172,755 308,755 298,810 Z" fill="#18121E" stroke="#1A110B" stroke-width="5" />
+            <path d="M188,785 L292,785 L284,882 Q240,916 196,882 Z"
+              fill="url(#kapalikSkin)" stroke="#1A110B" stroke-width="5.5" />
+            <path d="M210,802 Q240,807 270,802 M213,811 Q240,816 267,811"
+              fill="none" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" />
+            <circle cx="240" cy="820" r="5" fill="#E63946" />
+            <ellipse cx="218" cy="836" rx="12" ry="7.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="220" cy="833" r="4.5" fill="#1A110B" />
+            <ellipse cx="262" cy="836" rx="12" ry="7.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="264" cy="833" r="4.5" fill="#1A110B" />
+            <path d="M196,862 Q240,938 284,862 L262,918 Q240,942 218,918 Z"
+              fill="#18121E" stroke="#1A110B" stroke-width="4.5" />
+            <line x1="224" y1="874" x2="256" y2="874" stroke="#583E2B" stroke-width="3.5" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- CENTER TAPASVI: AGHORI -->
+        <g class="tapasvi-mid">
+          <!-- Name Plaque Above Aghori -->
+          <g transform="translate(540, 576)">
+            <line x1="0" y1="30" x2="0" y2="56" stroke="#FFD166" stroke-width="3" stroke-dasharray="5 4" opacity="0.85" />
+            <rect x="-102" y="-30" width="204" height="58" rx="29" fill="url(#nameTagGrad)" stroke="#FFD166" stroke-width="4" />
+            <rect x="-95" y="-23" width="190" height="44" rx="22" fill="none" stroke="#E09F3E" stroke-width="1.5" opacity="0.7" />
+            <circle cx="-78" cy="0" r="5" fill="#E63946" />
+            <circle cx="78" cy="0" r="5" fill="#E63946" />
+            <text x="0" y="11" text-anchor="middle" fill="#FFE66D" font-size="34" font-weight="800" letter-spacing="1">अघोरी</text>
+          </g>
+
+          <!-- Aghori Muscular Ash-Smeared Torso & Crimson Loincloth -->
+          <path d="M432,895 C490,858 590,858 648,895 L674,1320 L406,1320 Z"
+            fill="url(#aghoriSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path d="M475,955 Q540,978 605,955 M482,975 Q540,998 598,975"
+            fill="none" stroke="#E2E8F0" stroke-width="4.5" stroke-linecap="round" opacity="0.7" />
+          <path d="M478,882 Q540,1015 602,882"
+            fill="none" stroke="#5C2C06" stroke-width="11" stroke-dasharray="10 6" stroke-linecap="round" />
+          <path d="M462,892 Q540,1065 618,892"
+            fill="none" stroke="#78350F" stroke-width="9" stroke-dasharray="9 6" stroke-linecap="round" />
+          <path d="M416,1155 L664,1155 L676,1330 L404,1330 Z"
+            fill="url(#aghoriCloth)" stroke="#1A110B" stroke-width="5.5" />
+
+          <!-- Aghori Hands in Anjali Gesture -->
+          <path d="M435,905 C405,965 445,1025 518,1035"
+            fill="none" stroke="url(#aghoriSkin)" stroke-width="24" stroke-linecap="round" />
+          <path d="M435,905 C405,965 445,1025 518,1035"
+            fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+          <path d="M645,905 C675,965 635,1025 562,1035"
+            fill="none" stroke="url(#aghoriSkin)" stroke-width="24" stroke-linecap="round" />
+          <path d="M645,905 C675,965 635,1025 562,1035"
+            fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+          <polygon points="540,985 560,1045 520,1045" fill="url(#aghoriSkin)" stroke="#1A110B" stroke-width="4.5" />
+
+          <!-- Aghori Head (Closed Calm Lips) -->
+          <g>
+            <path d="M476,785 C445,830 448,895 478,925 Z" fill="#292524" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M604,785 C635,830 632,895 602,925 Z" fill="#292524" stroke="#1A110B" stroke-width="4.5" />
+            <circle cx="540" cy="692" r="40" fill="#292524" stroke="#1A110B" stroke-width="5" />
+            <path d="M482,775 C475,715 605,715 598,775 Z" fill="#292524" stroke="#1A110B" stroke-width="5" />
+            <path d="M488,750 L592,750 L584,845 Q540,880 496,845 Z"
+              fill="url(#aghoriSkin)" stroke="#1A110B" stroke-width="5.5" />
+            <ellipse cx="540" cy="776" rx="8" ry="14" fill="#DC2626" />
+            <ellipse cx="516" cy="798" rx="12" ry="7.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="516" cy="794" r="4.5" fill="#1A110B" />
+            <ellipse cx="564" cy="798" rx="12" ry="7.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="564" cy="794" r="4.5" fill="#1A110B" />
+            <path d="M496,825 Q540,902 584,825 L566,884 Q540,908 514,884 Z"
+              fill="#292524" stroke="#1A110B" stroke-width="4.5" />
+            <line x1="524" y1="836" x2="556" y2="836" stroke="#57534E" stroke-width="3.5" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- RIGHT TAPASVI: VAIRAGI -->
+        <g class="tapasvi-right">
+          <!-- Name Plaque Above Vairagi -->
+          <g transform="translate(840, 618)">
+            <line x1="0" y1="30" x2="0" y2="56" stroke="#FFD166" stroke-width="3" stroke-dasharray="5 4" opacity="0.85" />
+            <rect x="-102" y="-30" width="204" height="58" rx="29" fill="url(#nameTagGrad)" stroke="#FFD166" stroke-width="4" />
+            <rect x="-95" y="-23" width="190" height="44" rx="22" fill="none" stroke="#E09F3E" stroke-width="1.5" opacity="0.7" />
+            <circle cx="-78" cy="0" r="5" fill="#E63946" />
+            <circle cx="78" cy="0" r="5" fill="#E63946" />
+            <text x="0" y="11" text-anchor="middle" fill="#FFE66D" font-size="34" font-weight="800" letter-spacing="1">वैरागी</text>
+          </g>
+
+          <!-- Vairagi Saffron Robe & Angavastra Shawl -->
+          <path d="M738,940 C790,905 895,905 942,945 L965,1360 L715,1360 Z"
+            fill="url(#vairagiRobe)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path d="M745,935 L915,1235 L952,1190 L795,918 Z"
+            fill="#FFB703" stroke="#1A110B" stroke-width="4.5" opacity="0.9" />
+          <path d="M785,922 Q840,1030 895,922"
+            fill="none" stroke="#FFFBEB" stroke-width="8" stroke-dasharray="8 5" stroke-linecap="round" />
+
+          <!-- Vairagi Arms -->
+          <path d="M748,960 C710,1010 698,1075 722,1115"
+            fill="none" stroke="url(#vairagiSkin)" stroke-width="22" stroke-linecap="round" />
+          <path d="M748,960 C710,1010 698,1075 722,1115"
+            fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+          <path d="M935,960 C962,1025 918,1075 865,1065"
+            fill="none" stroke="url(#vairagiSkin)" stroke-width="22" stroke-linecap="round" />
+          <path d="M935,960 C962,1025 918,1075 865,1065"
+            fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+
+          <!-- Vairagi Head (Closed Lips) -->
+          <g transform="rotate(10 840 850)">
+            <circle cx="840" cy="735" r="35" fill="#3D2C24" stroke="#1A110B" stroke-width="5" />
+            <path d="M782,810 C772,755 908,755 898,810 Z" fill="#3D2C24" stroke="#1A110B" stroke-width="5" />
+            <path d="M788,785 L892,785 L884,882 Q840,916 796,882 Z"
+              fill="url(#vairagiSkin)" stroke="#1A110B" stroke-width="5.5" />
+            <path d="M833,795 L833,824 L847,824 L847,795"
+              fill="none" stroke="#FFFBEB" stroke-width="4" stroke-linecap="round" />
+            <line x1="840" y1="800" x2="840" y2="823" stroke="#E63946" stroke-width="3.5" />
+            <ellipse cx="818" cy="836" rx="12" ry="7.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="816" cy="833" r="4.5" fill="#1A110B" />
+            <ellipse cx="862" cy="836" rx="12" ry="7.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="860" cy="833" r="4.5" fill="#1A110B" />
+            <path d="M796,862 Q840,936 884,862 L862,916 Q840,940 818,916 Z"
+              fill="#3D2C24" stroke="#1A110B" stroke-width="4.5" />
+            <line x1="824" y1="874" x2="856" y2="874" stroke="#8C4E22" stroke-width="3.5" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- 4. FOREGROUND SACRED KUND & RITUAL DHUNI / KALASH DETAILS -->
         <g>
-          <path d="M-60,1440 Q260,1240 580,1370 Q860,1260 1160,1410 L1160,1980 L-60,1980 Z" fill="#070913" />
-          <path d="M135,1340 C145,1120 155,920 130,780 C75,710 35,610 85,530 C130,455 245,420 350,465 C435,500 470,585 415,655 C355,675 305,710 265,775 C240,930 250,1130 275,1340 Z"
-            fill="#111827" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-          <path d="M25,585 C10,480 110,390 245,395 C385,390 495,475 470,585 C430,635 350,625 260,625 C165,630 65,635 25,585 Z"
-            fill="#0D1F22" stroke="#1A110B" stroke-width="5" />
-          <g stroke="#111827" stroke-linecap="round" fill="none">
-            <path d="M340,625 Q332,780 345,930" stroke-width="8" />
-            <path d="M110,615 Q102,770 115,910" stroke-width="7" />
-          </g>
-          <path d="M150,860 Q202,876 254,858 M148,874 Q202,890 256,872"
-            fill="none" stroke="#D62828" stroke-width="8" stroke-linecap="round" />
-          <g class="mauli-ribbon">
-            <path d="M254,865 Q295,885 335,862" fill="none" stroke="#D62828" stroke-width="6" stroke-linecap="round" />
-            <path d="M255,880 Q290,910 328,895" fill="none" stroke="#D62828" stroke-width="5" stroke-linecap="round" />
-          </g>
-          <circle cx="345" cy="730" r="26" fill="#00F5D4" opacity="0.25" />
-          <path d="M332,722 L345,705 L358,722" fill="none" stroke="#00F5D4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="540" cy="1530" rx="475" ry="165"
+            fill="url(#stoneStepGrad)" stroke="#1A110B" stroke-width="7" />
+          <ellipse cx="540" cy="1530" rx="418" ry="140"
+            fill="#2B2219" stroke="#1A110B" stroke-width="5" />
+          <ellipse cx="540" cy="1534" rx="372" ry="118"
+            fill="url(#kundWaterGrad)" stroke="#052629" stroke-width="5" />
+          <ellipse cx="540" cy="1530" rx="135" ry="36"
+            fill="url(#amritGlowGrad)" opacity="0.88" />
+          <ellipse class="kund-ripple-1" cx="540" cy="1530" rx="150" ry="42"
+            fill="none" stroke="#A8F9FF" stroke-width="3.5" />
+          <ellipse class="kund-ripple-2" cx="540" cy="1530" rx="150" ry="42"
+            fill="none" stroke="#FFE66D" stroke-width="3" />
+
+          <!-- Left: Sacred Dhuni Fire Pit with Rising Smoke -->
+          <ellipse cx="145" cy="1685" rx="68" ry="22" fill="#292524" stroke="#1A110B" stroke-width="4" />
+          <path class="dhuni-flame" d="M125,1680 Q145,1625 165,1680 Z" fill="#FF9F1C" stroke="#E63946" stroke-width="3" />
+          <path class="smoke-stream" d="M145,1625 Q128,1575 152,1525 Q172,1480 146,1430"
+            fill="none" stroke="#CBD5E1" stroke-width="4.5" stroke-linecap="round" opacity="0.45" />
+
+          <!-- Right: Brass Puja Kalash -->
+          <ellipse cx="935" cy="1685" rx="36" ry="28" fill="#E09F3E" stroke="#1A110B" stroke-width="4" />
+          <rect x="918" y="1648" width="34" height="14" rx="4" fill="#FFD166" stroke="#1A110B" stroke-width="3.5" />
+          <path d="M915,1648 Q935,1620 955,1648 Z" fill="#2D6A4F" stroke="#1A110B" stroke-width="3" />
         </g>
 
-        <g class="vikram-group">
-          <path class="saffron-cape"
-            d="M535,1035 C425,1125 335,1320 295,1550 C365,1532 415,1558 465,1525 C485,1355 530,1190 585,1085 Z"
-            fill="url(#saffronClothGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-          <path class="saffron-cape" d="M306,1542 C365,1526 412,1550 462,1518" fill="none" stroke="#FFD166" stroke-width="6" />
-
-          <path d="M502,1032 C555,988 765,988 818,1038 C825,1115 785,1255 750,1445 L570,1445 C535,1255 495,1115 502,1032 Z"
-            fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
-          <path d="M542,1130 Q612,1162 658,1122 M662,1122 Q708,1162 778,1130" fill="none" stroke="#6E3512" stroke-width="5" stroke-linecap="round" />
-          <path d="M565,1010 Q658,1215 745,1415" fill="none" stroke="#FFFBEB" stroke-width="6.5" stroke-linecap="round" />
-          <path d="M555,1018 Q660,1158 765,1022" fill="none" stroke="url(#goldCrownGrad)" stroke-width="11" stroke-linecap="round" />
-          <circle cx="660" cy="1096" r="15" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
-          <circle cx="660" cy="1096" r="7.5" fill="#06D6A0" />
-
-          <path d="M512,1036 C445,1062 415,1140 438,1208 C458,1245 502,1232 520,1185 L542,1108"
-            fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
-
-          <g>
-            <polygon points="835,1335 1005,765 1030,750 1025,785 865,1345"
-              fill="url(#swordBladeGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
-            <line x1="850" y1="1340" x2="1020" y2="767" stroke="#FFFFFF" stroke-width="3" />
-            <rect x="805" y="1330" width="76" height="18" rx="6" transform="rotate(18 843 1339)" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
-            <path d="M805,1040 C868,1105 888,1230 860,1340 L810,1333 C818,1240 802,1160 768,1115 Z"
-              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
-          </g>
-
-          <path d="M570,1440 L750,1440 L782,1880 L668,1880 L660,1625 L652,1880 L538,1880 Z"
-            fill="url(#saffronClothGrad)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
-          <rect x="564" y="1428" width="192" height="32" rx="8" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
-
-          <!-- Vikram's Head (Silent) -->
-          <g>
-            <path d="M618,960 L702,960 L710,1028 L610,1028 Z" fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" />
-            <path d="M594,825 L726,825 L720,922 C716,962 682,990 660,990 C638,990 604,962 600,922 Z"
-              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-            <path d="M655,832 L665,832 L662,872 L658,872 Z" fill="#E63946" />
-            <ellipse cx="629" cy="898" rx="13.5" ry="8" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
-            <circle cx="631" cy="898" r="5" fill="#111827" />
-            <ellipse cx="691" cy="898" rx="13.5" ry="8" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
-            <circle cx="693" cy="898" r="5" fill="#111827" />
-            <path d="M624,948 Q645,936 660,944 Q675,936 696,948 Q680,956 660,949 Q640,956 624,948 Z" fill="#111827" />
-            <path d="M642,962 Q660,958 678,962 Q660,972 642,962 Z" fill="#9A4E28" stroke="#1A110B" stroke-width="2.5" />
-            <line x1="643" y1="963" x2="677" y2="963" stroke="#1A110B" stroke-width="2.5" stroke-linecap="round" />
-            <path d="M586,835 L598,765 L630,795 L660,730 L690,795 L722,765 L734,835 Z"
-              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-            <rect x="584" y="822" width="152" height="20" rx="6" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
-          </g>
-
-          <path class="ghost-trail" d="M350,745 Q380,890 420,1020"
-            fill="none" stroke="#00F5D4" stroke-width="8" stroke-dasharray="16 14" stroke-linecap="round" />
-
-          <!-- BETAAL (Speaking & Pointing back at Banyan Tree) -->
-          <g class="betaal-body">
-            <circle cx="400" cy="1080" r="215" fill="url(#betaalAuraGrad)" />
-            <path d="M445,1025 C440,940 485,910 515,975 C525,1000 505,1035 485,1035"
-              fill="url(#betaalSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-            <path d="M405,1035 C390,955 435,925 465,985"
-              fill="url(#betaalSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-            <path d="M375,1015 L465,1015 L475,1075 L435,1060 L415,1085 L390,1062 L365,1078 Z"
-              fill="#1E1B4B" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
-            <path d="M378,1055 L458,1055 L445,1158 L388,1158 Z"
-              fill="url(#betaalSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-
-            <g class="betaal-point-arm">
-              <path d="M380,1090 C320,1035 280,965 255,895" fill="none" stroke="url(#betaalSkin)" stroke-width="16" stroke-linecap="round" />
-              <path d="M380,1090 C320,1035 280,965 255,895" fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
-              <path d="M255,895 L230,852" stroke="#7C8594" stroke-width="8" stroke-linecap="round" />
-              <path d="M230,852 L220,835" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" />
-            </g>
-
-            <g class="betaal-head">
-              <path d="M352,1135 C305,1165 295,1235 332,1278 C345,1250 355,1225 368,1212 Z" fill="url(#betaalHairGrad)" stroke="#1A110B" stroke-width="5" />
-              <path d="M478,1135 C525,1165 535,1235 498,1278 C485,1250 475,1225 462,1212 Z" fill="url(#betaalHairGrad)" stroke="#1A110B" stroke-width="5" />
-              <path d="M362,1130 L468,1130 L464,1192 L415,1202 L366,1192 Z" fill="url(#betaalSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-              <g class="betaal-eyes">
-                <polygon points="375,1160 406,1170 378,1179" fill="#34D399" stroke="#1A110B" stroke-width="3" />
-                <circle cx="391" cy="1170" r="3.5" fill="#FEF08A" />
-                <polygon points="455,1160 424,1170 452,1179" fill="#34D399" stroke="#1A110B" stroke-width="3" />
-                <circle cx="439" cy="1170" r="3.5" fill="#FEF08A" />
-              </g>
-              <g class="betaal-jaw">
-                <path d="M385,1193 Q415,1224 445,1193 Q415,1205 385,1193 Z" fill="#3B0764" stroke="#1A110B" stroke-width="3" />
-                <path d="M374,1194 L386,1226 L415,1244 L444,1226 L456,1194 Q415,1214 374,1194 Z"
-                  fill="url(#betaalSkin)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
-              </g>
-            </g>
-          </g>
+        <!-- Floating Golden Tapasya Sparks & Fireflies -->
+        <g fill="#FFD166">
+          <circle class="mote-1" cx="240" cy="520" r="5.5" />
+          <circle class="mote-2" cx="540" cy="480" r="6" />
+          <circle class="mote-3" cx="840" cy="520" r="5.5" />
+          <circle class="mote-4" cx="385" cy="1120" r="5" />
         </g>
-
-        <ellipse cx="540" cy="1860" rx="680" ry="130" fill="#050814" opacity="0.9" />
       </g>
+      <!-- CAMERA RIG END -->
 
-      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <!-- 5. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
       <g pointer-events="none">
         <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
         <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
         <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+
         <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
         <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
         <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />

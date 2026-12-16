@@ -3,11 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vikram Betaal Ep 3 - Scene 16 (3.172s)</title>
+  <title>Vikram Betaal Ep 4 - Scene 16</title>
   <style>
-    :root {
-      --dur: 3.172s;
-    }
+    :root { --dur: 5.584s; }
 
     * {
       box-sizing: border-box;
@@ -41,106 +39,117 @@
       display: block;
     }
 
-    /* Impact shake & push-in on Trikut Parvat cliff as the Agnibaan strikes the demon */
-    @keyframes arrowImpactShakeCam {
-      0% { transform: scale(1.02) translate(0px, 0px); }
-      22% { transform: scale(1.09) translate(-16px, -12px); }
-      28% { transform: scale(1.11) translate(16px, -22px); }
-      34% { transform: scale(1.1) translate(-12px, -16px); }
-      100% { transform: scale(1.14) translate(0px, -28px); }
+    /* One-time dramatic push-in camera motion: calc(var(--dur) + 1s) */
+    @keyframes cameraPushIn {
+      0% {
+        transform: scale(0.98) translate(0px, 0px);
+      }
+      100% {
+        transform: scale(1.08) translate(-10px, -18px);
+      }
     }
 
     .camera-rig {
-      transform-origin: 540px 1040px;
-      animation: arrowImpactShakeCam calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform-origin: 485px 860px;
+      animation: cameraPushIn calc(var(--dur) + 1s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
     }
 
-    /* Golden-crimson explosion flash at arrow impact */
-    @keyframes impactFlash {
-      0%, 16%, 46%, 100% { opacity: 0; }
-      26%, 34% { opacity: 0.92; }
+    /* Betaal hanging upside down & swaying smoothly (NO mouth movement - Betaal story narration) */
+    @keyframes betaalPendulum {
+      0%, 100% { transform: rotate(-2.5deg) translateY(0px); }
+      50% { transform: rotate(2.5deg) translateY(10px); }
     }
 
-    .impact-flash-group {
-      transform-origin: 565px 1045px;
-      animation: impactFlash calc(var(--dur) + 1s) ease-out forwards;
+    .betaal-hanging-group {
+      transform-origin: 485px 175px;
+      animation: betaalPendulum 2.6s ease-in-out infinite;
     }
 
-    /* Blazing Agnibaan flying across & piercing through the demon's chest */
-    @keyframes arrowPierceFlight {
-      0% { transform: translate(-240px, 0px) scaleX(0.9); opacity: 0.9; }
-      25% { transform: translate(190px, 0px) scaleX(1.15); opacity: 1; }
-      100% { transform: translate(235px, 0px) scaleX(1.05); opacity: 1; }
+    /* Glowing emerald-amber eyes pulse */
+    @keyframes eyePulse {
+      0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 8px #06D6A0); }
+      50% { opacity: 1; filter: drop-shadow(0 0 22px #34D399); }
     }
 
-    .piercing-arrow {
-      transform-origin: 540px 1045px;
-      animation: arrowPierceFlight calc(var(--dur) + 1s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .betaal-eyes {
+      animation: eyePulse 1.2s ease-in-out infinite;
     }
 
-    /* Demon recoiling & staggering backward on impact */
-    @keyframes demonRecoil {
-      0%, 20% { transform: translate(0px, 0px) rotate(0deg); }
-      35% { transform: translate(34px, -14px) rotate(8deg); }
-      65% { transform: translate(52px, 18px) rotate(14deg); }
-      100% { transform: translate(62px, 32px) rotate(18deg); }
+    /* Tilting golden cosmic scale of moral dilemma ("हर कोई अपने हिसाब से सही दिख रहा था") */
+    @keyframes scaleTilt {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
     }
 
-    .demon-hit-group {
-      transform-origin: 680px 1040px;
-      animation: demonRecoil calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .moral-scale-beam {
+      transform-origin: 485px 1045px;
+      animation: scaleTilt 3.2s ease-in-out infinite;
     }
 
-    /* Archer stance in background-left (Silent Narrator Scene - No Lip Movement) */
-    @keyframes archerFollowThrough {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
+    /* Subtle pulse on the three ascetics below (NO mouth movement) */
+    @keyframes auraBreathe {
+      0%, 100% { opacity: 0.78; transform: translateY(0px); }
+      50% { opacity: 1; transform: translateY(-5px); }
     }
 
-    .archer-follow {
-      animation: archerFollowThrough 2.2s ease-in-out infinite;
+    .trio-panel {
+      animation: auraBreathe 3.0s ease-in-out infinite;
     }
+
+    /* Floating fireflies & spirit wisps */
+    @keyframes fireflyFloat {
+      0%, 100% { transform: translate(0px, 0px); opacity: 0.35; }
+      50% { transform: translate(16px, -28px); opacity: 0.96; }
+    }
+
+    .firefly-1 { animation: fireflyFloat 3.1s ease-in-out infinite; }
+    .firefly-2 { animation: fireflyFloat 3.8s ease-in-out infinite 0.7s; }
+    .firefly-3 { animation: fireflyFloat 2.8s ease-in-out infinite 1.3s; }
   </style>
 </head>
 <body>
   <div class="canvas-container">
     <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="clashSkyGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#050814" />
-          <stop offset="40%" stop-color="#0F2557" />
-          <stop offset="76%" stop-color="#3A0CA3" />
-          <stop offset="100%" stop-color="#1E1B4B" />
+        <!-- Midnight Indigo & Mystic Violet Twilight Sky -->
+        <linearGradient id="betaalNightSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#040712" />
+          <stop offset="36%" stop-color="#141838" />
+          <stop offset="70%" stop-color="#271845" />
+          <stop offset="100%" stop-color="#070B14" />
         </linearGradient>
 
-        <radialGradient id="impactBurstGrad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#FFFBEB" stop-opacity="1" />
-          <stop offset="35%" stop-color="#FFB703" stop-opacity="0.8" />
-          <stop offset="70%" stop-color="#EF4444" stop-opacity="0.35" />
-          <stop offset="100%" stop-color="#0F2557" stop-opacity="0" />
+        <!-- Betaal Eerie Emerald-Gold Aura -->
+        <radialGradient id="betaalAuraGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#06D6A0" stop-opacity="0.52" />
+          <stop offset="48%" stop-color="#6366F1" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#06D6A0" stop-opacity="0" />
         </radialGradient>
 
-        <linearGradient id="suitorSkin" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#E59A5E" />
-          <stop offset="100%" stop-color="#9E5625" />
+        <radialGradient id="goldHaloGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.9" />
+          <stop offset="42%" stop-color="#FFD166" stop-opacity="0.42" />
+          <stop offset="100%" stop-color="#F77F00" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Betaal Skin & Hair -->
+        <linearGradient id="betaalSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#848D9C" />
+          <stop offset="50%" stop-color="#4F5A6E" />
+          <stop offset="100%" stop-color="#1D2432" />
         </linearGradient>
 
-        <linearGradient id="dhanurdharCrimsonGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#F59E0B" />
-          <stop offset="50%" stop-color="#D62828" />
-          <stop offset="100%" stop-color="#7F1D1D" />
+        <linearGradient id="betaalHairGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#E2E8F0" />
+          <stop offset="55%" stop-color="#94A3B8" />
+          <stop offset="100%" stop-color="#475569" />
         </linearGradient>
 
-        <linearGradient id="goldBowGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#FFF3A8" />
-          <stop offset="45%" stop-color="#FFB703" />
-          <stop offset="100%" stop-color="#B45309" />
-        </linearGradient>
-
-        <linearGradient id="demonBodyGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#4C1D95" />
-          <stop offset="52%" stop-color="#2E1065" />
-          <stop offset="100%" stop-color="#090514" />
+        <!-- Name Plaque Gradient -->
+        <linearGradient id="nameTagGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2B1410" />
+          <stop offset="50%" stop-color="#1A0C0A" />
+          <stop offset="100%" stop-color="#0F0706" />
         </linearGradient>
 
         <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
@@ -150,101 +159,199 @@
         </linearGradient>
       </defs>
 
+      <!-- CAMERA RIG START -->
       <g class="camera-rig">
-        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#clashSkyGrad)" />
+        <!-- 1. Midnight Sky & Full Moon Behind Branch -->
+        <rect x="-60" y="-60" width="1200" height="2040" fill="url(#betaalNightSky)" />
 
-        <!-- Trikut Parvat Cliffs & Battlefield Floor -->
-        <g stroke="#1A110B" stroke-width="6" stroke-linejoin="round">
-          <polygon points="-80,1450 220,560 520,1450" fill="#1E1B4B" />
-          <polygon points="560,1450 860,520 1160,1450" fill="#312E81" />
-          <rect x="-80" y="1435" width="1240" height="540" fill="#0F172A" />
-          <rect x="-80" y="1420" width="1240" height="26" fill="#312E81" />
+        <g fill="#FEF3C7" opacity="0.78">
+          <circle cx="145" cy="210" r="3" />
+          <circle cx="265" cy="145" r="2.5" />
+          <circle cx="785" cy="165" r="3.5" />
+          <circle cx="845" cy="310" r="2.5" />
+          <circle cx="135" cy="490" r="2.5" />
         </g>
 
-        <!-- DHANURDHAR ON LEFT (Silent Narrator Scene - No Lip Movement) -->
-        <g class="archer-follow">
-          <g pointer-events="none">
-            <rect x="95" y="715" width="320" height="62" rx="31"
-              fill="#7F1D1D" opacity="0.95" stroke="#F59E0B" stroke-width="4.5" />
-            <text x="255" y="756" text-anchor="middle" fill="#FFFBEB" font-size="30" font-weight="800">
-              अचूक धनुर्धर
-            </text>
+        <!-- Moon Glow in Upper-Left Safe Zone -->
+        <circle cx="235" cy="330" r="210" fill="url(#goldHaloGrad)" opacity="0.45" />
+        <circle cx="235" cy="330" r="88" fill="#FFFBEB" stroke="#FDE68A" stroke-width="3.5" opacity="0.88" />
+
+        <!-- Giant Banyan Branch Spanning Top Frame -->
+        <g fill="#080C1C" stroke="#04060E" stroke-width="6">
+          <path d="M-40,145 Q485,225 1120,135 L1120,215 Q485,305 -40,225 Z" />
+          <path d="M165,215 Q155,440 175,670 M825,195 Q840,420 820,650" fill="none" stroke="#080C1C" stroke-width="9" />
+        </g>
+
+        <!-- 2. BETAAL HANGING UPSIDE DOWN AT CENTER-TOP (Centered at x=485, y: 195–890 inside Shorts Safe Zone, NO name plaque on Betaal, NO mouth movement) -->
+        <g class="betaal-hanging-group">
+          <circle cx="485" cy="560" r="290" fill="url(#betaalAuraGrad)" />
+
+          <!-- Betaal's Bony Legs Hooked Over the Banyan Branch -->
+          <path d="M435,205 C425,145 465,125 485,185 L485,335 L438,335 Z"
+            fill="url(#betaalSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path d="M535,205 C545,145 505,125 485,185 L485,335 L532,335 Z"
+            fill="url(#betaalSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+
+          <!-- Tattered Cremation Dhoti -->
+          <path d="M405,315 L565,315 L578,415 L525,392 L485,425 L445,392 L392,415 Z"
+            fill="#1E1B4B" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+
+          <!-- Gaunt Ribcage & Rudraksha Mala -->
+          <path d="M412,395 L558,395 L540,565 L430,565 Z"
+            fill="url(#betaalSkin)" stroke="#1A110B" stroke-width="6.5" stroke-linejoin="round" />
+          <path d="M435,432 Q485,448 535,432 M438,465 Q485,480 532,465 M442,498 Q485,512 528,498 M446,530 Q485,542 524,530"
+            fill="none" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round" />
+          <path d="M438,560 Q485,495 532,560"
+            fill="none" stroke="#78350F" stroke-width="8" stroke-dasharray="8 6" stroke-linecap="round" />
+
+          <!-- Crossed Clawed Arms with Knowing Attitude -->
+          <path d="M415,435 C355,465 365,525 445,515"
+            fill="none" stroke="url(#betaalSkin)" stroke-width="24" stroke-linecap="round" />
+          <path d="M415,435 C355,465 365,525 445,515"
+            fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+          <path d="M555,435 C615,465 605,525 525,515"
+            fill="none" stroke="url(#betaalSkin)" stroke-width="24" stroke-linecap="round" />
+          <path d="M555,435 C615,465 605,525 525,515"
+            fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+
+          <!-- Betaal's Head Twisted 180° Upright with Wicked Knowing Smirk (Closed Mouth - Story Narration) -->
+          <g transform="translate(485, 655)">
+            <!-- Wild White/Silver Tangled Jata Hair -->
+            <path d="M-88,-55 C-145,-15 -155,75 -112,135 C-95,95 -82,65 -68,48 Z"
+              fill="url(#betaalHairGrad)" stroke="#1A110B" stroke-width="5.5" />
+            <path d="M88,-55 C145,-15 155,75 112,135 C95,95 82,65 68,48 Z"
+              fill="url(#betaalHairGrad)" stroke="#1A110B" stroke-width="5.5" />
+            <path d="M-74,-62 Q0,-92 74,-62" fill="none" stroke="#CBD5E1" stroke-width="14" stroke-linecap="round" />
+
+            <!-- Pointed Ears -->
+            <polygon points="-76,-35 -134,-68 -80,8"
+              fill="url(#betaalSkin)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+            <polygon points="76,-35 134,-68 80,8"
+              fill="url(#betaalSkin)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+
+            <!-- Skull & Sharp Cheekbones -->
+            <path d="M-76,-60 L76,-60 L66,42 L0,84 L-66,42 Z"
+              fill="url(#betaalSkin)" stroke="#1A110B" stroke-width="6.5" stroke-linejoin="round" />
+
+            <!-- Ash Tripundra & Crimson Tilak -->
+            <path d="M-36,-44 Q0,-38 36,-44 M-32,-34 Q0,-28 32,-34"
+              fill="none" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" />
+            <circle cx="0" cy="-22" r="5" fill="#E63946" />
+
+            <!-- Glowing Emerald-Yellow Eyes -->
+            <g class="betaal-eyes">
+              <polygon points="-58,-16 -16,-4 -54,10" fill="#34D399" stroke="#1A110B" stroke-width="3.5" />
+              <circle cx="-36" cy="-3" r="5" fill="#FEF08A" />
+              <polygon points="58,-16 16,-4 54,10" fill="#34D399" stroke="#1A110B" stroke-width="3.5" />
+              <circle cx="36" cy="-3" r="5" fill="#FEF08A" />
+            </g>
+
+            <!-- Hooked Nose -->
+            <path d="M0,-8 L-8,18 L8,20" fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
+
+            <!-- Closed Wicked Knowing Smirk (NO mouth movement) -->
+            <path d="M-44,32 Q0,54 46,28" fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
+            <polygon points="-32,35 -26,52 -20,38" fill="#F8FAFC" stroke="#1A110B" stroke-width="2" />
+            <polygon points="32,34 26,51 20,37" fill="#F8FAFC" stroke="#1A110B" stroke-width="2" />
+          </g>
+        </g>
+
+        <!-- 3. COSMIC BALANCE SCALE OF THE TEST ("असली परीक्षा तो अब शुरू हुई थी") INSIDE SAFE ZONE -->
+        <g>
+          <!-- Central Balance Pillar & Golden Fulcrum -->
+          <line x1="485" y1="860" x2="485" y2="1085" stroke="#FFD166" stroke-width="6" stroke-linecap="round" />
+          <polygon points="485,840 502,866 468,866" fill="#FFD166" stroke="#1A110B" stroke-width="3" />
+
+          <!-- Tilting Golden Scale Beam -->
+          <g class="moral-scale-beam">
+            <line x1="255" y1="910" x2="715" y2="910" stroke="#FFD166" stroke-width="7" stroke-linecap="round" />
+            <circle cx="485" cy="910" r="14" fill="#E63946" stroke="#FFD166" stroke-width="4" />
+
+            <!-- Left Pan: Siddhi / Dharma -->
+            <path d="M255,910 L215,995 L295,995 Z" fill="none" stroke="#FFD166" stroke-width="3" />
+            <path d="M205,995 Q255,1022 305,995 Z" fill="#E09F3E" stroke="#1A110B" stroke-width="3.5" />
+            <circle cx="255" cy="978" r="14" fill="#FF9F1C" />
+
+            <!-- Right Pan: Karuna / Compassion -->
+            <path d="M715,910 L675,995 L755,995 Z" fill="none" stroke="#FFD166" stroke-width="3" />
+            <path d="M665,995 Q715,1022 765,995 Z" fill="#E09F3E" stroke="#1A110B" stroke-width="3.5" />
+            <circle cx="715" cy="978" r="14" fill="#34D399" />
+          </g>
+        </g>
+
+        <!-- 4. THREE ASCETICS PANEL AT BOTTOM OF SAFE ZONE (x: 115–855, y: 1095–1455, WITH NAME PLAQUES, NO MOUTH MOVEMENT) -->
+        <g class="trio-panel">
+          <rect x="115" y="1095" width="740" height="360" rx="26"
+            fill="rgba(16, 18, 38, 0.9)" stroke="#FFD166" stroke-width="5" />
+          <rect x="127" y="1107" width="716" height="336" rx="20"
+            fill="none" stroke="#E09F3E" stroke-width="1.5" stroke-dasharray="12 6" opacity="0.7" />
+
+          <!-- Vertical Dividers -->
+          <line x1="362" y1="1125" x2="362" y2="1425" stroke="#FFD166" stroke-width="2.5" opacity="0.45" />
+          <line x1="608" y1="1125" x2="608" y2="1425" stroke="#FFD166" stroke-width="2.5" opacity="0.45" />
+
+          <!-- Column 1: Kapalik (x=238) -->
+          <g transform="translate(238, 1280)">
+            <g transform="translate(0, -148)">
+              <rect x="-78" y="-20" width="156" height="40" rx="20" fill="url(#nameTagGrad)" stroke="#FFD166" stroke-width="3.5" />
+              <text x="0" y="8" text-anchor="middle" fill="#FFE66D" font-size="25" font-weight="800">कपालिक</text>
+            </g>
+            <path d="M-56,55 C-32,32 32,32 56,55 L68,155 L-68,155 Z" fill="#590D22" stroke="#1A110B" stroke-width="4.5" />
+            <circle cx="0" cy="-46" r="20" fill="#18121E" stroke="#1A110B" stroke-width="4" />
+            <path d="M-32,-12 L32,-12 L26,40 Q0,60 -26,40 Z" fill="#9C7C68" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M-18,-2 L18,-2" stroke="#F8FAFC" stroke-width="3.5" />
+            <circle cx="-12" cy="14" r="4" fill="#1A110B" />
+            <circle cx="12" cy="14" r="4" fill="#1A110B" />
+            <path d="M-26,30 Q0,72 26,30 L14,58 Q0,74 -14,58 Z" fill="#18121E" stroke="#1A110B" stroke-width="4" />
           </g>
 
-          <path d="M185,1320 L345,1320 L372,1700 L282,1700 L268,1490 L245,1700 L158,1700 Z"
-            fill="url(#dhanurdharCrimsonGrad)" stroke="#1A110B" stroke-width="5.5" />
-          <path d="M178,1035 C222,1008 308,1008 352,1035 L345,1315 L185,1315 Z"
-            fill="url(#dhanurdharCrimsonGrad)" stroke="#1A110B" stroke-width="6" />
-          <!-- Golden Bow & String -->
-          <path d="M355,870 C425,950 425,1130 355,1210" fill="none" stroke="url(#goldBowGrad)" stroke-width="12" stroke-linecap="round" />
-          <line x1="355" y1="870" x2="355" y2="1210" stroke="#FFFBEB" stroke-width="3.5" />
-          <path d="M342,1040 L435,1040" fill="none" stroke="url(#suitorSkin)" stroke-width="24" stroke-linecap="round" />
-
-          <!-- Head (Silent Closed Mouth) -->
-          <rect x="242" y="965" width="44" height="52" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5" />
-          <path d="M216,855 L314,855 L310,938 C306,970 282,986 265,986 C248,986 224,970 220,938 Z"
-            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5.5" />
-          <path d="M212,885 C210,830 318,830 316,885 C296,860 232,860 212,885 Z" fill="#111827" />
-          <rect x="214" y="872" width="100" height="12" rx="4" fill="url(#goldBowGrad)" stroke="#1A110B" stroke-width="3" />
-          <circle cx="246" cy="916" r="4.2" fill="#111827" />
-          <circle cx="286" cy="916" r="4.2" fill="#111827" />
-          <path d="M250,956 Q265,964 280,956" fill="none" stroke="#1A110B" stroke-width="3.5" stroke-linecap="round" />
-        </g>
-
-        <!-- MAYAVI DANAV TAKING THE PIERCING AGNIBAAN HIT ON RIGHT -->
-        <g class="demon-hit-group">
-          <g pointer-events="none">
-            <rect x="655" y="610" width="290" height="60" rx="30"
-              fill="#3B0764" opacity="0.95" stroke="#EF4444" stroke-width="4.5" />
-            <text x="800" y="650" text-anchor="middle" fill="#FFFBEB" font-size="30" font-weight="800">
-              मायावी दानव
-            </text>
+          <!-- Column 2: Aghori (x=485) -->
+          <g transform="translate(485, 1280)">
+            <g transform="translate(0, -148)">
+              <rect x="-78" y="-20" width="156" height="40" rx="20" fill="url(#nameTagGrad)" stroke="#FFD166" stroke-width="3.5" />
+              <text x="0" y="8" text-anchor="middle" fill="#FFE66D" font-size="25" font-weight="800">अघोरी</text>
+            </g>
+            <path d="M-56,55 C-32,32 32,32 56,55 L68,155 L-68,155 Z" fill="#8C837D" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M-34,48 Q0,108 34,48" fill="none" stroke="#5C2C06" stroke-width="7" stroke-dasharray="7 5" />
+            <circle cx="0" cy="-46" r="20" fill="#292524" stroke="#1A110B" stroke-width="4" />
+            <path d="M-32,-12 L32,-12 L26,40 Q0,60 -26,40 Z" fill="#9E9791" stroke="#1A110B" stroke-width="4.5" />
+            <ellipse cx="0" cy="2" rx="4.5" ry="8" fill="#DC2626" />
+            <circle cx="-12" cy="14" r="4" fill="#1A110B" />
+            <circle cx="12" cy="14" r="4" fill="#1A110B" />
+            <path d="M-26,30 Q0,72 26,30 L14,58 Q0,74 -14,58 Z" fill="#292524" stroke="#1A110B" stroke-width="4" />
           </g>
 
-          <!-- Demon Torso & Legs -->
-          <path d="M675,865 C725,815 875,815 925,865 L905,1425 L695,1425 Z"
-            fill="url(#demonBodyGrad)" stroke="#090514" stroke-width="7" stroke-linejoin="round" />
-          <!-- Curved Horns -->
-          <path d="M735,785 C690,735 680,675 718,645 C708,695 725,735 758,765 Z"
-            fill="#1E1B4B" stroke="#FFD166" stroke-width="4" />
-          <path d="M865,785 C910,735 920,675 882,645 C892,695 875,735 842,765 Z"
-            fill="#1E1B4B" stroke="#FFD166" stroke-width="4" />
-          <!-- Demon Head -->
-          <path d="M735,735 L865,735 L855,845 C845,882 820,895 800,895 C780,895 755,882 745,845 Z"
-            fill="url(#demonBodyGrad)" stroke="#090514" stroke-width="6.5" />
-          <!-- Glowing Red Eyes -->
-          <polygon points="758,788 790,800 762,810" fill="#EF4444" />
-          <polygon points="842,788 810,800 838,810" fill="#EF4444" />
-          <!-- Shocked Fanged Mouth (Silent!) -->
-          <ellipse cx="800" cy="852" rx="22" ry="14" fill="#450A0A" stroke="#090514" stroke-width="3.5" />
-          <polygon points="784,840 790,858 796,840" fill="#FFFBEB" />
-          <polygon points="804,840 810,858 816,840" fill="#FFFBEB" />
-        </g>
-
-        <!-- PIERCING BLAZING AGNIBAAN STREAK -->
-        <g class="piercing-arrow" pointer-events="none">
-          <line x1="430" y1="1045" x2="625" y2="1045" stroke="#EF4444" stroke-width="14" stroke-linecap="round" opacity="0.75" />
-          <line x1="445" y1="1045" x2="640" y2="1045" stroke="#FFFBEB" stroke-width="6" stroke-linecap="round" />
-          <polygon points="665,1045 625,1025 634,1045 625,1065" fill="#FFB703" stroke="#D62828" stroke-width="3.5" />
-        </g>
-
-        <!-- IMPACT FLASH & SPARKS AT CHEST -->
-        <g class="impact-flash-group" pointer-events="none">
-          <circle cx="565" cy="1045" r="145" fill="url(#impactBurstGrad)" />
-          <g stroke="#FEF08A" stroke-width="5" stroke-linecap="round">
-            <line x1="565" y1="935" x2="565" y2="975" />
-            <line x1="565" y1="1115" x2="565" y2="1155" />
-            <line x1="455" y1="1045" x2="495" y2="1045" />
-            <line x1="635" y1="1045" x2="675" y2="1045" />
+          <!-- Column 3: Vairagi (x=732 — safely inside right margin) -->
+          <g transform="translate(732, 1280)">
+            <g transform="translate(0, -148)">
+              <rect x="-78" y="-20" width="156" height="40" rx="20" fill="url(#nameTagGrad)" stroke="#FFD166" stroke-width="3.5" />
+              <text x="0" y="8" text-anchor="middle" fill="#FFE66D" font-size="25" font-weight="800">वैरागी</text>
+            </g>
+            <path d="M-56,55 C-32,32 32,32 56,55 L68,155 L-68,155 Z" fill="#D95D14" stroke="#1A110B" stroke-width="4.5" />
+            <circle cx="0" cy="-46" r="20" fill="#3D2C24" stroke="#1A110B" stroke-width="4" />
+            <path d="M-32,-12 L32,-12 L26,40 Q0,60 -26,40 Z" fill="#D98A4E" stroke="#1A110B" stroke-width="4.5" />
+            <line x1="0" y1="-6" x2="0" y2="8" stroke="#E63946" stroke-width="3" />
+            <circle cx="-12" cy="14" r="4" fill="#1A110B" />
+            <circle cx="12" cy="14" r="4" fill="#1A110B" />
+            <path d="M-26,30 Q0,70 26,30 L14,56 Q0,72 -14,56 Z" fill="#3D2C24" stroke="#1A110B" stroke-width="4" />
           </g>
+        </g>
+
+        <!-- Floating Fireflies -->
+        <g fill="#06D6A0">
+          <circle class="firefly-1" cx="225" cy="640" r="5.5" />
+          <circle class="firefly-2" cx="745" cy="610" r="6" />
+          <circle class="firefly-3" cx="485" cy="820" r="5" />
         </g>
       </g>
+      <!-- CAMERA RIG END -->
 
-      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <!-- 5. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
       <g pointer-events="none">
         <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
         <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
         <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+
         <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
         <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
         <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />

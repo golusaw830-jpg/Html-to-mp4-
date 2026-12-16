@@ -3,11 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vikram Betaal Ep 3 - Scene 20 (3.332s)</title>
+  <title>Vikram Betaal Ep 4 - Scene 20</title>
   <style>
-    :root {
-      --dur: 3.332s;
-    }
+    :root { --dur: 2.920s; }
 
     * {
       box-sizing: border-box;
@@ -21,7 +19,7 @@
       margin: 0;
       padding: 0;
       overflow: hidden;
-      background-color: #070913;
+      background-color: #050814;
       font-family: 'Noto Sans Devanagari', sans-serif;
       display: flex;
       align-items: center;
@@ -41,60 +39,128 @@
       display: block;
     }
 
-    @keyframes fourSuitorsPan {
-      0% { transform: scale(1.06) translate(-24px, 0px); }
-      100% { transform: scale(1.06) translate(24px, -12px); }
+    /* One-time dramatic push-in camera motion: calc(var(--dur) + 1s) */
+    @keyframes cameraPushIn {
+      0% {
+        transform: scale(1) translate(0px, 0px);
+      }
+      100% {
+        transform: scale(1.09) translate(-10px, -18px);
+      }
     }
 
     .camera-rig {
-      transform-origin: 540px 1050px;
-      animation: fourSuitorsPan calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform-origin: 485px 860px;
+      animation: cameraPushIn calc(var(--dur) + 1s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
     }
 
-    @keyframes quarrelTense1 {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-7px) rotate(1.2deg); }
-    }
-
-    @keyframes quarrelTense2 {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-7px) rotate(-1.2deg); }
-    }
-
-    .s1 { transform-origin: 185px 1350px; animation: quarrelTense1 1.7s ease-in-out infinite; }
-    .s2 { transform-origin: 395px 1350px; animation: quarrelTense2 1.7s ease-in-out infinite 0.25s; }
-    .s3 { transform-origin: 685px 1350px; animation: quarrelTense1 1.7s ease-in-out infinite 0.5s; }
-    .s4 { transform-origin: 895px 1350px; animation: quarrelTense2 1.7s ease-in-out infinite 0.75s; }
-
-    @keyframes princessWorrySway {
+    /* Vikramaditya steady royal poise */
+    @keyframes vikramPoise {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
+      50% { transform: translateY(-5px); }
     }
 
-    .princess-court-group {
-      animation: princessWorrySway 2.4s ease-in-out infinite;
+    .vikram-hero {
+      transform-origin: 485px 960px;
+      animation: vikramPoise 2.8s ease-in-out infinite;
     }
 
-    @keyframes quarrelSparkPulse {
-      0%, 100% { opacity: 0.45; transform: scale(0.95); }
-      50% { opacity: 0.95; transform: scale(1.08); }
+    /* Vikramaditya speaking mouth animation ("अगला भाग मिस न हो...") */
+    @keyframes vikramSpeak {
+      0%, 100% { transform: translateY(0px) scaleY(0.28); }
+      25% { transform: translateY(3px) scaleY(1.05); }
+      55% { transform: translateY(1px) scaleY(0.45); }
+      80% { transform: translateY(4px) scaleY(1.12); }
     }
 
-    .quarrel-tension-lines {
-      transform-origin: 540px 980px;
-      animation: quarrelSparkPulse 1.3s ease-in-out infinite;
+    .vikram-mouth {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: vikramSpeak 0.44s ease-in-out infinite;
     }
+
+    /* Flowing saffron cape in night wind */
+    @keyframes capeFlow {
+      0%, 100% { transform: skewX(0deg) scaleX(1); }
+      50% { transform: skewX(-6deg) scaleX(1.04); }
+    }
+
+    .saffron-cape {
+      transform-origin: 360px 880px;
+      animation: capeFlow 2.6s ease-in-out infinite;
+    }
+
+    /* Ringing temple bell / next-part badge in upper Shorts safe zone */
+    @keyframes bellRing {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    .temple-bell-swing {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: bellRing 0.95s ease-in-out infinite;
+    }
+
+    /* Subscribe button pulse in upper Shorts safe zone */
+    @keyframes subBtnPulse {
+      0%, 100% { transform: scale(0.97); }
+      50% { transform: scale(1.04); }
+    }
+
+    .sub-cta-badge {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: subBtnPulse 1.6s ease-in-out infinite;
+    }
+
+    /* Sword gleam shimmer */
+    @keyframes swordGlint {
+      0%, 100% { opacity: 0.5; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .sword-spark {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: swordGlint 1.8s ease-in-out infinite;
+    }
+
+    /* Floating fireflies */
+    @keyframes fireflyFloat {
+      0%, 100% { transform: translate(0px, 0px); opacity: 0.35; }
+      50% { transform: translate(16px, -28px); opacity: 0.95; }
+    }
+
+    .firefly-1 { animation: fireflyFloat 3.1s ease-in-out infinite; }
+    .firefly-2 { animation: fireflyFloat 3.8s ease-in-out infinite 0.7s; }
+    .firefly-3 { animation: fireflyFloat 2.8s ease-in-out infinite 1.3s; }
   </style>
 </head>
 <body>
   <div class="canvas-container">
     <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="courtSkyGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#070913" />
-          <stop offset="40%" stop-color="#0F2557" />
-          <stop offset="80%" stop-color="#3A0CA3" />
-          <stop offset="100%" stop-color="#1E1B4B" />
+        <!-- Midnight Royal Indigo & Golden Finale Sky -->
+        <linearGradient id="outroNightSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#050814" />
+          <stop offset="36%" stop-color="#142147" />
+          <stop offset="70%" stop-color="#292454" />
+          <stop offset="100%" stop-color="#070B14" />
+        </linearGradient>
+
+        <radialGradient id="dharmaHaloGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFBEB" stop-opacity="1" />
+          <stop offset="38%" stop-color="#FFD166" stop-opacity="0.58" />
+          <stop offset="74%" stop-color="#72EFDD" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#142147" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Vikram Skin & Royal Attire Gradients -->
+        <linearGradient id="vikramSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="60%" stop-color="#D98A4E" />
+          <stop offset="100%" stop-color="#A85D2A" />
         </linearGradient>
 
         <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
@@ -103,46 +169,17 @@
           <stop offset="100%" stop-color="#D97706" />
         </linearGradient>
 
-        <linearGradient id="suitorSkin" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#E59A5E" />
-          <stop offset="65%" stop-color="#D4844A" />
-          <stop offset="100%" stop-color="#9E5625" />
+        <linearGradient id="saffronClothGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FF9F1C" />
+          <stop offset="55%" stop-color="#F77F00" />
+          <stop offset="100%" stop-color="#B84A00" />
         </linearGradient>
 
-        <linearGradient id="gyaniBlueGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#60A5FA" />
-          <stop offset="55%" stop-color="#1D4ED8" />
-          <stop offset="100%" stop-color="#1E3A8A" />
-        </linearGradient>
-
-        <linearGradient id="rathkarGreenGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#34D399" />
-          <stop offset="55%" stop-color="#047857" />
-          <stop offset="100%" stop-color="#064E3B" />
-        </linearGradient>
-
-        <linearGradient id="dhanurdharRedGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#F59E0B" />
-          <stop offset="50%" stop-color="#B91C1C" />
-          <stop offset="100%" stop-color="#7F1D1D" />
-        </linearGradient>
-
-        <linearGradient id="mahabaliGoldGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#FACC15" />
-          <stop offset="55%" stop-color="#B45309" />
-          <stop offset="100%" stop-color="#78350F" />
-        </linearGradient>
-
-        <linearGradient id="princessSkin" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#F6BD8C" />
-          <stop offset="65%" stop-color="#E8A26B" />
-          <stop offset="100%" stop-color="#C47843" />
-        </linearGradient>
-
-        <linearGradient id="chandraprabhaLehenga" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#C084FC" />
-          <stop offset="45%" stop-color="#7E22CE" />
-          <stop offset="100%" stop-color="#3B0764" />
+        <linearGradient id="swordBladeGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#94A3B8" />
+          <stop offset="45%" stop-color="#F8FAFC" />
+          <stop offset="55%" stop-color="#E0FBFC" />
+          <stop offset="100%" stop-color="#64748B" />
         </linearGradient>
 
         <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
@@ -152,179 +189,187 @@
         </linearGradient>
       </defs>
 
+      <!-- CAMERA RIG START -->
       <g class="camera-rig">
-        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#courtSkyGrad)" />
+        <!-- 1. Royal Night Sky & Starfield -->
+        <rect x="-60" y="-60" width="1200" height="2040" fill="url(#outroNightSky)" />
 
-        <!-- Golden Spotlights Behind the Court Assembly -->
-        <g opacity="0.22" fill="#FFB703">
-          <polygon points="150,320 220,320 265,1520 105,1520" />
-          <polygon points="360,320 430,320 475,1520 315,1520" />
-          <polygon points="505,320 575,320 620,1520 460,1520" />
-          <polygon points="650,320 720,320 765,1520 605,1520" />
-          <polygon points="860,320 930,320 975,1520 815,1520" />
+        <g fill="#FEF3C7" opacity="0.82">
+          <circle cx="155" cy="180" r="3" />
+          <circle cx="315" cy="140" r="2.5" />
+          <circle cx="665" cy="145" r="2.5" />
+          <circle cx="825" cy="190" r="3.5" />
         </g>
 
-        <!-- Grand Mahishmati Palace Arch & Pillars -->
-        <g stroke="#1A110B" stroke-width="5" stroke-linejoin="round">
-          <path d="M40,240 L1040,240 L1040,420 Q820,310 540,390 Q260,310 40,420 Z" fill="#92400E" />
-          <path d="M40,420 Q260,310 540,390 Q820,310 1040,420" fill="none" stroke="#FFD166" stroke-width="7" />
-          <rect x="30" y="380" width="60" height="1520" fill="#78350F" />
-          <rect x="990" y="380" width="60" height="1520" fill="#78350F" />
-          <rect x="-60" y="1380" width="1200" height="600" fill="#1E1B4B" />
-          <rect x="-60" y="1370" width="1200" height="26" fill="url(#goldCrownGrad)" />
+        <!-- Forest Canopy & Tree Trunks Framing Edges -->
+        <g fill="#070C1B" opacity="0.92">
+          <path d="M-40,0 L1120,0 L1120,175 Q820,125 610,165 Q485,115 360,165 Q160,125 -40,175 Z" />
+          <rect x="18" y="120" width="74" height="1260" />
+          <rect x="988" y="120" width="74" height="1260" />
         </g>
 
-        <!-- Tense Quarrel Lightning / Rivalry Sparks Between the Four Suitors -->
-        <g class="quarrel-tension-lines" stroke="#EF4444" stroke-width="4.5" stroke-linecap="round" fill="none" pointer-events="none">
-          <polyline points="265,980 295,955 280,995 315,970" />
-          <polyline points="815,980 785,955 800,995 765,970" />
-          <line x1="250" y1="860" x2="225" y2="835" stroke="#FFD166" />
-          <line x1="445" y1="845" x2="465" y2="820" stroke="#FFD166" />
-          <line x1="635" y1="845" x2="615" y2="820" stroke="#FFD166" />
-          <line x1="830" y1="860" x2="855" y2="835" stroke="#FFD166" />
+        <!-- Radiant Dharma Halo Behind Vikramaditya -->
+        <circle cx="485" cy="540" r="390" fill="url(#dharmaHaloGrad)" opacity="0.62" />
+
+        <!-- 2. SUBSCRIBE & RINGING BELL OUTRO BADGE IN UPPER SHORTS SAFE ZONE (x=485, y=280) -->
+        <g transform="translate(485, 280)">
+          <ellipse cx="0" cy="0" rx="235" ry="115" fill="url(#dharmaHaloGrad)" />
+          <g class="sub-cta-badge">
+            <rect x="-205" y="-46" width="410" height="92" rx="46"
+              fill="rgba(34, 14, 16, 0.95)" stroke="#FFD166" stroke-width="4.5" />
+            <rect x="-195" y="-36" width="390" height="72" rx="36"
+              fill="none" stroke="#E09F3E" stroke-width="1.5" stroke-dasharray="10 6" opacity="0.75" />
+
+            <!-- Crimson Subscribe Pill -->
+            <rect x="-178" y="-26" width="248" height="52" rx="26"
+              fill="#DC2626" stroke="#FFD166" stroke-width="3" />
+            <polygon points="-154,-10 -154,10 -136,0" fill="#FFFBEB" />
+            <text x="-44" y="9" text-anchor="middle" fill="#FFFBEB" font-size="26" font-weight="800" letter-spacing="0.8">SUBSCRIBE</text>
+
+            <!-- Swinging Golden Temple Bell on Right Side of Badge -->
+            <g transform="translate(125, 0)">
+              <circle cx="0" cy="0" r="32" fill="#2B1410" stroke="#FFD166" stroke-width="3.5" />
+              <g class="temple-bell-swing" transform="translate(0, -20)">
+                <circle cx="0" cy="0" r="4.5" fill="#FFD166" />
+                <path d="M-15,26 C-15,11 -9,4 0,4 C9,4 15,11 15,26 L20,33 L-20,33 Z"
+                  fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="2.5" stroke-linejoin="round" />
+                <circle cx="0" cy="36" r="4.5" fill="#E63946" />
+              </g>
+            </g>
+          </g>
         </g>
 
-        <!-- HINDI CHARACTER NAME BADGES -->
-        <g class="name-badges" pointer-events="none">
-          <rect x="370" y="545" width="340" height="54" rx="27" fill="#14192E" opacity="0.95" stroke="#FFD166" stroke-width="4" />
-          <text x="540" y="580" text-anchor="middle" fill="#FFD166" font-size="25" font-weight="800">राजकुमारी चंद्रप्रभा</text>
+        <!-- 3. RAJA VIKRAMADITYA DELIVERING OUTRO CTA (Centered at x=485, y: 420–1470 — NO name plaque on Vikram, animated speaking mouth) -->
+        <g class="vikram-hero">
+          <!-- Flowing Saffron Angavastra Cape -->
+          <path class="saffron-cape"
+            d="M345,865 C255,955 185,1140 165,1440 C225,1425 275,1445 320,1415 C338,1245 375,1065 420,930 Z"
+            fill="url(#saffronClothGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
 
-          <rect x="82" y="725" width="206" height="50" rx="25" fill="#0F2557" stroke="#60A5FA" stroke-width="4" />
-          <text x="185" y="758" text-anchor="middle" fill="#FFFBEB" font-size="20" font-weight="800">दिव्यदृष्टि ज्ञानी</text>
+          <!-- Vikram's Athletic V-Taper Muscular Torso -->
+          <path d="M325,865 C385,818 585,818 645,868 C652,955 615,1125 582,1350 L388,1350 C355,1125 318,955 325,865 Z"
+            fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
 
-          <rect x="296" y="665" width="198" height="50" rx="25" fill="#064E3B" stroke="#34D399" stroke-width="4" />
-          <text x="395" y="698" text-anchor="middle" fill="#FFFBEB" font-size="20" font-weight="800">मायावी रथकार</text>
+          <!-- Sculpted Pecs & Abs Contours -->
+          <path d="M368,975 Q438,1008 483,968 M487,968 Q532,1008 602,975"
+            fill="none" stroke="#6E3512" stroke-width="5" stroke-linecap="round" />
+          <path d="M485,970 L485,1235 M430,1068 Q460,1076 480,1068 M490,1068 Q510,1076 540,1068 M435,1135 Q462,1144 480,1135 M490,1135 Q508,1144 535,1135"
+            fill="none" stroke="#6E3512" stroke-width="4" stroke-linecap="round" />
 
-          <rect x="586" y="665" width="198" height="50" rx="25" fill="#7F1D1D" stroke="#F59E0B" stroke-width="4" />
-          <text x="685" y="698" text-anchor="middle" fill="#FFFBEB" font-size="20" font-weight="800">अचूक धनुर्धर</text>
+          <!-- Sacred Thread (Janeu) -->
+          <path d="M392,845 Q483,1065 572,1285"
+            fill="none" stroke="#FFFBEB" stroke-width="6.5" stroke-linecap="round" />
 
-          <rect x="815" y="725" width="160" height="50" rx="25" fill="#78350F" stroke="#FACC15" stroke-width="4" />
-          <text x="895" y="758" text-anchor="middle" fill="#FFFBEB" font-size="22" font-weight="800">महाबली</text>
-        </g>
+          <!-- Royal Gold & Rudraksha Necklaces -->
+          <path d="M402,848 Q485,952 568,850"
+            fill="none" stroke="#78350F" stroke-width="9" stroke-linecap="round" />
+          <path d="M382,855 Q485,1002 588,858"
+            fill="none" stroke="url(#goldCrownGrad)" stroke-width="11" stroke-linecap="round" />
+          <circle cx="485" cy="936" r="15" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+          <circle cx="485" cy="936" r="7.5" fill="#06D6A0" />
 
-        <!-- CENTER: RAJKUMARI CHANDRAPRABHA (Copied from Ep 3 Scene 10, Silent) -->
-        <g class="princess-court-group" transform="translate(540, 1085) scale(1.18)">
-          <path d="M-45,35 L55,35 L115,245 L-95,245 Z"
-            fill="url(#chandraprabhaLehenga)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
-          <path d="M-88,225 L108,225" stroke="#FFD166" stroke-width="11" />
-          <path d="M-38,-45 C-15,-58 25,-58 48,-45 L55,35 L-45,35 Z"
-            fill="#9D174D" stroke="#1A110B" stroke-width="4.5" />
-          <path d="M-45,-40 C-85,5 -95,65 -85,125 L-45,35 Z"
-            fill="#FDE68A" opacity="0.88" stroke="#D97706" stroke-width="3.5" />
-          <path d="M48,-40 C85,5 95,65 85,125 L55,35 Z"
-            fill="#FDE68A" opacity="0.88" stroke="#D97706" stroke-width="3.5" />
-
-          <rect x="-12" y="-82" width="24" height="36" fill="url(#princessSkin)" stroke="#1A110B" stroke-width="4" />
-          <path d="M-36,-152 L36,-152 L32,-98 C28,-74 10,-60 0,-60 C-10,-60 -28,-74 -32,-98 Z"
-            fill="url(#princessSkin)" stroke="#1A110B" stroke-width="4.5" />
-          <path d="M-40,-130 C-44,-172 44,-172 40,-130 C26,-150 -26,-150 -40,-130 Z" fill="#111827" />
-          <path d="M-32,-162 L-18,-188 L0,-170 L18,-188 L32,-162 Z"
-            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3.5" />
-          <path d="M-8,-144 A8,8 0 0,0 8,-144" fill="none" stroke="#FFD166" stroke-width="3" stroke-linecap="round" />
-          <circle cx="-14" cy="-116" r="4" fill="#111827" />
-          <circle cx="14" cy="-116" r="4" fill="#111827" />
-          <!-- Closed Mouth (Zero Lip-Sync) -->
-          <path d="M-9,-86 Q0,-91 9,-86" fill="none" stroke="#9D174D" stroke-width="3" stroke-linecap="round" />
-        </g>
-
-        <!-- SUITOR 1: DIVYADRISHTI GYANI (Copied from Ep 3 Scene 5, Silent, Arguing Gesture) -->
-        <g class="s1" transform="translate(-5, 35)">
-          <path d="M135,1265 L245,1265 L262,1670 L195,1670 L190,1455 L185,1670 L118,1670 Z"
-            fill="url(#gyaniBlueGrad)" stroke="#1A110B" stroke-width="5" />
-          <path d="M128,1045 C160,1022 220,1022 252,1045 L245,1260 L135,1260 Z"
-            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5" />
-          <path d="M128,1045 C160,1035 205,1125 235,1260 L135,1260 Z"
-            fill="url(#gyaniBlueGrad)" stroke="#1A110B" stroke-width="4.5" />
-          <!-- Raised Arguing Arm -->
-          <path d="M248,1055 C285,1025 315,995 335,965" fill="none" stroke="url(#suitorSkin)" stroke-width="20" stroke-linecap="round" />
-          <path d="M248,1055 C285,1025 315,995 335,965" fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
-
-          <rect x="174" y="990" width="32" height="44" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4" />
-          <path d="M158,905 L222,905 L218,972 C214,995 198,1006 190,1006 C182,1006 166,995 162,972 Z"
-            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4.5" />
-          <path d="M156,930 C154,892 224,892 224,930 Z" fill="#111827" />
-          <ellipse cx="190" cy="924" rx="9" ry="5" fill="#00BBF9" stroke="#FFD166" stroke-width="2" />
-          <circle cx="176" cy="952" r="3.8" fill="#111827" />
-          <circle cx="204" cy="952" r="3.8" fill="#111827" />
-          <!-- Closed Tense Mouth -->
-          <path d="M180,982 Q190,977 200,982" fill="none" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
-        </g>
-
-        <!-- SUITOR 2: MAYAVI RATHKAR (Copied from Ep 3 Scene 5, Silent, Arguing Gesture) -->
-        <g class="s2" transform="translate(-25, -15)">
-          <path d="M365,1265 L475,1265 L492,1670 L425,1670 L420,1455 L415,1670 L348,1670 Z"
-            fill="url(#rathkarGreenGrad)" stroke="#1A110B" stroke-width="5" />
-          <path d="M358,1045 C390,1022 450,1022 482,1045 L475,1260 L365,1260 Z"
-            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5" />
-          <path d="M358,1045 C390,1035 435,1125 465,1260 L365,1260 Z"
-            fill="url(#rathkarGreenGrad)" stroke="#1A110B" stroke-width="4.5" />
-          <!-- Raised Arguing Arm -->
-          <path d="M362,1055 C325,1020 300,985 282,955" fill="none" stroke="url(#suitorSkin)" stroke-width="20" stroke-linecap="round" />
-          <path d="M362,1055 C325,1020 300,985 282,955" fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
-
-          <rect x="404" y="990" width="32" height="44" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4" />
-          <path d="M388,905 L452,905 L448,972 C444,995 428,1006 420,1006 C412,1006 396,995 392,972 Z"
-            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4.5" />
-          <path d="M382,925 C380,876 460,876 458,925 C438,912 402,912 382,925 Z"
+          <!-- Left Arm -->
+          <path d="M335,870 C268,915 245,1025 275,1125 C292,1165 332,1150 348,1095 L368,985"
+            fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+          <rect x="275" y="955" width="52" height="17" rx="6" transform="rotate(-24 301 963)"
             fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
-          <circle cx="420" cy="895" r="7" fill="#D62828" />
-          <circle cx="406" cy="952" r="3.8" fill="#111827" />
-          <circle cx="434" cy="952" r="3.8" fill="#111827" />
-          <!-- Closed Tense Mouth -->
-          <path d="M410,982 Q420,977 430,982" fill="none" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+
+          <!-- Right Arm & Gleaming Naked Sword Raised in Heroic Outro (Inside x=825 safe zone) -->
+          <g>
+            <polygon points="655,1175 785,645 812,630 808,668 685,1185"
+              fill="url(#swordBladeGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+            <line x1="670" y1="1180" x2="800" y2="648" stroke="#FFFFFF" stroke-width="3" />
+            <polygon class="sword-spark" points="798,638 805,616 812,638 834,645 812,652 805,674 798,652 776,645" fill="#FFFBEB" />
+
+            <rect x="625" y="1170" width="76" height="18" rx="6" transform="rotate(18 663 1179)"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+            <rect x="640" y="1185" width="24" height="58" rx="5" transform="rotate(18 652 1214)"
+              fill="#78350F" stroke="#1A110B" stroke-width="4" />
+            <circle cx="642" cy="1249" r="14" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+
+            <path d="M632,872 C692,940 708,1070 680,1180 L632,1173 C640,1080 625,995 592,950 Z"
+              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+            <rect x="630" y="982" width="56" height="17" rx="6" transform="rotate(16 658 990)"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+          </g>
+
+          <!-- Royal Saffron Dhoti & Ornate Waistband -->
+          <path d="M388,1345 L582,1345 L605,1520 L365,1520 Z"
+            fill="url(#saffronClothGrad)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+          <rect x="382" y="1332" width="206" height="32" rx="8"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+          <circle cx="485" cy="1348" r="16" fill="#E63946" stroke="#1A110B" stroke-width="4" />
+
+          <!-- VIKRAMADITYA'S HEAD (Speaking Next-Episode CTA) -->
+          <g>
+            <path d="M442,785 L528,785 L536,858 L434,858 Z"
+              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" />
+            <path d="M408,665 C378,720 378,805 408,848 C428,820 432,765 432,720 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="5" />
+            <path d="M562,665 C592,720 592,805 562,848 C542,820 538,765 538,720 Z"
+              fill="#111827" stroke="#1A110B" stroke-width="5" />
+
+            <!-- Face -->
+            <path d="M414,638 L556,638 L550,745 C546,788 510,818 485,818 C460,818 424,788 420,745 Z"
+              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6.5" stroke-linejoin="round" />
+
+            <!-- Royal Earrings -->
+            <circle cx="410" cy="735" r="14" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+            <circle cx="560" cy="735" r="14" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+
+            <!-- Royal Tilak -->
+            <path d="M479,646 L491,646 L488,690 L482,690 Z" fill="#E63946" />
+            <circle cx="485" cy="698" r="4.5" fill="#FFD166" />
+
+            <!-- Confident Eyebrows -->
+            <path d="M430,702 Q452,692 472,704" fill="none" stroke="#111827" stroke-width="7.5" stroke-linecap="round" />
+            <path d="M540,702 Q518,692 498,704" fill="none" stroke="#111827" stroke-width="7.5" stroke-linecap="round" />
+
+            <!-- Noble Eyes -->
+            <ellipse cx="452" cy="720" rx="14.5" ry="8.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="452" cy="720" r="5.5" fill="#111827" />
+            <ellipse cx="518" cy="720" rx="14.5" ry="8.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="518" cy="720" r="5.5" fill="#111827" />
+
+            <!-- Nose -->
+            <path d="M485,714 L478,752 L492,755" fill="none" stroke="#6E3512" stroke-width="4.5" stroke-linecap="round" />
+
+            <!-- Royal Mustache -->
+            <path d="M446,772 Q468,758 485,767 Q502,758 524,772 Q506,780 485,773 Q464,780 446,772 Z"
+              fill="#111827" />
+
+            <!-- Animated Speaking Mouth for Vikram ("अगला भाग मिस न हो...") -->
+            <g transform="translate(485, 790)">
+              <ellipse class="vikram-mouth" cx="0" cy="0" rx="16" ry="8" fill="#4A0418" stroke="#1A110B" stroke-width="2.5" />
+            </g>
+
+            <!-- Ornate Golden Mukut (Crown) -->
+            <path d="M406,648 L418,574 L452,606 L485,536 L518,606 L552,574 L564,648 Z"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+            <rect x="404" y="635" width="162" height="22" rx="6"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+            <circle cx="485" cy="598" r="12" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+            <circle cx="438" cy="646" r="6.5" fill="#06D6A0" />
+            <circle cx="485" cy="646" r="7.5" fill="#E63946" />
+            <circle cx="532" cy="646" r="6.5" fill="#06D6A0" />
+          </g>
         </g>
 
-        <!-- SUITOR 3: ACHOOK DHANURDHAR (Copied from Ep 3 Scene 5, Silent, Arguing Gesture) -->
-        <g class="s3" transform="translate(25, -15)">
-          <path d="M605,1265 L715,1265 L732,1670 L665,1670 L660,1455 L655,1670 L588,1670 Z"
-            fill="url(#dhanurdharRedGrad)" stroke="#1A110B" stroke-width="5" />
-          <path d="M598,1045 C630,1022 690,1022 722,1045 L715,1260 L605,1260 Z"
-            fill="url(#dhanurdharRedGrad)" stroke="#1A110B" stroke-width="5" />
-          <path d="M585,960 Q545,1120 585,1280" fill="none" stroke="url(#goldCrownGrad)" stroke-width="9" stroke-linecap="round" />
-          <line x1="585" y1="960" x2="585" y2="1280" stroke="#FFFBEB" stroke-width="2.5" />
-          <!-- Raised Arguing Arm -->
-          <path d="M718,1055 C755,1020 780,985 798,955" fill="none" stroke="url(#suitorSkin)" stroke-width="20" stroke-linecap="round" />
-          <path d="M718,1055 C755,1020 780,985 798,955" fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
-
-          <rect x="644" y="990" width="32" height="44" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4" />
-          <path d="M628,905 L692,905 L688,972 C684,995 668,1006 660,1006 C652,1006 636,995 632,972 Z"
-            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4.5" />
-          <path d="M626,930 C624,892 694,892 694,930 Z" fill="#111827" />
-          <circle cx="646" cy="952" r="3.8" fill="#111827" />
-          <circle cx="674" cy="952" r="3.8" fill="#111827" />
-          <!-- Closed Tense Mouth -->
-          <path d="M650,982 Q660,977 670,982" fill="none" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
-        </g>
-
-        <!-- SUITOR 4: MAHABALI (Copied from Ep 3 Scene 5, Silent, Arguing Gesture) -->
-        <g class="s4" transform="translate(5, 35)">
-          <path d="M830,1265 L950,1265 L970,1670 L895,1670 L890,1455 L885,1670 L810,1670 Z"
-            fill="url(#mahabaliGoldGrad)" stroke="#1A110B" stroke-width="5" />
-          <path d="M815,1040 C855,1012 925,1012 965,1040 L950,1260 L830,1260 Z"
-            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5.5" />
-          <path d="M815,1040 C855,1030 905,1125 935,1260 L830,1260 Z"
-            fill="url(#mahabaliGoldGrad)" stroke="#1A110B" stroke-width="4.5" />
-          <!-- Raised Arguing Arm -->
-          <path d="M818,1055 C782,1025 755,995 735,965" fill="none" stroke="url(#suitorSkin)" stroke-width="22" stroke-linecap="round" />
-          <path d="M818,1055 C782,1025 755,995 735,965" fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
-          <rect x="945" y="1105" width="32" height="14" rx="4" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3" />
-
-          <rect x="872" y="988" width="36" height="45" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4" />
-          <path d="M856,902 L924,902 L920,970 C916,994 900,1006 890,1006 C880,1006 864,994 860,970 Z"
-            fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="4.5" />
-          <path d="M854,928 C852,888 926,888 926,928 Z" fill="#111827" />
-          <circle cx="876" cy="950" r="4" fill="#111827" />
-          <circle cx="904" cy="950" r="4" fill="#111827" />
-          <!-- Closed Tense Mouth -->
-          <path d="M880,980 Q890,975 900,980" fill="none" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
+        <!-- Floating Fireflies -->
+        <g fill="#FFD166">
+          <circle class="firefly-1" cx="220" cy="560" r="5.5" />
+          <circle class="firefly-2" cx="740" cy="540" r="6" />
+          <circle class="firefly-3" cx="310" cy="440" r="5" />
         </g>
       </g>
+      <!-- CAMERA RIG END -->
 
-      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <!-- 4. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
       <g pointer-events="none">
         <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
         <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
         <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+
         <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
         <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
         <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />

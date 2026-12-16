@@ -3,11 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vikram Betaal Ep 3 - Scene 15 (2.712s)</title>
+  <title>Vikram Betaal Ep 4 - Scene 15</title>
   <style>
-    :root {
-      --dur: 2.712s;
-    }
+    :root { --dur: 6.344s; }
 
     * {
       box-sizing: border-box;
@@ -21,7 +19,7 @@
       margin: 0;
       padding: 0;
       overflow: hidden;
-      background-color: #050814;
+      background-color: #070B14;
       font-family: 'Noto Sans Devanagari', sans-serif;
       display: flex;
       align-items: center;
@@ -41,110 +39,123 @@
       display: block;
     }
 
-    @keyframes heroicBowPush {
-      0% { transform: scale(1.02) translate(16px, 14px); }
-      100% { transform: scale(1.12) translate(-20px, -24px); }
+    /* One-time smooth push-in camera motion: calc(var(--dur) + 1s) */
+    @keyframes cameraPushIn {
+      0% {
+        transform: scale(1) translate(0px, 0px);
+      }
+      100% {
+        transform: scale(1.07) translate(-8px, -16px);
+      }
     }
 
     .camera-rig {
-      transform-origin: 540px 980px;
-      animation: heroicBowPush calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform-origin: 485px 860px;
+      animation: cameraPushIn calc(var(--dur) + 1s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
     }
 
-    @keyframes archerRoarPosture {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-8px) rotate(-0.8deg); }
+    /* Rotating sacred wheel behind the central divine herb */
+    @keyframes wheelSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
-    .dhanurdhar-speaker {
-      transform-origin: 330px 1340px;
-      animation: archerRoarPosture 2.1s ease-in-out infinite;
+    .central-mandala {
+      transform-origin: 485px 460px;
+      animation: wheelSpin 22s linear infinite;
     }
 
-    @keyframes agniBowTension {
-      0%, 100% { transform: translateX(0px); }
-      50% { transform: translateX(-10px); }
+    /* Pulsing divine herb core */
+    @keyframes herbGlowPulse {
+      0%, 100% { transform: scale(0.96); opacity: 0.88; }
+      50% { transform: scale(1.05); opacity: 1; }
     }
 
-    .bow-tension-group {
-      transform-origin: 415px 1045px;
-      animation: agniBowTension 1.4s ease-in-out infinite;
+    .herb-core-group {
+      transform-origin: 485px 460px;
+      animation: herbGlowPulse 2.4s ease-in-out infinite;
     }
 
-    /* Lip-sync animation ONLY for Achook Dhanurdhar */
-    @keyframes archerTalk {
-      0%, 100% { transform: scaleY(0.35); }
-      20% { transform: scaleY(1.25); }
-      45% { transform: scaleY(0.5); }
-      70% { transform: scaleY(1.32); }
-      88% { transform: scaleY(0.42); }
+    /* Flowing energy beams from the herb to each of the 3 wish panels */
+    @keyframes energyStream {
+      0% { stroke-dashoffset: 120; opacity: 0.45; }
+      50% { opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0.45; }
     }
 
-    .archer-mouth-open {
-      transform-origin: 330px 962px;
-      animation: archerTalk 0.4s ease-in-out infinite;
-    }
+    .wish-beam-1 { stroke-dasharray: 16 10; animation: energyStream 2.4s linear infinite; }
+    .wish-beam-2 { stroke-dasharray: 16 10; animation: energyStream 2.4s linear infinite 0.5s; }
+    .wish-beam-3 { stroke-dasharray: 16 10; animation: energyStream 2.4s linear infinite 1.0s; }
 
-    @keyframes agniTipBlaze {
-      0%, 100% { transform: scale(0.92); filter: drop-shadow(0 0 12px #EF4444); }
-      50% { transform: scale(1.18); filter: drop-shadow(0 0 28px #FACC15); }
-    }
-
-    .agniban-tip-glow {
-      transform-origin: 642px 1045px;
-      animation: agniTipBlaze 0.8s ease-in-out infinite;
-    }
-
-    @keyframes demonSnarlSway {
+    /* Sequential gentle highlight on the three wish panels */
+    @keyframes panelHighlight {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-6px); }
     }
 
-    .demon-opponent {
-      animation: demonSnarlSway 2.3s ease-in-out infinite;
+    .wish-panel-1 { animation: panelHighlight 3.2s ease-in-out infinite; }
+    .wish-panel-2 { animation: panelHighlight 3.2s ease-in-out infinite 0.6s; }
+    .wish-panel-3 { animation: panelHighlight 3.2s ease-in-out infinite 1.2s; }
+
+    /* Floating golden motes */
+    @keyframes moteFloat {
+      0%, 100% { transform: translate(0px, 0px); opacity: 0.35; }
+      50% { transform: translate(14px, -26px); opacity: 0.96; }
     }
+
+    .mote-1 { animation: moteFloat 3.0s ease-in-out infinite; }
+    .mote-2 { animation: moteFloat 3.7s ease-in-out infinite 0.8s; }
+    .mote-3 { animation: moteFloat 2.8s ease-in-out infinite 1.4s; }
   </style>
 </head>
 <body>
   <div class="canvas-container">
     <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="battleSkyGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#050814" />
-          <stop offset="40%" stop-color="#0F2557" />
-          <stop offset="76%" stop-color="#3A0CA3" />
-          <stop offset="100%" stop-color="#1E1B4B" />
+        <!-- Rich Cosmic Indigo-Emerald Graphic Novel Backdrop -->
+        <linearGradient id="twistBgSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#070917" />
+          <stop offset="36%" stop-color="#1A1B3A" />
+          <stop offset="70%" stop-color="#133B36" />
+          <stop offset="100%" stop-color="#091118" />
         </linearGradient>
 
-        <radialGradient id="fireArrowAura" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.98" />
-          <stop offset="38%" stop-color="#FFB703" stop-opacity="0.65" />
-          <stop offset="72%" stop-color="#D62828" stop-opacity="0.3" />
-          <stop offset="100%" stop-color="#0F2557" stop-opacity="0" />
+        <!-- Divine Herb Aura -->
+        <radialGradient id="herbAuraGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFBEB" stop-opacity="1" />
+          <stop offset="36%" stop-color="#FFD166" stop-opacity="0.72" />
+          <stop offset="72%" stop-color="#72EFDD" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#1A1B3A" stop-opacity="0" />
         </radialGradient>
 
-        <linearGradient id="suitorSkin" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#E59A5E" />
-          <stop offset="65%" stop-color="#D4844A" />
-          <stop offset="100%" stop-color="#9E5625" />
+        <!-- Panel Gradients -->
+        <linearGradient id="panelKapalikGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#3B102E" />
+          <stop offset="100%" stop-color="#1B0818" />
         </linearGradient>
 
-        <linearGradient id="dhanurdharCrimsonGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#F59E0B" />
-          <stop offset="48%" stop-color="#D62828" />
-          <stop offset="100%" stop-color="#7F1D1D" />
+        <linearGradient id="panelAghoriGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#10382D" />
+          <stop offset="100%" stop-color="#081E18" />
         </linearGradient>
 
-        <linearGradient id="goldBowGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#FFF3A8" />
-          <stop offset="45%" stop-color="#FFB703" />
-          <stop offset="100%" stop-color="#B45309" />
+        <linearGradient id="panelVairagiGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#472315" />
+          <stop offset="100%" stop-color="#22100A" />
         </linearGradient>
 
-        <linearGradient id="demonBodyGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#4C1D95" />
-          <stop offset="52%" stop-color="#2E1065" />
-          <stop offset="100%" stop-color="#090514" />
+        <!-- Herb Leaf & Blossom Gradients -->
+        <linearGradient id="herbLeafGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#B7E4C7" />
+          <stop offset="50%" stop-color="#52B788" />
+          <stop offset="100%" stop-color="#1B4332" />
+        </linearGradient>
+
+        <!-- Name Plaque Gradient -->
+        <linearGradient id="nameTagGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2B1410" />
+          <stop offset="50%" stop-color="#1A0C0A" />
+          <stop offset="100%" stop-color="#0F0706" />
         </linearGradient>
 
         <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
@@ -154,135 +165,197 @@
         </linearGradient>
       </defs>
 
+      <!-- CAMERA RIG START -->
       <g class="camera-rig">
-        <rect x="-80" y="-80" width="1240" height="2080" fill="url(#battleSkyGrad)" />
+        <!-- 1. Cosmic Forest Backdrop -->
+        <rect x="-60" y="-60" width="1200" height="2040" fill="url(#twistBgSky)" />
 
-        <!-- Trikut Parvat Jagged Rocky Peaks & Battlefield Plateau -->
-        <g stroke="#1A110B" stroke-width="6" stroke-linejoin="round">
-          <polygon points="-80,1450 220,560 520,1450" fill="#1E1B4B" />
-          <polygon points="560,1450 860,520 1160,1450" fill="#312E81" />
-          <rect x="-80" y="1435" width="1240" height="540" fill="#0F172A" />
-          <rect x="-80" y="1420" width="1240" height="26" fill="#312E81" />
+        <g fill="#080E1A" opacity="0.9">
+          <path d="M-40,0 L1120,0 L1120,175 Q820,125 610,165 Q485,115 360,165 Q160,125 -40,175 Z" />
+          <rect x="18" y="120" width="72" height="1260" />
+          <rect x="990" y="120" width="72" height="1260" />
         </g>
 
-        <!-- MAYAVI DANAV ON RIGHT (Roaring silently in defiance - NO lip-sync) -->
-        <g class="demon-opponent">
-          <g pointer-events="none">
-            <rect x="695" y="610" width="290" height="60" rx="30"
-              fill="#3B0764" opacity="0.95" stroke="#EF4444" stroke-width="4.5" />
-            <text x="840" y="650" text-anchor="middle" fill="#FFFBEB" font-size="30" font-weight="800">
-              मायावी दानव
-            </text>
+        <!-- 2. TOP CENTRAL DIVINE HERB & CHAKRA MANDALA (Centered at x=485, y=460 inside Shorts Safe Zone) -->
+        <g>
+          <!-- Ornate Name Plaque Above Divine Herb (y=245, clear of top bar) -->
+          <g transform="translate(485, 245)">
+            <line x1="0" y1="26" x2="0" y2="52" stroke="#FFD166" stroke-width="3" stroke-dasharray="5 4" opacity="0.9" />
+            <rect x="-148" y="-26" width="296" height="52" rx="26" fill="url(#nameTagGrad)" stroke="#FFD166" stroke-width="4" />
+            <rect x="-142" y="-20" width="284" height="40" rx="20" fill="none" stroke="#E09F3E" stroke-width="1.5" opacity="0.7" />
+            <circle cx="-126" cy="0" r="4.5" fill="#06D6A0" />
+            <circle cx="126" cy="0" r="4.5" fill="#06D6A0" />
+            <text x="0" y="10" text-anchor="middle" fill="#FFE66D" font-size="29" font-weight="800" letter-spacing="0.8">दिव्य जड़ी-बूटी</text>
           </g>
 
-          <!-- Giant Demon Silhouette/Form on Mountain Ledge -->
-          <path d="M715,865 C765,815 915,815 965,865 L945,1425 L735,1425 Z"
-            fill="url(#demonBodyGrad)" stroke="#090514" stroke-width="7" stroke-linejoin="round" />
-          <!-- Curved Horns -->
-          <path d="M775,785 C730,735 720,675 758,645 C748,695 765,735 798,765 Z"
-            fill="#1E1B4B" stroke="#FFD166" stroke-width="4" />
-          <path d="M905,785 C950,735 960,675 922,645 C932,695 915,735 882,765 Z"
-            fill="#1E1B4B" stroke="#FFD166" stroke-width="4" />
-          <!-- Demon Head -->
-          <path d="M775,735 L905,735 L895,845 C885,882 860,895 840,895 C820,895 795,882 785,845 Z"
-            fill="url(#demonBodyGrad)" stroke="#090514" stroke-width="6.5" />
-          <!-- Glowing Red Eyes -->
-          <polygon points="798,788 830,800 802,810" fill="#EF4444" />
-          <polygon points="882,788 850,800 878,810" fill="#EF4444" />
-          <!-- Closed Fanged Snarl (Silent!) -->
-          <path d="M804,845 Q840,832 876,845" fill="none" stroke="#090514" stroke-width="5" stroke-linecap="round" />
-          <polygon points="814,844 820,862 826,844" fill="#FFFBEB" />
-          <polygon points="854,844 860,862 866,844" fill="#FFFBEB" />
-        </g>
-
-        <!-- HINDI CHARACTER NAME BADGE ABOVE DHANURDHAR -->
-        <g pointer-events="none">
-          <rect x="145" y="715" width="370" height="66" rx="33"
-            fill="#7F1D1D" opacity="0.95" stroke="#F59E0B" stroke-width="5" />
-          <text x="330" y="759" text-anchor="middle" fill="#FFFBEB" font-size="33" font-weight="800" letter-spacing="1">
-            अचूक धनुर्धर
-          </text>
-        </g>
-
-        <!-- SPEAKER: THIRD SUITOR — ACHOOK DHANURDHAR (ONLY Dhanurdhar speaks in Scene 15!) -->
-        <g class="dhanurdhar-speaker">
-          <ellipse cx="330" cy="1435" rx="185" ry="30" fill="#FFB703" opacity="0.3" />
-
-          <!-- Quiver -->
-          <g transform="rotate(-22 255 1030)">
-            <rect x="235" y="965" width="38" height="155" rx="8" fill="#78350F" stroke="#1A110B" stroke-width="5" />
-            <polygon points="242,965 232,935 252,945" fill="#00F5D4" stroke="#1A110B" stroke-width="2.5" />
-            <polygon points="256,965 256,930 272,945" fill="#FFB703" stroke="#1A110B" stroke-width="2.5" />
+          <!-- Radiant Glow & Rotating Mandala -->
+          <circle cx="485" cy="460" r="240" fill="url(#herbAuraGrad)" />
+          <g class="central-mandala" opacity="0.72">
+            <circle cx="485" cy="460" r="158" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="14 8" />
+            <circle cx="485" cy="460" r="122" fill="none" stroke="#72EFDD" stroke-width="2.5" />
+            <polygon points="485,312 612,534 358,534" fill="none" stroke="#FFD166" stroke-width="2.5" />
+            <polygon points="485,608 612,386 358,386" fill="none" stroke="#72EFDD" stroke-width="2.5" />
           </g>
 
-          <!-- Crimson-Saffron Dhoti -->
-          <path d="M235,1320 L415,1320 L445,1720 L345,1720 L330,1490 L305,1720 L205,1720 Z"
-            fill="url(#dhanurdharCrimsonGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-          <rect x="230" y="1308" width="190" height="26" rx="7" fill="url(#goldBowGrad)" stroke="#1A110B" stroke-width="5" />
-
-          <!-- Torso & Armor -->
-          <path d="M225,1030 C275,1000 375,1000 425,1030 L415,1315 L235,1315 Z"
-            fill="url(#dhanurdharCrimsonGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-          <path d="M242,1032 L385,1312" stroke="#FFD166" stroke-width="7" />
-          <path d="M408,1032 L265,1312" stroke="#FFD166" stroke-width="7" />
-          <circle cx="325" cy="1172" r="18" fill="url(#goldBowGrad)" stroke="#1A110B" stroke-width="4" />
-
-          <!-- BLAZING AGNIBAAN & GOLDEN BOW -->
-          <g class="bow-tension-group">
-            <path d="M415,1045 L555,1045" fill="none" stroke="url(#suitorSkin)" stroke-width="28" stroke-linecap="round" />
-            <path d="M415,1045 L555,1045" fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
-            <path d="M245,1050 C295,1085 355,1075 415,1045" fill="none" stroke="url(#suitorSkin)" stroke-width="26" stroke-linecap="round" />
-            <path d="M245,1050 C295,1085 355,1075 415,1045" fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round" />
-
-            <!-- Golden Kodanda Bow -->
-            <path d="M510,855 C595,945 595,1145 510,1235"
-              fill="none" stroke="url(#goldBowGrad)" stroke-width="14" stroke-linecap="round" />
-            <path d="M510,855 C595,945 595,1145 510,1235"
-              fill="none" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round" />
-            <polyline points="510,855 415,1045 510,1235"
-              fill="none" stroke="#FFFBEB" stroke-width="4" stroke-linejoin="round" />
-
-            <!-- Blazing Agnibaan (Fire Arrow) -->
-            <circle class="agniban-tip-glow" cx="642" cy="1045" r="52" fill="url(#fireArrowAura)" />
-            <line x1="415" y1="1045" x2="635" y2="1045" stroke="#EF4444" stroke-width="9" stroke-linecap="round" />
-            <line x1="415" y1="1045" x2="635" y2="1045" stroke="#FEF08A" stroke-width="4" stroke-linecap="round" />
-            <polygon points="658,1045 624,1028 632,1045 624,1062" fill="#FFB703" stroke="#D62828" stroke-width="3" />
-          </g>
-
-          <!-- Archer's Head (Fierce Roar & Talking Mouth) -->
-          <g>
-            <rect x="302" y="960" width="48" height="56" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5" />
-            <path d="M274,845 L386,845 L382,932 C378,968 350,986 330,986 C310,986 282,968 278,932 Z"
-              fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
-            <path d="M270,880 C266,820 394,820 390,880 C368,852 292,852 270,880 Z"
-              fill="#111827" stroke="#1A110B" stroke-width="5" />
-            <rect x="272" y="866" width="116" height="14" rx="5" fill="url(#goldBowGrad)" stroke="#1A110B" stroke-width="3.5" />
-            <circle cx="330" cy="873" r="8" fill="#D62828" stroke="#1A110B" stroke-width="2.5" />
-
-            <!-- Fierce Eyebrows & Eyes -->
-            <path d="M292,894 L324,904 M336,904 L368,894" stroke="#111827" stroke-width="6" stroke-linecap="round" />
-            <ellipse cx="308" cy="914" rx="11.5" ry="6.8" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
-            <circle cx="313" cy="914" r="4.4" fill="#111827" />
-            <ellipse cx="354" cy="914" rx="11.5" ry="6.8" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
-            <circle cx="359" cy="914" r="4.4" fill="#111827" />
-
-            <path d="M330,910 L326,936 L335,938" fill="none" stroke="#8C4A19" stroke-width="4" stroke-linecap="round" />
-
-            <!-- Speaking Mouth (ONLY Dhanurdhar speaks in Scene 15!) -->
-            <g>
-              <ellipse class="archer-mouth-open" cx="330" cy="962" rx="14.5" ry="9"
-                fill="#450A0A" stroke="#1A110B" stroke-width="2.5" />
-              <path d="M315,960 Q330,954 345,960" fill="none" stroke="#1A110B" stroke-width="2.5" stroke-linecap="round" />
+          <!-- Divine Herb Emblem -->
+          <g class="herb-core-group">
+            <path d="M485,575 L485,435" stroke="#52B788" stroke-width="12" stroke-linecap="round" />
+            <path d="M485,525 C430,495 385,512 370,540 C415,555 455,545 485,525 Z"
+              fill="url(#herbLeafGrad)" stroke="#1A110B" stroke-width="4" />
+            <path d="M485,525 C540,495 585,512 600,540 C555,555 515,545 485,525 Z"
+              fill="url(#herbLeafGrad)" stroke="#1A110B" stroke-width="4" />
+            <!-- Golden Blossom Crown -->
+            <g transform="translate(485, 420)">
+              <path d="M0,28 C-42,16 -64,-18 -42,-44 C-22,-32 -10,-8 0,28 Z" fill="#FFB703" stroke="#1A110B" stroke-width="3.5" />
+              <path d="M0,28 C42,16 64,-18 42,-44 C22,-32 10,-8 0,28 Z" fill="#FFB703" stroke="#1A110B" stroke-width="3.5" />
+              <path d="M0,26 C-16,-10 -14,-52 0,-72 C14,-52 16,-10 0,26 Z" fill="#FFF3B0" stroke="#1A110B" stroke-width="3.5" />
+              <circle cx="0" cy="-18" r="17" fill="#FFD166" stroke="#FFFBEB" stroke-width="3" />
             </g>
           </g>
         </g>
-      </g>
 
-      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+        <!-- Three Luminous Energy Beams Connecting Herb to the 3 Wish Panels -->
+        <g fill="none" stroke-width="4.5" stroke-linecap="round">
+          <path class="wish-beam-1" d="M415,565 Q280,625 220,700" stroke="#FFD166" />
+          <path class="wish-beam-2" d="M485,585 L485,955" stroke="#72EFDD" />
+          <path class="wish-beam-3" d="M555,565 Q690,625 750,700" stroke="#F4A261" />
+        </g>
+
+        <!-- 3. THREE GRAPHIC NOVEL VISION PANELS INSIDE SHORTS SAFE ZONE (x: 105–865, y: 695–1455, NO mouth movement) -->
+        <!-- PANEL 1 (Left-Top): KAPALIK'S SIDDHI WISH (x: 105–465, y: 695–1025) -->
+        <g class="wish-panel-1">
+          <rect x="105" y="695" width="360" height="330" rx="24"
+            fill="url(#panelKapalikGrad)" stroke="#FFD166" stroke-width="5" />
+          <rect x="115" y="705" width="340" height="310" rx="18"
+            fill="none" stroke="#E09F3E" stroke-width="1.5" stroke-dasharray="10 6" opacity="0.7" />
+
+          <!-- Name Plaque Inside/Above Panel 1 -->
+          <g transform="translate(285, 700)">
+            <rect x="-84" y="-22" width="168" height="44" rx="22" fill="url(#nameTagGrad)" stroke="#FFD166" stroke-width="3.5" />
+            <text x="0" y="8" text-anchor="middle" fill="#FFE66D" font-size="27" font-weight="800">कपालिक</text>
+          </g>
+
+          <!-- Radiant Siddhi Yantra & Kapalik Silhouette (Closed Mouth) -->
+          <g transform="translate(225, 865)">
+            <circle cx="0" cy="0" r="68" fill="url(#herbAuraGrad)" opacity="0.55" />
+            <polygon points="0,-54 48,32 -48,32" fill="none" stroke="#FFD166" stroke-width="4" />
+            <polygon points="0,54 48,-32 -48,-32" fill="none" stroke="#FF9F1C" stroke-width="4" />
+            <circle cx="0" cy="0" r="14" fill="#FF9F1C" stroke="#1A110B" stroke-width="3" />
+          </g>
+          <!-- Kapalik Mini Bust (Silent) -->
+          <g transform="translate(365, 875)">
+            <path d="M-48,45 C-28,25 28,25 48,45 L58,135 L-58,135 Z" fill="#590D22" stroke="#1A110B" stroke-width="4" />
+            <circle cx="0" cy="-42" r="18" fill="#18121E" stroke="#1A110B" stroke-width="3.5" />
+            <path d="M-28,-12 L28,-12 L24,36 Q0,54 -24,36 Z" fill="#9C7C68" stroke="#1A110B" stroke-width="4" />
+            <path d="M-16,-2 L16,-2" stroke="#F8FAFC" stroke-width="3" />
+            <circle cx="-11" cy="12" r="3.5" fill="#1A110B" />
+            <circle cx="11" cy="12" r="3.5" fill="#1A110B" />
+            <path d="M-24,26 Q0,64 24,26 L12,52 Q0,66 -12,52 Z" fill="#18121E" stroke="#1A110B" stroke-width="3.5" />
+          </g>
+        </g>
+
+        <!-- PANEL 2 (Right-Top): VAIRAGI'S MOTHER DEER WISH (x: 505–865, y: 695–1025 — clears Shorts right UI) -->
+        <g class="wish-panel-3">
+          <rect x="505" y="695" width="360" height="330" rx="24"
+            fill="url(#panelVairagiGrad)" stroke="#F4A261" stroke-width="5" />
+          <rect x="515" y="705" width="340" height="310" rx="18"
+            fill="none" stroke="#FFD166" stroke-width="1.5" stroke-dasharray="10 6" opacity="0.7" />
+
+          <!-- Name Plaque -->
+          <g transform="translate(685, 700)">
+            <rect x="-84" y="-22" width="168" height="44" rx="22" fill="url(#nameTagGrad)" stroke="#FFD166" stroke-width="3.5" />
+            <text x="0" y="8" text-anchor="middle" fill="#FFE66D" font-size="27" font-weight="800">वैरागी</text>
+          </g>
+
+          <!-- Peaceful Mother Deer Emblem (Closed Mouth) -->
+          <g transform="translate(615, 880)">
+            <ellipse cx="12" cy="18" rx="52" ry="28" fill="#C98A54" stroke="#1A110B" stroke-width="4" />
+            <rect x="-24" y="34" width="10" height="48" rx="4" fill="#9C6334" stroke="#1A110B" stroke-width="3" />
+            <rect x="28" y="34" width="10" height="48" rx="4" fill="#9C6334" stroke="#1A110B" stroke-width="3" />
+            <path d="M-32,8 L-46,-42 L-24,-46 L-12,6 Z" fill="#C98A54" stroke="#1A110B" stroke-width="4" />
+            <ellipse cx="-38" cy="-48" rx="22" ry="16" fill="#C98A54" stroke="#1A110B" stroke-width="4" />
+            <ellipse cx="-46" cy="-70" rx="6" ry="15" transform="rotate(-25 -46 -70)" fill="#C98A54" stroke="#1A110B" stroke-width="3" />
+            <circle cx="-44" cy="-50" r="4" fill="#1A110B" />
+          </g>
+
+          <!-- Vairagi Mini Bust (Silent) -->
+          <g transform="translate(765, 875)">
+            <path d="M-48,45 C-28,25 28,25 48,45 L58,135 L-58,135 Z" fill="#D95D14" stroke="#1A110B" stroke-width="4" />
+            <circle cx="0" cy="-42" r="18" fill="#3D2C24" stroke="#1A110B" stroke-width="3.5" />
+            <path d="M-28,-12 L28,-12 L24,36 Q0,54 -24,36 Z" fill="#D98A4E" stroke="#1A110B" stroke-width="4" />
+            <line x1="0" y1="-6" x2="0" y2="8" stroke="#E63946" stroke-width="3" />
+            <circle cx="-11" cy="12" r="3.5" fill="#1A110B" />
+            <circle cx="11" cy="12" r="3.5" fill="#1A110B" />
+            <path d="M-24,26 Q0,62 24,26 L12,50 Q0,64 -12,50 Z" fill="#3D2C24" stroke="#1A110B" stroke-width="3.5" />
+          </g>
+        </g>
+
+        <!-- PANEL 3 (Bottom Center): AGHORI'S HEALED FAWN WISH (x: 165–805, y: 1065–1455) -->
+        <g class="wish-panel-2">
+          <rect x="165" y="1065" width="640" height="390" rx="26"
+            fill="url(#panelAghoriGrad)" stroke="#72EFDD" stroke-width="5" />
+          <rect x="177" y="1077" width="616" height="366" rx="20"
+            fill="none" stroke="#FFD166" stroke-width="1.5" stroke-dasharray="12 6" opacity="0.7" />
+
+          <!-- Name Plaques Inside Panel 3 -->
+          <g transform="translate(325, 1070)">
+            <rect x="-86" y="-22" width="172" height="44" rx="22" fill="url(#nameTagGrad)" stroke="#FFD166" stroke-width="3.5" />
+            <text x="0" y="8" text-anchor="middle" fill="#FFE66D" font-size="27" font-weight="800">अघोरी</text>
+          </g>
+          <g transform="translate(615, 1070)">
+            <rect x="-136" y="-22" width="272" height="44" rx="22" fill="url(#nameTagGrad)" stroke="#FFD166" stroke-width="3.5" />
+            <text x="0" y="8" text-anchor="middle" fill="#FFE66D" font-size="25" font-weight="800">घायल हिरण का बच्चा</text>
+          </g>
+
+          <!-- Aghori Bust on Left of Panel 3 (Silent) -->
+          <g transform="translate(325, 1275)">
+            <path d="M-64,55 C-35,30 35,30 64,55 L76,165 L-76,165 Z" fill="#8C837D" stroke="#1A110B" stroke-width="4.5" />
+            <path d="M-38,48 Q0,115 38,48" fill="none" stroke="#5C2C06" stroke-width="8" stroke-dasharray="8 5" />
+            <circle cx="0" cy="-48" r="22" fill="#292524" stroke="#1A110B" stroke-width="4" />
+            <path d="M-34,-12 L34,-12 L28,44 Q0,66 -28,44 Z" fill="#9E9791" stroke="#1A110B" stroke-width="4.5" />
+            <ellipse cx="0" cy="4" rx="5" ry="9" fill="#DC2626" />
+            <circle cx="-13" cy="18" r="4" fill="#1A110B" />
+            <circle cx="13" cy="18" r="4" fill="#1A110B" />
+            <path d="M-28,34 Q0,80 28,34 L14,64 Q0,82 -14,64 Z" fill="#292524" stroke="#1A110B" stroke-width="4" />
+          </g>
+
+          <!-- Healed Standing Fawn on Right of Panel 3 (Silent) -->
+          <g transform="translate(615, 1295)">
+            <circle cx="0" cy="-15" r="95" fill="url(#herbAuraGrad)" opacity="0.45" />
+            <ellipse cx="14" cy="24" rx="64" ry="34" fill="#F4A261" stroke="#1A110B" stroke-width="4.5" />
+            <circle cx="-8" cy="14" r="6" fill="#FFF3D6" />
+            <circle cx="18" cy="10" r="6.5" fill="#FFF3D6" />
+            <circle cx="42" cy="20" r="5.5" fill="#FFF3D6" />
+            <!-- Healthy Standing Legs -->
+            <rect x="-32" y="46" width="13" height="62" rx="5" fill="#D9823B" stroke="#1A110B" stroke-width="3.5" />
+            <rect x="-8" y="48" width="13" height="62" rx="5" fill="#F4A261" stroke="#1A110B" stroke-width="3.5" />
+            <rect x="34" y="48" width="13" height="62" rx="5" fill="#D9823B" stroke="#1A110B" stroke-width="3.5" />
+            <rect x="56" y="46" width="13" height="62" rx="5" fill="#F4A261" stroke="#1A110B" stroke-width="3.5" />
+            <!-- Neck & Head -->
+            <path d="M-40,12 L-56,-46 L-30,-50 L-16,10 Z" fill="#F4A261" stroke="#1A110B" stroke-width="4.5" />
+            <ellipse cx="-46" cy="-54" rx="26" ry="20" fill="#F4A261" stroke="#1A110B" stroke-width="4.5" />
+            <ellipse cx="-60" cy="-80" rx="7" ry="18" transform="rotate(-24 -60 -80)" fill="#F4A261" stroke="#1A110B" stroke-width="3.5" />
+            <ellipse cx="-30" cy="-80" rx="7" ry="18" transform="rotate(20 -30 -80)" fill="#F4A261" stroke="#1A110B" stroke-width="3.5" />
+            <circle cx="-54" cy="-56" r="4.5" fill="#1A110B" />
+            <circle cx="-70" cy="-50" r="4.5" fill="#1A110B" />
+          </g>
+        </g>
+
+        <!-- Floating Golden Sparks -->
+        <g fill="#FFD166">
+          <circle class="mote-1" cx="250" cy="480" r="6" />
+          <circle class="mote-2" cx="720" cy="460" r="6.5" />
+          <circle class="mote-3" cx="485" cy="760" r="5.5" />
+        </g>
+      </g>
+      <!-- CAMERA RIG END -->
+
+      <!-- 4. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
       <g pointer-events="none">
         <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
         <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
         <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
+
         <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
         <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
         <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
