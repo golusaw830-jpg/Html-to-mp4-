@@ -3,23 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vikram Betaal Ep 4 - Scene 2</title>
+  <title>Episode 3 Reply - Scene 2 (5.146s)</title>
   <style>
-    :root { --dur: 6.912s; }
+    :root { --dur: 5.146s; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       width: 100%;
       height: 100%;
-      margin: 0;
-      padding: 0;
       overflow: hidden;
-      background-color: #050C0F;
+      background-color: #050814;
+      font-family: 'Noto Sans Devanagari', sans-serif;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -32,182 +27,98 @@
       overflow: hidden;
     }
 
-    svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    svg { width: 100%; height: 100%; display: block; }
 
-    /* One-time dramatic push-in camera motion: calc(var(--dur) + 1s) */
+    /* One-time smooth camera push-in: calc(var(--dur) + 1s) */
     @keyframes cameraPushIn {
-      0% {
-        transform: scale(1) translate(0px, 0px);
-      }
-      100% {
-        transform: scale(1.09) translate(0px, -22px);
-      }
+      0% { transform: scale(1) translate(0px, 0px); }
+      100% { transform: scale(1.06) translate(0px, -14px); }
     }
-
     .camera-rig {
-      transform-origin: 540px 960px;
+      transform-origin: 485px 860px;
       animation: cameraPushIn calc(var(--dur) + 1s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
     }
 
-    /* Sacred Amrit drop swelling and slowly creeping down */
-    @keyframes amritSwell {
-      0% {
-        transform: translateY(0px) scale(0.88);
-      }
-      65% {
-        transform: translateY(34px) scale(1.06);
-      }
-      100% {
-        transform: translateY(52px) scale(1.12);
-      }
+    /* Comment Card Slide-In */
+    @keyframes cardSlideIn {
+      0% { transform: translateY(-45px); opacity: 0; }
+      18%, 100% { transform: translateY(0); opacity: 1; }
     }
-
-    .amrit-drop-group {
-      transform-origin: 540px 675px;
-      animation: amritSwell calc(var(--dur) + 1s) ease-in-out forwards;
-    }
-
-    /* Divine golden aura pulse & rotating sun-yantra rings */
-    @keyframes auraPulse {
-      0%, 100% {
-        opacity: 0.72;
-        transform: scale(0.95);
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1.08);
-      }
-    }
-
-    .amrit-halo {
-      transform-origin: 540px 710px;
-      animation: auraPulse 2.2s ease-in-out infinite;
-    }
-
-    @keyframes sacredWheelSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .divine-mandala {
-      transform-origin: 540px 725px;
-      animation: sacredWheelSpin 24s linear infinite;
-    }
-
-    /* Flickering temple diyas & sacred incense smoke */
-    @keyframes flameFlicker {
-      0%, 100% { transform: scaleY(1) skewX(0deg); opacity: 0.92; }
-      50% { transform: scaleY(1.16) skewX(-4deg); opacity: 1; }
-    }
-
-    .diya-flame {
+    .comment-card {
       transform-box: fill-box;
-      transform-origin: bottom center;
-      animation: flameFlicker 0.9s ease-in-out infinite;
+      transform-origin: center;
+      animation: cardSlideIn calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    @keyframes smokeRise {
-      0% { transform: translateY(0px) translateX(0px); opacity: 0.25; }
-      50% { transform: translateY(-45px) translateX(14px); opacity: 0.55; }
-      100% { transform: translateY(-95px) translateX(-10px); opacity: 0.1; }
+    /* Red X Stamp slams onto the wrong answer */
+    @keyframes crossStamp {
+      0%, 42% { transform: scale(2.4) rotate(-18deg); opacity: 0; }
+      52%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .wrong-stamp {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: crossStamp calc(var(--dur) + 1s) cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
     }
 
-    .incense-smoke {
-      animation: smokeRise 4.2s ease-in-out infinite;
+    /* Flowing saffron angavastra */
+    @keyframes capeFlow {
+      0%, 100% { transform: skewX(0deg) scaleX(1); }
+      50% { transform: skewX(-6deg) scaleX(1.04); }
+    }
+    .saffron-cape {
+      transform-origin: 365px 1030px;
+      animation: capeFlow 2.2s ease-in-out infinite;
     }
 
-    /* Sacred Kund water ripples */
-    @keyframes rippleExpand {
-      0% {
-        transform: scale(0.85);
-        opacity: 0.88;
-      }
-      100% {
-        transform: scale(1.26);
-        opacity: 0.08;
-      }
+    /* Vikram speaking mouth (subtle vertical animation) */
+    @keyframes heroSpeak {
+      0%, 100% { transform: scaleY(0.25); }
+      50% { transform: scaleY(1.15); }
     }
-
-    .kund-ripple-1 {
-      transform-origin: 540px 1445px;
-      animation: rippleExpand 3.2s ease-out infinite;
+    .hero-mouth {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: heroSpeak 0.38s ease-in-out infinite;
     }
-
-    .kund-ripple-2 {
-      transform-origin: 540px 1445px;
-      animation: rippleExpand 3.2s ease-out infinite 1.6s;
-    }
-
-    /* Mystical forest fireflies & golden pollen */
-    @keyframes fireflyFloat {
-      0%, 100% {
-        transform: translate(0px, 0px);
-        opacity: 0.3;
-      }
-      50% {
-        transform: translate(24px, -36px);
-        opacity: 0.98;
-      }
-    }
-
-    .firefly-1 { animation: fireflyFloat 3.3s ease-in-out infinite; }
-    .firefly-2 { animation: fireflyFloat 4.1s ease-in-out infinite 0.8s; }
-    .firefly-3 { animation: fireflyFloat 2.9s ease-in-out infinite 1.5s; }
-    .firefly-4 { animation: fireflyFloat 3.7s ease-in-out infinite 2.0s; }
-    .firefly-5 { animation: fireflyFloat 4.4s ease-in-out infinite 0.5s; }
   </style>
 </head>
 <body>
   <div class="canvas-container">
     <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <!-- Rich Deep Jungle Twilight & Emerald Canopy Gradient -->
-        <linearGradient id="forestSkyGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#040B0E" />
-          <stop offset="32%" stop-color="#0D2C26" />
-          <stop offset="68%" stop-color="#184234" />
-          <stop offset="100%" stop-color="#071213" />
+        <!-- Rich Midnight Sky -->
+        <linearGradient id="nightSkyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#040712" />
+          <stop offset="45%" stop-color="#111936" />
+          <stop offset="100%" stop-color="#221E4A" />
         </linearGradient>
 
-        <!-- Divine Sun/Moon Light Shaft Gradient -->
-        <linearGradient id="divineRayGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#FFF3B0" stop-opacity="0.42" />
-          <stop offset="50%" stop-color="#FDE68A" stop-opacity="0.18" />
-          <stop offset="100%" stop-color="#06D6A0" stop-opacity="0" />
+        <!-- Vikram Skin & Royal Attire Gradients (EXACT REFERENCE MATCH) -->
+        <linearGradient id="vikramSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="60%" stop-color="#D98A4E" />
+          <stop offset="100%" stop-color="#A85D2A" />
         </linearGradient>
 
-        <!-- Golden Amrit Drop Gradient -->
-        <radialGradient id="amritOrbGrad" cx="38%" cy="35%" r="65%">
-          <stop offset="0%" stop-color="#FFFBEB" />
-          <stop offset="35%" stop-color="#FFD166" />
-          <stop offset="75%" stop-color="#F77F00" />
-          <stop offset="100%" stop-color="#9A3412" />
-        </radialGradient>
-
-        <radialGradient id="amritHaloGrad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#FFF3B0" stop-opacity="0.95" />
-          <stop offset="38%" stop-color="#FFB703" stop-opacity="0.48" />
-          <stop offset="72%" stop-color="#F77F00" stop-opacity="0.16" />
-          <stop offset="100%" stop-color="#F77F00" stop-opacity="0" />
-        </radialGradient>
-
-        <!-- Sacred Kund Stone & Emerald Water Gradients -->
-        <linearGradient id="stoneStepGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#6B5A46" />
-          <stop offset="50%" stop-color="#44372A" />
-          <stop offset="100%" stop-color="#221B14" />
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
         </linearGradient>
 
-        <radialGradient id="kundWaterGrad" cx="50%" cy="48%" r="55%">
-          <stop offset="0%" stop-color="#72EFDD" />
-          <stop offset="42%" stop-color="#009688" />
-          <stop offset="82%" stop-color="#0A4F4E" />
-          <stop offset="100%" stop-color="#052E32" />
-        </radialGradient>
+        <linearGradient id="saffronClothGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FF9F1C" />
+          <stop offset="55%" stop-color="#F77F00" />
+          <stop offset="100%" stop-color="#B84A00" />
+        </linearGradient>
+
+        <linearGradient id="swordBladeGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#94A3B8" />
+          <stop offset="45%" stop-color="#F8FAFC" />
+          <stop offset="55%" stop-color="#E0FBFC" />
+          <stop offset="100%" stop-color="#64748B" />
+        </linearGradient>
 
         <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#FFD166" />
@@ -216,169 +127,157 @@
         </linearGradient>
       </defs>
 
-      <!-- CAMERA RIG START -->
+      <!-- CAMERA RIG -->
       <g class="camera-rig">
-        <!-- 1. Dense Jungle Canopy Background -->
-        <rect x="-60" y="-60" width="1200" height="2040" fill="url(#forestSkyGrad)" />
+        <rect x="-60" y="-60" width="1200" height="2040" fill="url(#nightSkyGrad)" />
 
-        <!-- Far Jungle Mist & Giant Tree Trunks ("घने जंगल के बीचोंबीच") -->
-        <g fill="#071715" opacity="0.9">
-          <rect x="35" y="140" width="95" height="1260" />
-          <rect x="210" y="210" width="62" height="1180" />
-          <rect x="345" y="260" width="44" height="1100" />
-          <rect x="695" y="260" width="44" height="1100" />
-          <rect x="815" y="200" width="66" height="1190" />
-          <rect x="945" y="130" width="100" height="1270" />
+        <!-- Subtle Stars -->
+        <g fill="#FEF3C7" opacity="0.72">
+          <circle cx="150" cy="190" r="3" />
+          <circle cx="310" cy="150" r="2.5" />
+          <circle cx="770" cy="175" r="3.5" />
+          <circle cx="900" cy="280" r="2.5" />
+          <circle cx="140" cy="520" r="2" />
         </g>
 
-        <!-- Ancient Forest Shrine Archway & Stone Shivling/Idol Silhouette in Background -->
-        <g fill="#0C221D" stroke="#05100D" stroke-width="4">
-          <path d="M390,1320 L390,1040 Q540,940 690,1040 L690,1320 L655,1320 L655,1065 Q540,985 425,1065 L425,1320 Z" />
-          <!-- Carved Temple Bells Hanging from Arch -->
-          <path d="M465,1035 L465,1075 M615,1035 L615,1075" stroke="#D97706" stroke-width="4" />
-          <polygon points="455,1075 475,1075 480,1095 450,1095" fill="#FFD166" />
-          <polygon points="605,1075 625,1075 630,1095 600,1095" fill="#FFD166" />
-        </g>
+        <!-- VIEWER COMMENT CARD (Safe Zone: x=485, y=405) -->
+        <g transform="translate(485, 405)">
+          <g class="comment-card">
+            <rect x="-335" y="-135" width="670" height="270" rx="28" fill="#1A0C0A" stroke="#FFD166" stroke-width="5.5" />
+            <!-- Viewer Avatar -->
+            <circle cx="-262" cy="-58" r="34" fill="#06D6A0" stroke="#1A110B" stroke-width="4" />
+            <text x="-262" y="-46" text-anchor="middle" fill="#1A110B" font-size="30" font-weight="800">S</text>
+            <!-- Viewer Handle -->
+            <text x="-208" y="-49" fill="#72EFDD" font-size="28" font-weight="700">@shinchan_sigma1560</text>
+            <!-- Inner Reply Box -->
+            <rect x="-295" y="-2" width="590" height="106" rx="18" fill="#0F0706" stroke="#E09F3E" stroke-width="3.5" />
+            <text x="-258" y="62" fill="#FFFBEB" font-size="36" font-weight="800">1 — दिव्यदृष्टि ज्ञानी</text>
 
-        <!-- Celestial Light Shafts Piercing Through Jungle Canopy -->
-        <polygon points="360,0 720,0 910,1490 170,1490" fill="url(#divineRayGrad)" />
-        <polygon points="465,0 615,0 730,1470 350,1470" fill="url(#divineRayGrad)" />
-
-        <!-- 2. Ancient Sacred Kalpavriksha Banyan Overhanging Arch -->
-        <g>
-          <path d="M-40,0 L1120,0 L1120,470 C960,410 810,370 675,455 C605,500 570,565 540,605 C510,565 475,500 405,455 C270,370 120,410 -40,470 Z"
-            fill="#091914" stroke="#040C0A" stroke-width="7" stroke-linejoin="round" />
-          <!-- Lush Jungle Leaf Clusters along Canopy -->
-          <g fill="#12382B" stroke="#061611" stroke-width="3">
-            <ellipse cx="140" cy="420" rx="110" ry="52" />
-            <ellipse cx="320" cy="435" rx="95" ry="44" />
-            <ellipse cx="760" cy="435" rx="95" ry="44" />
-            <ellipse cx="940" cy="420" rx="110" ry="52" />
+            <!-- Red X Wrong Stamp (Separate outer/inner <g>) -->
+            <g transform="translate(228, 51)">
+              <g class="wrong-stamp">
+                <circle r="35" fill="#DC2626" stroke="#FFE66D" stroke-width="4" />
+                <path d="M-12,-12 L12,12 M12,-12 L-12,12" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" />
+              </g>
+            </g>
           </g>
-          <!-- Hanging Vines & Aerial Roots Framing Both Sides -->
-          <path d="M125,390 Q110,640 135,890 M180,410 Q200,670 170,930 M900,400 Q920,650 890,910 M955,380 Q935,630 960,860"
-            fill="none" stroke="#091914" stroke-width="11" stroke-linecap="round" />
-          <path d="M295,420 Q280,555 300,680 M785,420 Q800,555 780,680"
-            fill="none" stroke="#133127" stroke-width="7" stroke-linecap="round" />
-
-          <!-- Sacred Golden-Leafed Branch Tip at Center -->
-          <path d="M455,445 Q515,525 540,620 Q565,525 625,445"
-            fill="none" stroke="#3B2414" stroke-width="18" stroke-linecap="round" />
-          <ellipse cx="485" cy="525" rx="34" ry="14" transform="rotate(-32 485 525)"
-            fill="#E09F3E" stroke="#1A110B" stroke-width="3.5" />
-          <ellipse cx="595" cy="525" rx="34" ry="14" transform="rotate(32 595 525)"
-            fill="#E09F3E" stroke="#1A110B" stroke-width="3.5" />
-          <ellipse cx="512" cy="575" rx="26" ry="11" transform="rotate(-22 512 575)"
-            fill="#FFD166" stroke="#1A110B" stroke-width="3" />
-          <ellipse cx="568" cy="575" rx="26" ry="11" transform="rotate(22 568 575)"
-            fill="#FFD166" stroke="#1A110B" stroke-width="3" />
         </g>
 
-        <!-- 3. THE SINGLE GOLDEN AMRIT DROP + DIVINE MANDALA RAYS ("सिर्फ़ एक अमृत-बूँद टपकती थी") -->
-        <circle class="amrit-halo" cx="540" cy="725" r="240" fill="url(#amritHaloGrad)" />
-        <!-- Rotating Celestial Geometry Mandala behind Amrit Drop -->
-        <g class="divine-mandala" opacity="0.52">
-          <circle cx="540" cy="725" r="135" fill="none" stroke="#FFD166" stroke-width="2.5" stroke-dasharray="14 8" />
-          <polygon points="540,595 652,790 428,790" fill="none" stroke="#FFE66D" stroke-width="2" />
-          <polygon points="540,855 652,660 428,660" fill="none" stroke="#FFE66D" stroke-width="2" />
-        </g>
+        <!-- RAJA VIKRAMADITYA (EXACT REFERENCE MATCH, NO NAME PLAQUE, CENTERED AT x=485) -->
+        <g transform="translate(-85, 0)">
+          <!-- Flowing Saffron Angavastra -->
+          <path class="saffron-cape"
+            d="M445,1035 C335,1125 245,1320 205,1550 C275,1532 325,1558 375,1525 C395,1355 440,1190 495,1085 Z"
+            fill="url(#saffronClothGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path class="saffron-cape"
+            d="M216,1542 C275,1526 322,1550 372,1518"
+            fill="none" stroke="#FFD166" stroke-width="6" />
 
-        <g class="amrit-drop-group">
-          <path d="M535,615 Q540,645 533,675 L547,675 Q540,645 545,615 Z"
-            fill="#FFD166" opacity="0.92" />
-          <path d="M540,655 C566,698 584,724 584,752 C584,778 564,798 540,798 C516,798 496,778 496,752 C496,724 514,698 540,655 Z"
-            fill="url(#amritOrbGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
-          <ellipse cx="523" cy="738" rx="9" ry="20" transform="rotate(-16 523 738)"
-            fill="#FFFBEB" opacity="0.92" />
-          <circle cx="556" cy="768" r="5" fill="#FFF3B0" opacity="0.85" />
-        </g>
+          <!-- Muscular Torso -->
+          <path d="M412,1032 C465,988 675,988 728,1038 C735,1115 695,1255 660,1445 L480,1445 C445,1255 405,1115 412,1032 Z"
+            fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
 
-        <!-- 4. ANCIENT DIVINE STEPPED KUND (Sacred Forest Pool) -->
-        <g>
-          <path d="M-40,1310 Q540,1240 1120,1310 L1120,1960 L-40,1960 Z"
-            fill="#0C1F1A" stroke="#050E0B" stroke-width="6" />
+          <!-- Sculpted Pecs & Six-Pack Abs -->
+          <path d="M452,1130 Q522,1162 568,1122 M572,1122 Q618,1162 688,1130"
+            fill="none" stroke="#6E3512" stroke-width="5" stroke-linecap="round" />
+          <path d="M570,1125 L570,1360 M515,1215 Q545,1224 565,1215 M575,1215 Q595,1224 625,1215 M520,1275 Q548,1284 566,1275 M574,1275 Q592,1284 620,1275 M528,1335 Q550,1342 566,1335 M574,1335 Q590,1342 612,1335"
+            fill="none" stroke="#6E3512" stroke-width="3.8" stroke-linecap="round" />
 
-          <!-- Outer Carved Temple Stone Rim -->
-          <ellipse cx="540" cy="1445" rx="455" ry="158"
-            fill="url(#stoneStepGrad)" stroke="#1A110B" stroke-width="7" />
-          <ellipse cx="540" cy="1445" rx="402" ry="134"
-            fill="#2B2219" stroke="#1A110B" stroke-width="5" />
+          <!-- Sacred Thread (Janeu) -->
+          <path d="M475,1010 Q568,1215 655,1415" fill="none" stroke="#FFFBEB" stroke-width="6.5" stroke-linecap="round" />
+          <path d="M475,1010 Q568,1215 655,1415" fill="none" stroke="#1A110B" stroke-width="2" stroke-dasharray="12 6" />
 
-          <!-- Sacred Emerald-Turquoise Kund Water -->
-          <ellipse cx="540" cy="1448" rx="360" ry="114"
-            fill="url(#kundWaterGrad)" stroke="#052629" stroke-width="5" />
+          <!-- Royal Gold & Rudraksha Necklaces -->
+          <path d="M485,1012 Q570,1110 655,1015" fill="none" stroke="#78350F" stroke-width="9" stroke-linecap="round" />
+          <path d="M485,1012 Q570,1110 655,1015" fill="none" stroke="#FFD166" stroke-width="5.5" stroke-dasharray="10 8" stroke-linecap="round" />
+          <path d="M465,1018 Q570,1158 675,1022" fill="none" stroke="url(#goldCrownGrad)" stroke-width="11" stroke-linecap="round" />
+          <circle cx="570" cy="1096" r="15" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+          <circle cx="570" cy="1096" r="7.5" fill="#06D6A0" />
 
-          <!-- Golden Reflection of Amrit Drop on Water Surface -->
-          <ellipse cx="540" cy="1445" rx="125" ry="34"
-            fill="url(#amritHaloGrad)" opacity="0.9" />
+          <!-- Left Arm -->
+          <path d="M422,1036 C355,1062 325,1140 348,1208 C368,1245 412,1232 430,1185 L452,1108"
+            fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+          <rect x="358" y="1088" width="52" height="17" rx="6" transform="rotate(-24 384 1096)"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
 
-          <!-- Animated Sacred Water Ripples -->
-          <ellipse class="kund-ripple-1" cx="540" cy="1445" rx="145" ry="40"
-            fill="none" stroke="#A8F9FF" stroke-width="3.5" />
-          <ellipse class="kund-ripple-2" cx="540" cy="1445" rx="145" ry="40"
-            fill="none" stroke="#FFE66D" stroke-width="3" />
-
-          <!-- Carved Stone Temple Pillars (Deepstambh) with Flickering Oil Lamps & Incense Smoke -->
-          <g fill="url(#stoneStepGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round">
-            <!-- Left Pillar -->
-            <rect x="96" y="1180" width="46" height="220" rx="6" />
-            <polygon points="82,1180 156,1180 142,1152 96,1152" fill="#D97706" />
-            <!-- Right Pillar -->
-            <rect x="938" y="1180" width="46" height="220" rx="6" />
-            <polygon points="924,1180 998,1180 984,1152 938,1152" fill="#D97706" />
-          </g>
-          <!-- Flickering Diya Flames -->
-          <ellipse class="diya-flame" cx="119" cy="1136" rx="13" ry="24" fill="#FFD166" stroke="#F97316" stroke-width="3" />
-          <ellipse class="diya-flame" cx="961" cy="1136" rx="13" ry="24" fill="#FFD166" stroke="#F97316" stroke-width="3" />
-          <!-- Rising Sacred Incense Smoke -->
-          <path class="incense-smoke" d="M119,1105 Q105,1065 125,1025 Q142,990 120,955"
-            fill="none" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" opacity="0.4" />
-          <path class="incense-smoke" d="M961,1105 Q975,1065 955,1025 Q938,990 960,955"
-            fill="none" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" opacity="0.4" />
-
-          <!-- Sacred Lotus Flowers & Lily Pads Floating on Kund -->
+          <!-- Right Arm & Sword -->
           <g>
-            <ellipse cx="290" cy="1465" rx="36" ry="13" fill="#1B4332" stroke="#081C15" stroke-width="3" />
-            <path d="M270,1462 Q290,1430 310,1462 Z" fill="#FF758F" stroke="#1A110B" stroke-width="2.5" />
-            <path d="M278,1462 Q290,1422 302,1462 Z" fill="#FFB3C1" stroke="#1A110B" stroke-width="2" />
+            <polygon points="745,1335 900,820 924,805 918,840 775,1345"
+              fill="url(#swordBladeGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+            <line x1="760" y1="1340" x2="914" y2="822" stroke="#FFFFFF" stroke-width="3" />
+            <polygon points="912,812 918,790 924,812 946,818 924,824 918,846 912,824 890,818" fill="#FFFBEB" />
 
-            <ellipse cx="790" cy="1472" rx="38" ry="14" fill="#1B4332" stroke="#081C15" stroke-width="3" />
-            <path d="M768,1469 Q790,1436 812,1469 Z" fill="#FF758F" stroke="#1A110B" stroke-width="2.5" />
-            <path d="M778,1469 Q790,1428 802,1469 Z" fill="#FFB3C1" stroke="#1A110B" stroke-width="2" />
+            <rect x="715" y="1330" width="76" height="18" rx="6" transform="rotate(18 753 1339)"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+            <rect x="730" y="1345" width="24" height="58" rx="5" transform="rotate(18 742 1374)"
+              fill="#78350F" stroke="#1A110B" stroke-width="4" />
+            <circle cx="732" cy="1409" r="14" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
 
-            <ellipse cx="420" cy="1518" rx="30" ry="10" fill="#1B4332" stroke="#081C15" stroke-width="2.5" />
-            <path d="M404,1516 Q420,1490 436,1516 Z" fill="#FFB3C1" stroke="#1A110B" stroke-width="2" />
+            <path d="M715,1040 C778,1105 798,1230 770,1340 L720,1333 C728,1240 712,1160 678,1115 Z"
+              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+            <rect x="716" y="1142" width="56" height="17" rx="6" transform="rotate(16 744 1150)"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+            <rect x="724" y="1303" width="50" height="21" rx="5" transform="rotate(12 749 1313)"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
           </g>
 
-          <!-- Foreground Jungle Ferns & Glowing Forest Mushrooms -->
+          <!-- Royal Saffron Dhoti -->
+          <path d="M480,1440 L660,1440 L692,1880 L578,1880 L570,1625 L562,1880 L448,1880 Z"
+            fill="url(#saffronClothGrad)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+          <path d="M518,1470 L498,1870 M546,1470 L538,1870 M596,1470 L608,1870 M626,1470 L648,1870"
+            stroke="#9A3412" stroke-width="4" />
+          <rect x="474" y="1428" width="192" height="32" rx="8"
+            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+          <circle cx="570" cy="1444" r="16" fill="#E63946" stroke="#1A110B" stroke-width="4" />
+
+          <!-- VIKRAMADITYA'S HEAD (WITH ANIMATED SPEAKING MOUTH) -->
           <g>
-            <path d="M25,1920 Q135,1680 280,1920 Z" fill="#071612" />
-            <path d="M800,1920 Q945,1680 1055,1920 Z" fill="#071612" />
-            <!-- Bioluminescent Forest Mushrooms -->
-            <rect x="172" y="1675" width="10" height="24" fill="#E2E8F0" />
-            <path d="M156,1678 Q177,1652 198,1678 Z" fill="#34D399" stroke="#064E3B" stroke-width="2.5" />
-            <rect x="898" y="1668" width="10" height="26" fill="#E2E8F0" />
-            <path d="M882,1670 Q903,1644 924,1670 Z" fill="#34D399" stroke="#064E3B" stroke-width="2.5" />
-          </g>
-        </g>
+            <path d="M528,960 L612,960 L620,1028 L520,1028 Z" fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" />
+            <path d="M498,850 C470,900 470,975 498,1015 C516,990 520,940 520,900 Z" fill="#111827" stroke="#1A110B" stroke-width="5" />
+            <path d="M642,850 C670,900 670,975 642,1015 C624,990 620,940 620,900 Z" fill="#111827" stroke="#1A110B" stroke-width="5" />
 
-        <!-- 5. Floating Mystical Fireflies & Golden Pollen -->
-        <g fill="#FFD166">
-          <circle class="firefly-1" cx="255" cy="960" r="6" />
-          <circle class="firefly-2" cx="825" cy="870" r="6.5" />
-          <circle class="firefly-3" cx="350" cy="1180" r="5" />
-          <circle class="firefly-4" cx="740" cy="1140" r="5.5" />
-          <circle class="firefly-5" cx="540" cy="920" r="5" />
+            <path d="M504,825 L636,825 L630,922 C626,962 592,990 570,990 C548,990 514,962 510,922 Z"
+              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+
+            <circle cx="500" cy="915" r="13" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+            <circle cx="640" cy="915" r="13" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+
+            <path d="M565,832 L575,832 L572,872 L568,872 Z" fill="#E63946" />
+            <circle cx="570" cy="879" r="4" fill="#FFD166" />
+
+            <path d="M520,882 Q540,874 558,885" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round" />
+            <path d="M582,885 Q600,874 620,882" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round" />
+
+            <ellipse cx="539" cy="898" rx="13.5" ry="8" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="541" cy="898" r="5" fill="#111827" />
+            <ellipse cx="601" cy="898" rx="13.5" ry="8" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="603" cy="898" r="5" fill="#111827" />
+
+            <path d="M570,892 L564,928 L576,931" fill="none" stroke="#6E3512" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M534,948 Q555,936 570,944 Q585,936 606,948 Q590,956 570,949 Q550,956 534,948 Z" fill="#111827" />
+
+            <!-- Speaking Mouth (Vikram Lip-Sync) -->
+            <g transform="translate(570, 965)">
+              <ellipse class="hero-mouth" cx="0" cy="0" rx="16" ry="8" fill="#4A0418" stroke="#1A110B" stroke-width="2.5" />
+            </g>
+
+            <!-- Ornate Golden Mukut -->
+            <path d="M496,835 L508,765 L540,795 L570,730 L600,795 L632,765 L644,835 Z"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+            <rect x="494" y="822" width="152" height="20" rx="6" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+            <circle cx="570" cy="788" r="11" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+            <circle cx="526" cy="832" r="6" fill="#06D6A0" />
+            <circle cx="570" cy="832" r="7" fill="#E63946" />
+            <circle cx="614" cy="832" r="6" fill="#06D6A0" />
+          </g>
         </g>
       </g>
-      <!-- CAMERA RIG END -->
 
-      <!-- 6. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
       <g pointer-events="none">
         <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
         <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
         <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
-
         <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
         <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
         <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />

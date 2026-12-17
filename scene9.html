@@ -3,23 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vikram Betaal Ep 4 - Scene 9</title>
+  <title>Episode 3 Reply - Scene 9 (4.608s)</title>
   <style>
-    :root { --dur: 5.012s; }
+    :root { --dur: 4.608s; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       width: 100%;
       height: 100%;
-      margin: 0;
-      padding: 0;
       overflow: hidden;
-      background-color: #060D0F;
+      background-color: #050814;
       font-family: 'Noto Sans Devanagari', sans-serif;
       display: flex;
       align-items: center;
@@ -33,142 +27,102 @@
       overflow: hidden;
     }
 
-    svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    svg { width: 100%; height: 100%; display: block; }
 
-    /* One-time dramatic push-in camera motion: calc(var(--dur) + 1s) */
+    /* One-time smooth camera push-in: calc(var(--dur) + 1s) */
     @keyframes cameraPushIn {
-      0% {
-        transform: scale(1) translate(0px, 0px);
-      }
-      100% {
-        transform: scale(1.08) translate(10px, -20px);
-      }
+      0% { transform: scale(1) translate(0px, 0px); }
+      100% { transform: scale(1.06) translate(0px, -14px); }
     }
-
     .camera-rig {
-      transform-origin: 485px 960px;
+      transform-origin: 485px 860px;
       animation: cameraPushIn calc(var(--dur) + 1s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
     }
 
-    /* Aghori compassionate speaking mouth & beard movement */
-    @keyframes aghoriSpeak {
-      0%, 100% { transform: translateY(0px) scaleY(0.25); }
-      24% { transform: translateY(5px) scaleY(1.05); }
-      50% { transform: translateY(1px) scaleY(0.45); }
-      76% { transform: translateY(6px) scaleY(1.12); }
+    /* Typing reveal animation for "हाँ" */
+    @keyframes typingClipReveal {
+      0%, 10% { width: 0px; }
+      38%, 100% { width: 220px; }
+    }
+    .typing-clip-rect {
+      animation: typingClipReveal calc(var(--dur) + 1s) steps(10, end) forwards;
     }
 
-    .aghori-mouth {
+    /* Blinking cursor inside comment input */
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typing-cursor {
+      animation: cursorBlink 0.7s infinite;
+    }
+
+    /* Green Tick pops in right after typing completes */
+    @keyframes greenTickPop {
+      0%, 42% { transform: scale(0); opacity: 0; }
+      52% { transform: scale(1.22); opacity: 1; }
+      58%, 100% { transform: scale(1); opacity: 1; }
+    }
+    .green-tick-badge {
       transform-box: fill-box;
       transform-origin: center;
-      animation: aghoriSpeak 0.45s ease-in-out infinite;
+      animation: greenTickPop calc(var(--dur) + 1s) cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
     }
 
-    @keyframes beardMove {
-      0%, 100% { transform: translateY(0px); }
-      24% { transform: translateY(4px); }
-      50% { transform: translateY(1px); }
-      76% { transform: translateY(5px); }
+    /* Golden Pin drops onto top-right corner of Comment Box */
+    @keyframes goldenPinDrop {
+      0%, 46% { transform: translate(45px, -75px) rotate(28deg) scale(1.25); opacity: 0; }
+      56% { transform: translate(0, 4px) rotate(-6deg) scale(0.96); opacity: 1; }
+      62%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+    }
+    .golden-pin-actor {
+      transform-box: fill-box;
+      transform-origin: bottom left;
+      animation: goldenPinDrop calc(var(--dur) + 1s) cubic-bezier(0.22, 0.9, 0.36, 1) forwards;
     }
 
-    .aghori-beard {
-      animation: beardMove 0.45s ease-in-out infinite;
+    /* Vikram speaking mouth (subtle vertical animation) */
+    @keyframes heroSpeak {
+      0%, 100% { transform: scaleY(0.25); }
+      50% { transform: scaleY(1.15); }
     }
-
-    /* Aghori caring hand extending toward the injured fawn */
-    @keyframes handReach {
-      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
-      50% { transform: translate(12px, 6px) rotate(3deg); }
+    .hero-mouth {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: heroSpeak 0.38s ease-in-out infinite;
     }
-
-    .caring-arm-group {
-      transform-origin: 430px 950px;
-      animation: handReach 2.4s ease-in-out infinite;
-    }
-
-    /* Warm healing golden-emerald light radiating from Aghori's palm toward fawn */
-    @keyframes healingPulse {
-      0%, 100% { opacity: 0.55; transform: scale(0.94); }
-      50% { opacity: 0.95; transform: scale(1.08); }
-    }
-
-    .healing-aura {
-      transform-origin: 605px 1165px;
-      animation: healingPulse 2.1s ease-in-out infinite;
-    }
-
-    /* Fawn breathing gently (NO mouth movement on fawn) */
-    @keyframes fawnBreathe {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-
-    .fawn-patient {
-      animation: fawnBreathe 2.6s ease-in-out infinite;
-    }
-
-    /* Floating forest fireflies */
-    @keyframes fireflyFloat {
-      0%, 100% { transform: translate(0px, 0px); opacity: 0.35; }
-      50% { transform: translate(18px, -30px); opacity: 0.96; }
-    }
-
-    .firefly-1 { animation: fireflyFloat 3.2s ease-in-out infinite; }
-    .firefly-2 { animation: fireflyFloat 4.0s ease-in-out infinite 0.7s; }
-    .firefly-3 { animation: fireflyFloat 2.8s ease-in-out infinite 1.4s; }
   </style>
 </head>
 <body>
   <div class="canvas-container">
     <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <!-- Warm Compassionate Forest Twilight Backdrop -->
-        <linearGradient id="aghoriForestSky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#061012" />
-          <stop offset="38%" stop-color="#13382E" />
-          <stop offset="72%" stop-color="#224D3A" />
-          <stop offset="100%" stop-color="#091513" />
+        <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#040712" />
+          <stop offset="45%" stop-color="#121B3D" />
+          <stop offset="100%" stop-color="#221E4A" />
         </linearGradient>
 
-        <!-- Warm Golden-Teal Compassion Aura -->
-        <radialGradient id="compassionHaloGrad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#FFF3B0" stop-opacity="0.82" />
-          <stop offset="42%" stop-color="#72EFDD" stop-opacity="0.34" />
-          <stop offset="78%" stop-color="#F4A261" stop-opacity="0.14" />
-          <stop offset="100%" stop-color="#13382E" stop-opacity="0" />
-        </radialGradient>
+        <clipPath id="typingRevealClip">
+          <rect class="typing-clip-rect" x="-140" y="-42" width="0" height="84" />
+        </clipPath>
 
-        <!-- Aghori Skin & Crimson Cloth -->
-        <linearGradient id="aghoriSkin" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#ABA39D" />
-          <stop offset="55%" stop-color="#847C76" />
-          <stop offset="100%" stop-color="#4D4743" />
+        <!-- EXACT REFERENCE: Raja Vikramaditya Gradients -->
+        <linearGradient id="vikramSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="60%" stop-color="#D98A4E" />
+          <stop offset="100%" stop-color="#A85D2A" />
         </linearGradient>
-
-        <linearGradient id="aghoriCloth" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#8A1C1C" />
-          <stop offset="60%" stop-color="#4D0B0B" />
-          <stop offset="100%" stop-color="#210505" />
+        <linearGradient id="saffronClothGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FF9F1C" />
+          <stop offset="55%" stop-color="#F77F00" />
+          <stop offset="100%" stop-color="#B84A00" />
         </linearGradient>
-
-        <!-- Fawn Coat -->
-        <linearGradient id="fawnCoatGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#F4A261" />
-          <stop offset="55%" stop-color="#D9823B" />
-          <stop offset="100%" stop-color="#9C4E1A" />
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
         </linearGradient>
-
-        <!-- Name Plaque Gradient -->
-        <linearGradient id="nameTagGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#2B1410" />
-          <stop offset="50%" stop-color="#1A0C0A" />
-          <stop offset="100%" stop-color="#0F0706" />
-        </linearGradient>
-
         <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#FFD166" />
           <stop offset="50%" stop-color="#E09F3E" />
@@ -176,215 +130,111 @@
         </linearGradient>
       </defs>
 
-      <!-- CAMERA RIG START -->
+      <!-- CAMERA RIG -->
       <g class="camera-rig">
-        <!-- 1. Deep Forest Canopy & Trunks -->
-        <rect x="-60" y="-60" width="1200" height="2040" fill="url(#aghoriForestSky)" />
+        <rect x="-60" y="-60" width="1200" height="2040" fill="url(#bgSky)" />
 
-        <g fill="#081C17" opacity="0.92">
-          <path d="M-40,0 L1120,0 L1120,210 Q820,150 610,195 Q485,140 360,195 Q160,150 -40,210 Z" />
-          <rect x="18" y="120" width="76" height="1260" />
-          <rect x="986" y="120" width="76" height="1260" />
+        <!-- Subtle Stars -->
+        <g fill="#FEF3C7" opacity="0.72">
+          <circle cx="150" cy="180" r="3" />
+          <circle cx="310" cy="145" r="2.5" />
+          <circle cx="770" cy="175" r="3.5" />
+          <circle cx="900" cy="280" r="2.5" />
         </g>
 
-        <!-- Soft Golden Amrit Reflection in Upper Safe Zone (x=720, y=280) -->
-        <g transform="translate(720, 280)" opacity="0.88">
-          <circle cx="0" cy="0" r="115" fill="url(#compassionHaloGrad)" />
-          <path d="M0,-38 C15,-14 24,2 24,18 C24,32 13,42 0,42 C-13,42 -24,32 -24,18 C-24,2 -15,-14 0,-38 Z"
-            fill="#FFD166" stroke="#1A110B" stroke-width="3.5" />
-          <ellipse cx="-7" cy="11" rx="4.5" ry="9.5" transform="rotate(-15 -7 11)" fill="#FFFBEB" />
+        <!-- TOP CHALLENGE HEADER (Safe Zone x=485, y=245) -->
+        <g transform="translate(485, 245)">
+          <rect x="-325" y="-44" width="650" height="88" rx="44" fill="#2B1410" stroke="#FFD166" stroke-width="5" />
+          <text x="0" y="13" text-anchor="middle" fill="#FFE66D" font-size="33" font-weight="800">अगली पहेली के लिए तैयार हैं? 🔥</text>
         </g>
 
-        <!-- Mossy Forest Ground -->
-        <path d="M-40,1220 Q485,1150 1120,1220 L1120,1960 L-40,1960 Z"
-          fill="#11261C" stroke="#07120D" stroke-width="6" />
+        <!-- INTERACTIVE COMMENT BOX (Safe Zone x=485, y=500) -->
+        <g transform="translate(485, 500)">
+          <rect x="-315" y="-128" width="630" height="256" rx="32" fill="#180E22" stroke="#FFD166" stroke-width="5.5" />
+          <text x="0" y="-62" text-anchor="middle" fill="#72EFDD" font-size="30" font-weight="800">कमेंट बॉक्स में लिखें 👇</text>
 
-        <!-- Warm Compassion Halo Around Aghori & Fawn -->
-        <circle cx="485" cy="960" r="390" fill="url(#compassionHaloGrad)" opacity="0.58" />
+          <!-- Input Field -->
+          <rect x="-272" y="-26" width="544" height="114" rx="22" fill="#0B0612" stroke="#72EFDD" stroke-width="3.5" />
 
-        <!-- 2. AGHORI KNEELING ON LEFT (Centered at x=345, y: 375–1460 inside Shorts Safe Zone) -->
-        <g>
-          <!-- Ornate Name Plaque Above Aghori (y=375) -->
-          <g transform="translate(345, 375)">
-            <line x1="0" y1="30" x2="0" y2="62" stroke="#FFD166" stroke-width="3" stroke-dasharray="5 4" opacity="0.88" />
-            <rect x="-105" y="-30" width="210" height="58" rx="29" fill="url(#nameTagGrad)" stroke="#FFD166" stroke-width="4" />
-            <rect x="-98" y="-23" width="196" height="44" rx="22" fill="none" stroke="#E09F3E" stroke-width="1.5" opacity="0.7" />
-            <circle cx="-80" cy="0" r="5" fill="#E63946" />
-            <circle cx="80" cy="0" r="5" fill="#E63946" />
-            <text x="0" y="11" text-anchor="middle" fill="#FFE66D" font-size="34" font-weight="800" letter-spacing="1">अघोरी</text>
+          <!-- Typed Hindi Text "हाँ" -->
+          <g transform="translate(-40, 31)" clip-path="url(#typingRevealClip)">
+            <text x="-40" y="16" fill="#FFFBEB" font-size="52" font-weight="800">हाँ</text>
           </g>
+          <!-- Blinking Cursor -->
+          <rect class="typing-cursor" x="15" y="4" width="4" height="52" rx="2" fill="#72EFDD" />
 
-          <!-- Ground Shadow under Kneeling Aghori -->
-          <ellipse cx="345" cy="1465" rx="185" ry="34" fill="rgba(0,0,0,0.52)" />
-
-          <!-- Aghori Kneeling Legs & Crimson Dhoti -->
-          <path d="M210,1215 L455,1215 L495,1445 L185,1445 Z"
-            fill="url(#aghoriCloth)" stroke="#1A110B" stroke-width="6.5" stroke-linejoin="round" />
-          <path d="M245,1245 L235,1435 M345,1245 L355,1435 M425,1245 L455,1435"
-            stroke="#2B0606" stroke-width="4" />
-
-          <!-- Aghori Muscular Ash-Smeared Torso Leaning Compassionately Toward Fawn -->
-          <path d="M225,925 C295,880 415,880 475,930 L465,1220 L215,1220 Z"
-            fill="url(#aghoriSkin)" stroke="#1A110B" stroke-width="6.5" stroke-linejoin="round" />
-          <!-- Sacred Ash (Vibhuti) Stripes across Chest & Arms -->
-          <path d="M275,995 Q348,1022 422,995 M282,1020 Q348,1046 415,1020"
-            fill="none" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round" opacity="0.72" />
-
-          <!-- Heavy Rudraksha Malas -->
-          <path d="M275,905 Q350,1065 425,905"
-            fill="none" stroke="#5C2C06" stroke-width="13" stroke-dasharray="12 6" stroke-linecap="round" />
-          <path d="M258,918 Q350,1125 442,918"
-            fill="none" stroke="#78350F" stroke-width="11" stroke-dasharray="11 6" stroke-linecap="round" />
-
-          <!-- Left Arm Resting on Knee -->
-          <path d="M232,945 C185,1025 188,1135 235,1205"
-            fill="none" stroke="url(#aghoriSkin)" stroke-width="32" stroke-linecap="round" />
-          <path d="M232,945 C185,1025 188,1135 235,1205"
-            fill="none" stroke="#1A110B" stroke-width="5.5" stroke-linecap="round" />
-
-          <!-- Right Caring Arm Reaching Gently Toward Injured Fawn -->
-          <g class="caring-arm-group">
-            <path d="M448,945 C508,1015 552,1095 595,1152"
-              fill="none" stroke="url(#aghoriSkin)" stroke-width="32" stroke-linecap="round" />
-            <path d="M448,945 C508,1015 552,1095 595,1152"
-              fill="none" stroke="#1A110B" stroke-width="5.5" stroke-linecap="round" />
-            <!-- Rudraksha Wristband -->
-            <rect x="548" y="1105" width="44" height="16" rx="6" transform="rotate(42 570 1113)"
-              fill="#5C2C06" stroke="#1A110B" stroke-width="3.5" />
-            <!-- Gentle Blessing Hand -->
-            <ellipse cx="605" cy="1165" rx="26" ry="18" transform="rotate(24 605 1165)"
-              fill="url(#aghoriSkin)" stroke="#1A110B" stroke-width="4.5" />
-            <path d="M622,1156 L648,1164 M624,1166 L650,1176 M620,1175 L642,1186"
-              stroke="url(#aghoriSkin)" stroke-width="9" stroke-linecap="round" />
-            <!-- Healing Glow Aura around Palm -->
-            <circle class="healing-aura" cx="615" cy="1172" r="55" fill="url(#compassionHaloGrad)" />
-          </g>
-
-          <!-- AGHORI'S HEAD (Tilted Slightly Down Toward Fawn + Speaking Mouth Animation) -->
-          <g transform="rotate(8 350 760)">
-            <!-- Flowing Jata Locks -->
-            <path d="M268,690 C228,750 232,835 272,880 Z" fill="#292524" stroke="#1A110B" stroke-width="5" />
-            <path d="M432,690 C472,750 468,835 428,880 Z" fill="#292524" stroke="#1A110B" stroke-width="5" />
-            <!-- Topknot Jata -->
-            <circle cx="350" cy="560" r="46" fill="#292524" stroke="#1A110B" stroke-width="5.5" />
-            <path d="M275,668 C265,595 435,595 425,668 Z" fill="#292524" stroke="#1A110B" stroke-width="5.5" />
-
-            <!-- Face -->
-            <path d="M282,638 L418,638 L408,766 Q350,812 292,766 Z"
-              fill="url(#aghoriSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-
-            <!-- Crimson Tilak -->
-            <ellipse cx="350" cy="672" rx="10" ry="18" fill="#DC2626" stroke="#1A110B" stroke-width="2" />
-
-            <!-- Compassionate Eyebrows -->
-            <path d="M302,694 Q322,684 338,696" fill="none" stroke="#1A110B" stroke-width="7" stroke-linecap="round" />
-            <path d="M398,694 Q378,684 362,696" fill="none" stroke="#1A110B" stroke-width="7" stroke-linecap="round" />
-
-            <!-- Kind, Merciful Eyes Looking Down at Fawn -->
-            <ellipse cx="320" cy="712" rx="15" ry="9.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="3.5" />
-            <circle cx="323" cy="714" r="5.5" fill="#1A110B" />
-            <ellipse cx="380" cy="712" rx="15" ry="9.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="3.5" />
-            <circle cx="383" cy="714" r="5.5" fill="#1A110B" />
-
-            <!-- Nose -->
-            <path d="M350,706 L344,740 L356,743" fill="none" stroke="#4D4743" stroke-width="4.5" stroke-linecap="round" />
-
-            <!-- Thick Beard & Mustache Framing Animated Speaking Mouth -->
-            <g class="aghori-beard">
-              <path d="M292,756 Q350,862 408,756 L382,835 Q350,868 318,835 Z"
-                fill="#292524" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
-              <path d="M316,772 Q335,762 350,769 Q365,762 384,772"
-                fill="none" stroke="#44403C" stroke-width="6.5" stroke-linecap="round" />
+          <!-- Green Tick Badge (Separate outer/inner <g>!) -->
+          <g transform="translate(155, 31)">
+            <g class="green-tick-badge">
+              <circle r="30" fill="#059669" stroke="#A7F3D0" stroke-width="4" />
+              <path d="M-12,2 L-3,11 L13,-9" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
             </g>
+          </g>
 
-            <!-- Animated Speaking Mouth ("अमृत पीकर अमर होने से बड़ा धर्म है...") -->
-            <g transform="translate(350, 782)">
-              <ellipse class="aghori-mouth" cx="0" cy="0" rx="18" ry="10" fill="#4A0418" stroke="#1A110B" stroke-width="3.5" />
-              <path d="M-13,-2 Q0,2 13,-2" stroke="#F8FAFC" stroke-width="3" fill="none" />
+          <!-- Golden Pin at Top-Right Corner (Separate outer/inner <g>!) -->
+          <g transform="translate(278, -122)">
+            <g class="golden-pin-actor">
+              <circle r="34" fill="#2B1410" stroke="#FFD166" stroke-width="4" />
+              <rect x="-10" y="-14" width="20" height="8" rx="4" fill="#FFD166" />
+              <polygon points="-3,0 3,0 0,18" fill="#FFFBEB" />
             </g>
           </g>
         </g>
 
-        <!-- 3. INJURED FAWN ON RIGHT INSIDE SHORTS SAFE ZONE (x=725, y: 950–1455, NO mouth movement) -->
-        <g class="fawn-patient">
-          <!-- Ornate Name Plaque Above Fawn (x=725, y=950 — clear of right-side Shorts icons) -->
-          <g transform="translate(725, 950)">
-            <line x1="0" y1="28" x2="0" y2="62" stroke="#FFD166" stroke-width="3" stroke-dasharray="5 4" opacity="0.88" />
-            <rect x="-158" y="-28" width="316" height="54" rx="27" fill="url(#nameTagGrad)" stroke="#FFD166" stroke-width="4" />
-            <rect x="-152" y="-22" width="304" height="42" rx="21" fill="none" stroke="#E09F3E" stroke-width="1.5" opacity="0.7" />
-            <circle cx="-136" cy="0" r="4.5" fill="#E63946" />
-            <circle cx="136" cy="0" r="4.5" fill="#E63946" />
-            <text x="0" y="10" text-anchor="middle" fill="#FFE66D" font-size="28" font-weight="800" letter-spacing="0.6">घायल हिरण का बच्चा</text>
+        <!-- RAJA VIKRAMADITYA (EXACT REFERENCE FACE & TORSO FROM scene1_2.html, centered at x=485) -->
+        <g transform="translate(-85, 425)">
+          <path d="M445,1035 C335,1125 245,1320 205,1550 C275,1532 325,1558 375,1525 C395,1355 440,1190 495,1085 Z"
+            fill="url(#saffronClothGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path d="M412,1032 C465,988 675,988 728,1038 C735,1115 695,1255 660,1445 L480,1445 C445,1255 405,1115 412,1032 Z"
+            fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+          <path d="M475,1010 Q568,1215 655,1415" fill="none" stroke="#FFFBEB" stroke-width="6.5" stroke-linecap="round" />
+          <path d="M475,1010 Q568,1215 655,1415" fill="none" stroke="#1A110B" stroke-width="2" stroke-dasharray="12 6" />
+          <path d="M485,1012 Q570,1110 655,1015" fill="none" stroke="#78350F" stroke-width="9" stroke-linecap="round" />
+          <path d="M485,1012 Q570,1110 655,1015" fill="none" stroke="#FFD166" stroke-width="5.5" stroke-dasharray="10 8" stroke-linecap="round" />
+          <path d="M465,1018 Q570,1158 675,1022" fill="none" stroke="url(#goldCrownGrad)" stroke-width="11" stroke-linecap="round" />
+          <circle cx="570" cy="1096" r="15" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+          <circle cx="570" cy="1096" r="7.5" fill="#06D6A0" />
+
+          <!-- EXACT REFERENCE VIKRAMADITYA HEAD -->
+          <g>
+            <path d="M528,960 L612,960 L620,1028 L520,1028 Z" fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" />
+            <path d="M498,850 C470,900 470,975 498,1015 C516,990 520,940 520,900 Z" fill="#111827" stroke="#1A110B" stroke-width="5" />
+            <path d="M642,850 C670,900 670,975 642,1015 C624,990 620,940 620,900 Z" fill="#111827" stroke="#1A110B" stroke-width="5" />
+            <path d="M504,825 L636,825 L630,922 C626,962 592,990 570,990 C548,990 514,962 510,922 Z"
+              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+            <circle cx="500" cy="915" r="13" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+            <circle cx="640" cy="915" r="13" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+            <path d="M565,832 L575,832 L572,872 L568,872 Z" fill="#E63946" />
+            <circle cx="570" cy="879" r="4" fill="#FFD166" />
+            <path d="M520,882 Q540,874 558,885" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round" />
+            <path d="M582,885 Q600,874 620,882" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round" />
+            <ellipse cx="539" cy="898" rx="13.5" ry="8" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="541" cy="898" r="5" fill="#111827" />
+            <ellipse cx="601" cy="898" rx="13.5" ry="8" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="603" cy="898" r="5" fill="#111827" />
+            <path d="M570,892 L564,928 L576,931" fill="none" stroke="#6E3512" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M534,948 Q555,936 570,944 Q585,936 606,948 Q590,956 570,949 Q550,956 534,948 Z" fill="#111827" />
+            <!-- Speaking Mouth -->
+            <g transform="translate(570, 965)">
+              <ellipse class="hero-mouth" cx="0" cy="0" rx="16" ry="8" fill="#4A0418" stroke="#1A110B" stroke-width="2.5" />
+            </g>
+            <!-- Ornate Golden Mukut -->
+            <path d="M496,835 L508,765 L540,795 L570,730 L600,795 L632,765 L644,835 Z"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+            <rect x="494" y="822" width="152" height="20" rx="6" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+            <circle cx="570" cy="788" r="11" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+            <circle cx="526" cy="832" r="6" fill="#06D6A0" />
+            <circle cx="570" cy="832" r="7" fill="#E63946" />
+            <circle cx="614" cy="832" r="6" fill="#06D6A0" />
           </g>
-
-          <!-- Ground Shadow -->
-          <ellipse cx="735" cy="1445" rx="138" ry="28" fill="rgba(0,0,0,0.52)" />
-
-          <!-- Folded Injured Legs -->
-          <path d="M665,1392 L628,1432 L648,1442 L692,1404 Z"
-            fill="#B86B2B" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
-          <path d="M780,1396 L825,1436 L842,1420 L800,1382 Z"
-            fill="#B86B2B" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
-          <!-- Injury Mark -->
-          <path d="M654,1372 L666,1384 M664,1368 L652,1384"
-            stroke="#DC2626" stroke-width="4.5" stroke-linecap="round" />
-
-          <!-- Fawn's Spotted Body -->
-          <ellipse cx="735" cy="1352" rx="104" ry="60" transform="rotate(-6 735 1352)"
-            fill="url(#fawnCoatGrad)" stroke="#1A110B" stroke-width="6" />
-          <g fill="#FFF3D6" opacity="0.9">
-            <circle cx="695" cy="1335" r="8.5" />
-            <circle cx="728" cy="1328" r="9.5" />
-            <circle cx="764" cy="1338" r="8.5" />
-            <circle cx="712" cy="1358" r="7.5" />
-            <circle cx="748" cy="1364" r="7.5" />
-            <circle cx="784" cy="1352" r="7" />
-          </g>
-
-          <!-- Tail -->
-          <path d="M835,1334 Q858,1318 846,1346 Z"
-            fill="#FFF3D6" stroke="#1A110B" stroke-width="4" />
-
-          <!-- Neck & Head Looking Gratefully Upward at Aghori (Closed Mouth) -->
-          <path d="M685,1325 L650,1248 L608,1260 L645,1348 Z"
-            fill="url(#fawnCoatGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-
-          <!-- Ears -->
-          <ellipse cx="656" cy="1202" rx="13" ry="29" transform="rotate(25 656 1202)"
-            fill="url(#fawnCoatGrad)" stroke="#1A110B" stroke-width="4.5" />
-          <ellipse cx="602" cy="1208" rx="13" ry="29" transform="rotate(-24 602 1208)"
-            fill="url(#fawnCoatGrad)" stroke="#1A110B" stroke-width="4.5" />
-
-          <!-- Head -->
-          <ellipse cx="624" cy="1242" rx="44" ry="35" transform="rotate(-8 624 1242)"
-            fill="url(#fawnCoatGrad)" stroke="#1A110B" stroke-width="6" />
-          <ellipse cx="594" cy="1250" rx="21" ry="15"
-            fill="#FDE68A" stroke="#1A110B" stroke-width="4" />
-          <circle cx="580" cy="1246" r="6" fill="#1A110B" />
-          <!-- Closed Mouth Line -->
-          <path d="M584,1258 Q595,1254 606,1259" fill="none" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
-
-          <!-- Hopeful Doe Eye Looking at Aghori -->
-          <ellipse cx="624" cy="1234" rx="12" ry="10" fill="#FFFFFF" stroke="#1A110B" stroke-width="3.5" />
-          <circle cx="621" cy="1232" r="6" fill="#1A110B" />
-          <circle cx="619" cy="1230" r="2.2" fill="#FFFFFF" />
-        </g>
-
-        <!-- Floating Fireflies -->
-        <g fill="#FFD166">
-          <circle class="firefly-1" cx="220" cy="540" r="5.5" />
-          <circle class="firefly-2" cx="560" cy="680" r="6" />
-          <circle class="firefly-3" cx="760" cy="780" r="5" />
         </g>
       </g>
-      <!-- CAMERA RIG END -->
 
-      <!-- 4. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
       <g pointer-events="none">
         <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
         <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
         <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
-
         <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
         <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
         <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />

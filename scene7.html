@@ -3,23 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vikram Betaal Ep 4 - Scene 7</title>
+  <title>Episode 3 Reply - Scene 7 (5.854s)</title>
   <style>
-    :root { --dur: 4.700s; }
+    :root { --dur: 5.854s; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       width: 100%;
       height: 100%;
-      margin: 0;
-      padding: 0;
       overflow: hidden;
-      background-color: #080510;
+      background-color: #050814;
       font-family: 'Noto Sans Devanagari', sans-serif;
       display: flex;
       align-items: center;
@@ -33,122 +27,137 @@
       overflow: hidden;
     }
 
-    svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    svg { width: 100%; height: 100%; display: block; }
 
-    /* One-time dramatic push-in camera motion: calc(var(--dur) + 1s) */
+    /* One-time smooth camera push-in: calc(var(--dur) + 1s) */
     @keyframes cameraPushIn {
-      0% {
-        transform: scale(1) translate(0px, 0px);
-      }
-      100% {
-        transform: scale(1.08) translate(-12px, -22px);
-      }
+      0% { transform: scale(1) translate(0px, 0px); }
+      100% { transform: scale(1.07) translate(0px, -16px); }
     }
-
     .camera-rig {
       transform-origin: 485px 860px;
       animation: cameraPushIn calc(var(--dur) + 1s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
     }
 
-    /* Kapalik's intense speaking mouth & jaw animation */
-    @keyframes kapalikSpeak {
-      0%, 100% { transform: translateY(0px) scaleY(0.25); }
-      22% { transform: translateY(5px) scaleY(1.05); }
-      48% { transform: translateY(1px) scaleY(0.45); }
-      74% { transform: translateY(6px) scaleY(1.15); }
-    }
-
-    .kapalik-mouth {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: kapalikSpeak 0.44s ease-in-out infinite;
-    }
-
-    @keyframes beardMove {
-      0%, 100% { transform: translateY(0px); }
-      22% { transform: translateY(4px); }
-      48% { transform: translateY(1px); }
-      74% { transform: translateY(5px); }
-    }
-
-    .kapalik-beard {
-      animation: beardMove 0.44s ease-in-out infinite;
-    }
-
-    /* Staff & right hand assertive gesture */
-    @keyframes staffAssert {
-      0%, 100% { transform: rotate(0deg) translateY(0px); }
-      50% { transform: rotate(-2.5deg) translateY(-10px); }
-    }
-
-    .staff-arm-group {
-      transform-origin: 340px 1020px;
-      animation: staffAssert 2.2s ease-in-out infinite;
-    }
-
-    /* Rotating Siddhi Yantra aura behind Kapalik */
-    @keyframes siddhiSpin {
+    /* Spinning Divine Chakra Halo behind Winner */
+    @keyframes spinChakra {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-
-    .siddhi-yantra {
-      transform-origin: 485px 760px;
-      animation: siddhiSpin 20s linear infinite;
+    .winner-chakra {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinChakra 18s linear infinite;
     }
 
-    /* Sacred fire & ember sparks */
-    @keyframes sparkFloat {
-      0%, 100% { transform: translate(0px, 0px); opacity: 0.35; }
-      50% { transform: translate(16px, -32px); opacity: 0.96; }
+    /* Top Badge Pop */
+    @keyframes badgePop {
+      0% { transform: scale(0.72) translateY(-20px); opacity: 0; }
+      16%, 100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .top-reveal-badge {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: badgePop calc(var(--dur) + 1s) cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
     }
 
-    .spark-1 { animation: sparkFloat 2.8s ease-in-out infinite; }
-    .spark-2 { animation: sparkFloat 3.5s ease-in-out infinite 0.6s; }
-    .spark-3 { animation: sparkFloat 2.5s ease-in-out infinite 1.2s; }
+    /* Winner Card Grand Reveal */
+    @keyframes winnerCardReveal {
+      0%, 10% { transform: scale(0.65) translateY(30px); opacity: 0; }
+      24%, 100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .winner-card-wrap {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: winnerCardReveal calc(var(--dur) + 1s) cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .winner-float {
+      animation: floatSoft 2.6s ease-in-out infinite;
+    }
+
+    /* Green Checkmark Stamp Pop */
+    @keyframes checkPop {
+      0%, 28% { transform: scale(0) rotate(-18deg); opacity: 0; }
+      40%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .check-badge {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: checkPop calc(var(--dur) + 1s) cubic-bezier(0.22, 1.3, 0.36, 1) forwards;
+    }
+
+    /* Sparkling Golden Stars */
+    @keyframes sparkleTwinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    .sparkle-1 { transform-box: fill-box; transform-origin: center; animation: sparkleTwinkle 1.6s ease-in-out infinite; }
+    .sparkle-2 { transform-box: fill-box; transform-origin: center; animation: sparkleTwinkle 1.6s ease-in-out infinite 0.5s; }
+    .sparkle-3 { transform-box: fill-box; transform-origin: center; animation: sparkleTwinkle 1.6s ease-in-out infinite 1.0s; }
+
+    /* Vikram speaking mouth (subtle vertical animation) */
+    @keyframes heroSpeak {
+      0%, 100% { transform: scaleY(0.25); }
+      50% { transform: scaleY(1.15); }
+    }
+    .hero-mouth {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: heroSpeak 0.38s ease-in-out infinite;
+    }
   </style>
 </head>
 <body>
   <div class="canvas-container">
     <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <!-- Intense Crimson-Violet Tantric Tapasya Backdrop -->
-        <linearGradient id="kapalikBgSky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#090512" />
-          <stop offset="38%" stop-color="#2B102F" />
-          <stop offset="72%" stop-color="#541726" />
-          <stop offset="100%" stop-color="#120914" />
+        <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#040712" />
+          <stop offset="38%" stop-color="#15193B" />
+          <stop offset="70%" stop-color="#3B0764" />
+          <stop offset="100%" stop-color="#070B14" />
         </linearGradient>
 
-        <radialGradient id="siddhiAuraGrad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#FFD166" stop-opacity="0.72" />
-          <stop offset="42%" stop-color="#F77F00" stop-opacity="0.32" />
-          <stop offset="78%" stop-color="#9D4EDD" stop-opacity="0.14" />
-          <stop offset="100%" stop-color="#2B102F" stop-opacity="0" />
+        <radialGradient id="winnerGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.95" />
+          <stop offset="38%" stop-color="#FFD166" stop-opacity="0.55" />
+          <stop offset="72%" stop-color="#D97706" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#15193B" stop-opacity="0" />
         </radialGradient>
 
-        <!-- Kapalik Skin & Robe -->
-        <linearGradient id="kapalikSkin" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#BA9270" />
-          <stop offset="60%" stop-color="#8F684A" />
-          <stop offset="100%" stop-color="#593D28" />
+        <linearGradient id="suitorSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="65%" stop-color="#D4844A" />
+          <stop offset="100%" stop-color="#9E5625" />
         </linearGradient>
 
-        <linearGradient id="kapalikRobe" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#6A0F28" />
-          <stop offset="55%" stop-color="#3D0719" />
-          <stop offset="100%" stop-color="#1A030B" />
+        <linearGradient id="dhanurdharCrimsonGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#F59E0B" />
+          <stop offset="48%" stop-color="#D62828" />
+          <stop offset="100%" stop-color="#7F1D1D" />
         </linearGradient>
 
-        <!-- Name Plaque Gradient -->
-        <linearGradient id="nameTagGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#2B1410" />
-          <stop offset="50%" stop-color="#1A0C0A" />
-          <stop offset="100%" stop-color="#0F0706" />
+        <linearGradient id="vikramSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="60%" stop-color="#D98A4E" />
+          <stop offset="100%" stop-color="#A85D2A" />
+        </linearGradient>
+
+        <linearGradient id="saffronClothGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FF9F1C" />
+          <stop offset="55%" stop-color="#F77F00" />
+          <stop offset="100%" stop-color="#B84A00" />
+        </linearGradient>
+
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
         </linearGradient>
 
         <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
@@ -156,165 +165,161 @@
           <stop offset="50%" stop-color="#E09F3E" />
           <stop offset="100%" stop-color="#9E5A08" />
         </linearGradient>
+
+        <clipPath id="archerPortraitClip">
+          <circle cx="0" cy="0" r="108" />
+        </clipPath>
       </defs>
 
-      <!-- CAMERA RIG START -->
+      <!-- CAMERA RIG -->
       <g class="camera-rig">
-        <!-- 1. Tantric Twilight Sky & Forest Silhouettes -->
-        <rect x="-60" y="-60" width="1200" height="2040" fill="url(#kapalikBgSky)" />
+        <rect x="-60" y="-60" width="1200" height="2040" fill="url(#bgSky)" />
 
-        <g fill="#120718" opacity="0.9">
-          <path d="M-40,0 L1120,0 L1120,210 Q840,155 620,200 Q485,140 350,200 Q160,155 -40,210 Z" />
-          <rect x="18" y="130" width="78" height="1250" />
-          <rect x="984" y="130" width="78" height="1250" />
+        <!-- Subtle Stars -->
+        <g fill="#FEF3C7" opacity="0.78">
+          <circle cx="150" cy="180" r="3" />
+          <circle cx="310" cy="145" r="2.5" />
+          <circle cx="770" cy="175" r="3.5" />
+          <circle cx="900" cy="280" r="2.5" />
         </g>
 
-        <!-- Golden Amrit Drop Reflection Beam in Top Safe Zone -->
-        <g transform="translate(740, 290)">
-          <circle cx="0" cy="0" r="130" fill="url(#siddhiAuraGrad)" />
-          <path d="M0,-44 C17,-16 28,2 28,20 C28,36 15,48 0,48 C-15,48 -28,36 -28,20 C-28,2 -17,-16 0,-44 Z"
-            fill="#FFD166" stroke="#1A110B" stroke-width="4" />
-          <ellipse cx="-8" cy="12" rx="5" ry="11" transform="rotate(-15 -8 12)" fill="#FFFBEB" />
+        <!-- TOP REVEAL BADGE (Safe Zone x=485, y=245) -->
+        <g transform="translate(485, 245)">
+          <g class="top-reveal-badge">
+            <rect x="-325" y="-48" width="650" height="96" rx="48" fill="#064E3B" stroke="#FFD166" stroke-width="5.5" />
+            <text x="0" y="13" text-anchor="middle" fill="#FFE66D" font-size="35" font-weight="800">सही जवाब! ✅ विकल्प ३</text>
+          </g>
         </g>
 
-        <!-- Glowing Siddhi Yantra Mandala Behind Kapalik (Inside Shorts Safe Zone) -->
-        <circle cx="485" cy="760" r="340" fill="url(#siddhiAuraGrad)" />
-        <g class="siddhi-yantra" opacity="0.58">
-          <circle cx="485" cy="760" r="225" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="16 10" />
-          <circle cx="485" cy="760" r="185" fill="none" stroke="#FF9F1C" stroke-width="2" />
-          <polygon points="485,545 670,868 300,868" fill="none" stroke="#FFD166" stroke-width="3" />
-          <polygon points="485,975 670,652 300,652" fill="none" stroke="#FF9F1C" stroke-width="3" />
+        <!-- SPINNING DIVINE CHAKRA & GOLDEN AURA (Center x=485, y=625) -->
+        <g transform="translate(485, 625)">
+          <circle r="285" fill="url(#winnerGlow)" />
+          <g class="winner-chakra" opacity="0.82">
+            <circle r="225" fill="none" stroke="#FFD166" stroke-width="4.5" stroke-dasharray="22 12" />
+            <circle r="192" fill="none" stroke="#FEF08A" stroke-width="2.5" stroke-dasharray="10 8" />
+            <polygon points="0,-212 45,-45 212,0 45,45 0,212 -45,45 -212,0 -45,-45"
+              fill="none" stroke="#FFD166" stroke-width="2.5" opacity="0.65" />
+          </g>
         </g>
 
-        <!-- 2. KAPALIK MEDIUM CLOSE-UP (Centered at x=485 so right side clears Shorts UI) -->
-        <g>
-          <!-- Ornate Name Plaque Above Kapalik (y=365, well clear of top UI) -->
-          <g transform="translate(485, 365)">
-            <line x1="0" y1="30" x2="0" y2="62" stroke="#FFD166" stroke-width="3" stroke-dasharray="5 4" opacity="0.88" />
-            <rect x="-112" y="-30" width="224" height="58" rx="29" fill="url(#nameTagGrad)" stroke="#FFD166" stroke-width="4" />
-            <rect x="-105" y="-23" width="210" height="44" rx="22" fill="none" stroke="#E09F3E" stroke-width="1.5" opacity="0.7" />
-            <circle cx="-86" cy="0" r="5" fill="#E63946" />
-            <circle cx="86" cy="0" r="5" fill="#E63946" />
-            <text x="0" y="11" text-anchor="middle" fill="#FFE66D" font-size="34" font-weight="800" letter-spacing="1">कपालिक</text>
-          </g>
+        <!-- WINNER CARD: ACHOOK DHANURDHAR (EXACT REFERENCE FACE) -->
+        <g transform="translate(485, 625)">
+          <g class="winner-card-wrap">
+            <g class="winner-float">
+              <!-- Royal Card Frame -->
+              <rect x="-255" y="-235" width="510" height="470" rx="34" fill="#450A0A" stroke="url(#borderGold)" stroke-width="7" />
+              <rect x="-239" y="-219" width="478" height="438" rx="26" fill="none" stroke="#FEF08A" stroke-width="2.5" stroke-dasharray="14 8" />
 
-          <!-- Kapalik's Tantric Staff & Left Hand Gripping Firmly -->
-          <g class="staff-arm-group">
-            <line x1="255" y1="530" x2="235" y2="1520" stroke="#4A2C18" stroke-width="18" stroke-linecap="round" />
-            <!-- Skull & Amber Siddhi Orb on Top of Staff -->
-            <circle cx="256" cy="505" r="34" fill="#E2E8F0" stroke="#1A110B" stroke-width="5" />
-            <circle cx="246" cy="498" r="5.5" fill="#1A110B" />
-            <circle cx="266" cy="498" r="5.5" fill="#1A110B" />
-            <path d="M248,518 L264,518" stroke="#1A110B" stroke-width="4" />
-            <circle cx="256" cy="452" r="22" fill="#FF9F1C" stroke="#1A110B" stroke-width="4.5" />
-            <circle cx="256" cy="452" r="38" fill="url(#siddhiAuraGrad)" />
+              <!-- Winner Crown on Top of Portrait -->
+              <g transform="translate(0, -172)">
+                <path d="M-46,24 L-54,-24 L-20,-2 L0,-38 L20,-2 L54,-24 L46,24 Z"
+                  fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4.5" stroke-linejoin="round" />
+                <circle cx="0" cy="-6" r="6" fill="#06D6A0" stroke="#1A110B" stroke-width="2" />
+              </g>
 
-            <!-- Left Arm Gripping Staff -->
-            <path d="M350,965 C295,935 258,885 248,825"
-              fill="none" stroke="url(#kapalikSkin)" stroke-width="34" stroke-linecap="round" />
-            <path d="M350,965 C295,935 258,885 248,825"
-              fill="none" stroke="#1A110B" stroke-width="6" stroke-linecap="round" />
-            <!-- Fist gripping staff -->
-            <ellipse cx="248" cy="818" rx="24" ry="20" fill="url(#kapalikSkin)" stroke="#1A110B" stroke-width="5" />
-          </g>
+              <!-- Archer Portrait Circle -->
+              <g transform="translate(0, -18)">
+                <circle r="114" fill="#7F1D1D" stroke="url(#borderGold)" stroke-width="6" />
+                <g clip-path="url(#archerPortraitClip)">
+                  <g transform="scale(0.95) translate(-330, -915)">
+                    <path d="M225,1030 C275,1000 375,1000 425,1030 L415,1315 L235,1315 Z"
+                      fill="url(#dhanurdharCrimsonGrad)" stroke="#1A110B" stroke-width="6" />
+                    <rect x="302" y="960" width="48" height="56" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5" />
+                    <path d="M274,845 L386,845 L382,932 C378,968 350,986 330,986 C310,986 282,968 278,932 Z"
+                      fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+                    <path d="M270,880 C266,820 394,820 390,880 C368,852 292,852 270,880 Z"
+                      fill="#111827" stroke="#1A110B" stroke-width="5" />
+                    <rect x="272" y="866" width="116" height="14" rx="5" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="3.5" />
+                    <circle cx="330" cy="873" r="8" fill="#D62828" stroke="#1A110B" stroke-width="2.5" />
+                    <path d="M292,898 Q310,890 324,900" fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round" />
+                    <path d="M336,900 Q350,890 368,898" fill="none" stroke="#111827" stroke-width="5.5" stroke-linecap="round" />
+                    <ellipse cx="308" cy="914" rx="11.5" ry="6.8" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+                    <circle cx="313" cy="914" r="4.4" fill="#111827" />
+                    <ellipse cx="354" cy="914" rx="11.5" ry="6.8" fill="#FFFFFF" stroke="#1A110B" stroke-width="2.5" />
+                    <circle cx="359" cy="914" r="4.4" fill="#111827" />
+                    <path d="M330,910 L326,936 L335,938" fill="none" stroke="#8C4A19" stroke-width="4" stroke-linecap="round" />
+                    <path d="M314,958 Q330,967 346,958" fill="none" stroke="#1A110B" stroke-width="4" stroke-linecap="round" />
+                  </g>
+                </g>
+              </g>
 
-          <!-- Kapalik's Broad Robed Shoulders & Torso -->
-          <path d="M325,945 C405,895 565,895 645,945 L685,1540 L285,1540 Z"
-            fill="url(#kapalikRobe)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+              <!-- Hindi Name Plaque -->
+              <rect x="-185" y="106" width="370" height="62" rx="31" fill="#2B1410" stroke="#FFD166" stroke-width="4.5" />
+              <text x="0" y="148" text-anchor="middle" fill="#FFE66D" font-size="34" font-weight="800">अचूक धनुर्धर</text>
+              <text x="0" y="202" text-anchor="middle" fill="#A7F3D0" font-size="26" font-weight="800">असली विजेता एवं हकदार</text>
 
-          <!-- Heavy Rudraksha & Bone/Gold Tantric Mala -->
-          <path d="M385,925 Q485,1115 585,925"
-            fill="none" stroke="#78350F" stroke-width="14" stroke-dasharray="14 7" stroke-linecap="round" />
-          <path d="M365,935 Q485,1175 605,935"
-            fill="none" stroke="#E09F3E" stroke-width="8" stroke-linecap="round" />
-          <circle cx="485" cy="1055" r="20" fill="#FFD166" stroke="#1A110B" stroke-width="4.5" />
-          <circle cx="485" cy="1055" r="9" fill="#E63946" />
-
-          <!-- Kapalik's Right Arm Raised in Assertive Claiming Mudra (Inside x=760 safe zone) -->
-          <g>
-            <path d="M635,960 C705,925 745,860 735,785"
-              fill="none" stroke="url(#kapalikSkin)" stroke-width="34" stroke-linecap="round" />
-            <path d="M635,960 C705,925 745,860 735,785"
-              fill="none" stroke="#1A110B" stroke-width="6" stroke-linecap="round" />
-            <!-- Rudraksha Wristlet -->
-            <rect x="708" y="810" width="44" height="16" rx="6" transform="rotate(-12 730 818)"
-              fill="#78350F" stroke="#1A110B" stroke-width="3.5" />
-            <!-- Open Palm Reaching Upward Toward Amrit -->
-            <path d="M715,785 L710,735 M727,782 L727,725 M739,783 L745,730 M750,788 L760,745"
-              stroke="url(#kapalikSkin)" stroke-width="11" stroke-linecap="round" />
-            <ellipse cx="733" cy="784" rx="22" ry="18" fill="url(#kapalikSkin)" stroke="#1A110B" stroke-width="4.5" />
-          </g>
-
-          <!-- KAPALIK'S HEAD (Detailed Portrait + Speaking Mouth Animation) -->
-          <g>
-            <!-- Neck -->
-            <path d="M442,845 L528,845 L536,932 L434,932 Z"
-              fill="url(#kapalikSkin)" stroke="#1A110B" stroke-width="6" />
-
-            <!-- Wild Jata Hair & Topknot Bun -->
-            <circle cx="485" cy="535" r="52" fill="#18121E" stroke="#1A110B" stroke-width="6" />
-            <path d="M470,488 Q485,472 500,488" fill="none" stroke="#FFD166" stroke-width="5" />
-            <path d="M398,645 C375,710 380,805 415,855 L425,730 Z"
-              fill="#18121E" stroke="#1A110B" stroke-width="5" />
-            <path d="M572,645 C595,710 590,805 555,855 L545,730 Z"
-              fill="#18121E" stroke="#1A110B" stroke-width="5" />
-            <path d="M402,650 C390,565 580,565 568,650 Z"
-              fill="#18121E" stroke="#1A110B" stroke-width="6" />
-
-            <!-- Face & Strong Cheekbones -->
-            <path d="M410,618 L560,618 L550,762 Q485,815 420,762 Z"
-              fill="url(#kapalikSkin)" stroke="#1A110B" stroke-width="6.5" stroke-linejoin="round" />
-
-            <!-- Sacred White Vibhuti Tripundra & Crimson Tilak -->
-            <path d="M438,644 Q485,652 532,644 M442,658 Q485,666 528,658 M446,672 Q485,680 524,672"
-              fill="none" stroke="#F8FAFC" stroke-width="5.5" stroke-linecap="round" />
-            <circle cx="485" cy="686" r="8" fill="#E63946" stroke="#1A110B" stroke-width="2.5" />
-
-            <!-- Fierce Determined Eyebrows -->
-            <path d="M430,702 Q455,692 474,708" fill="none" stroke="#18121E" stroke-width="8" stroke-linecap="round" />
-            <path d="M540,702 Q515,692 496,708" fill="none" stroke="#18121E" stroke-width="8" stroke-linecap="round" />
-
-            <!-- Intense Eyes Gazing Upward at Amrit -->
-            <ellipse cx="452" cy="722" rx="17" ry="10.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="3.5" />
-            <circle cx="454" cy="719" r="6" fill="#1A110B" />
-            <ellipse cx="518" cy="722" rx="17" ry="10.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="3.5" />
-            <circle cx="520" cy="719" r="6" fill="#1A110B" />
-
-            <!-- Sharp Nose -->
-            <path d="M485,716 L478,754 L492,757" fill="none" stroke="#593D28" stroke-width="5" stroke-linecap="round" />
-
-            <!-- Thick Beard & Mustache Framing Animated Speaking Mouth -->
-            <g class="kapalik-beard">
-              <path d="M420,752 Q485,875 550,752 L522,845 Q485,882 448,845 Z"
-                fill="#18121E" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
-              <!-- Mustache -->
-              <path d="M446,772 Q468,760 485,768 Q502,760 524,772"
-                fill="none" stroke="#2D2436" stroke-width="7" stroke-linecap="round" />
-            </g>
-
-            <!-- Animated Speaking Mouth ("मैंने वर्षों की कठोर साधना की है...") -->
-            <g transform="translate(485, 782)">
-              <ellipse class="kapalik-mouth" cx="0" cy="0" rx="20" ry="11" fill="#4A0418" stroke="#1A110B" stroke-width="3.5" />
-              <path d="M-15,-2 Q0,2 15,-2" stroke="#F8FAFC" stroke-width="3" fill="none" />
+              <!-- Green Checkmark Stamp at Top-Right Corner -->
+              <g transform="translate(225, -205)">
+                <g class="check-badge">
+                  <circle r="44" fill="#059669" stroke="#A7F3D0" stroke-width="5" />
+                  <path d="M-16,2 L-4,14 L18,-12" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+                </g>
+              </g>
             </g>
           </g>
         </g>
 
-        <!-- Foreground Sacred Smoke & Golden Tapasya Sparks (Well within Safe Zone) -->
-        <g fill="#FFD166">
-          <circle class="spark-1" cx="310" cy="620" r="6" />
-          <circle class="spark-2" cx="680" cy="580" r="6.5" />
-          <circle class="spark-3" cx="485" cy="480" r="5.5" />
+        <!-- Sparkles around Winner Card -->
+        <g fill="#FFFBEB">
+          <polygon class="sparkle-1" points="165,455 172,475 192,482 172,489 165,509 158,489 138,482 158,475" />
+          <polygon class="sparkle-2" points="805,495 811,512 828,518 811,524 805,541 799,524 782,518 799,512" fill="#FFD166" />
+          <polygon class="sparkle-3" points="195,820 201,835 216,841 201,847 195,862 189,847 174,841 189,835" fill="#72EFDD" />
+        </g>
+
+        <!-- RAJA VIKRAMADITYA (EXACT REFERENCE FACE & TORSO FROM scene1_2.html, centered at x=485) -->
+        <g transform="translate(-85, 425)">
+          <path d="M445,1035 C335,1125 245,1320 205,1550 C275,1532 325,1558 375,1525 C395,1355 440,1190 495,1085 Z"
+            fill="url(#saffronClothGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+          <path d="M412,1032 C465,988 675,988 728,1038 C735,1115 695,1255 660,1445 L480,1445 C445,1255 405,1115 412,1032 Z"
+            fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+          <path d="M475,1010 Q568,1215 655,1415" fill="none" stroke="#FFFBEB" stroke-width="6.5" stroke-linecap="round" />
+          <path d="M475,1010 Q568,1215 655,1415" fill="none" stroke="#1A110B" stroke-width="2" stroke-dasharray="12 6" />
+          <path d="M485,1012 Q570,1110 655,1015" fill="none" stroke="#78350F" stroke-width="9" stroke-linecap="round" />
+          <path d="M485,1012 Q570,1110 655,1015" fill="none" stroke="#FFD166" stroke-width="5.5" stroke-dasharray="10 8" stroke-linecap="round" />
+          <path d="M465,1018 Q570,1158 675,1022" fill="none" stroke="url(#goldCrownGrad)" stroke-width="11" stroke-linecap="round" />
+          <circle cx="570" cy="1096" r="15" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+          <circle cx="570" cy="1096" r="7.5" fill="#06D6A0" />
+
+          <!-- EXACT REFERENCE VIKRAMADITYA HEAD -->
+          <g>
+            <path d="M528,960 L612,960 L620,1028 L520,1028 Z" fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" />
+            <path d="M498,850 C470,900 470,975 498,1015 C516,990 520,940 520,900 Z" fill="#111827" stroke="#1A110B" stroke-width="5" />
+            <path d="M642,850 C670,900 670,975 642,1015 C624,990 620,940 620,900 Z" fill="#111827" stroke="#1A110B" stroke-width="5" />
+            <path d="M504,825 L636,825 L630,922 C626,962 592,990 570,990 C548,990 514,962 510,922 Z"
+              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+            <circle cx="500" cy="915" r="13" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+            <circle cx="640" cy="915" r="13" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+            <path d="M565,832 L575,832 L572,872 L568,872 Z" fill="#E63946" />
+            <circle cx="570" cy="879" r="4" fill="#FFD166" />
+            <path d="M520,882 Q540,874 558,885" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round" />
+            <path d="M582,885 Q600,874 620,882" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round" />
+            <ellipse cx="539" cy="898" rx="13.5" ry="8" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="541" cy="898" r="5" fill="#111827" />
+            <ellipse cx="601" cy="898" rx="13.5" ry="8" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="603" cy="898" r="5" fill="#111827" />
+            <path d="M570,892 L564,928 L576,931" fill="none" stroke="#6E3512" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M534,948 Q555,936 570,944 Q585,936 606,948 Q590,956 570,949 Q550,956 534,948 Z" fill="#111827" />
+            <!-- Speaking Mouth -->
+            <g transform="translate(570, 965)">
+              <ellipse class="hero-mouth" cx="0" cy="0" rx="16" ry="8" fill="#4A0418" stroke="#1A110B" stroke-width="2.5" />
+            </g>
+            <!-- Ornate Golden Mukut -->
+            <path d="M496,835 L508,765 L540,795 L570,730 L600,795 L632,765 L644,835 Z"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+            <rect x="494" y="822" width="152" height="20" rx="6" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+            <circle cx="570" cy="788" r="11" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+            <circle cx="526" cy="832" r="6" fill="#06D6A0" />
+            <circle cx="570" cy="832" r="7" fill="#E63946" />
+            <circle cx="614" cy="832" r="6" fill="#06D6A0" />
+          </g>
         </g>
       </g>
-      <!-- CAMERA RIG END -->
 
-      <!-- 3. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
       <g pointer-events="none">
         <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
         <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
         <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
-
         <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
         <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
         <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />

@@ -3,23 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vikram Betaal Ep 4 - Scene 5</title>
+  <title>Episode 3 Reply - Scene 5 (5.587s)</title>
   <style>
-    :root { --dur: 6.544s; }
+    :root { --dur: 5.587s; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       width: 100%;
       height: 100%;
-      margin: 0;
-      padding: 0;
       overflow: hidden;
-      background-color: #060D0F;
+      background-color: #050814;
       font-family: 'Noto Sans Devanagari', sans-serif;
       display: flex;
       align-items: center;
@@ -33,141 +27,131 @@
       overflow: hidden;
     }
 
-    svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    svg { width: 100%; height: 100%; display: block; }
 
-    /* One-time emotional push-in camera motion: calc(var(--dur) + 1s) */
+    /* One-time smooth camera push-in: calc(var(--dur) + 1s) */
     @keyframes cameraPushIn {
-      0% {
-        transform: scale(1) translate(0px, 0px);
-      }
-      100% {
-        transform: scale(1.08) translate(0px, -22px);
-      }
+      0% { transform: scale(1) translate(0px, 0px); }
+      100% { transform: scale(1.06) translate(0px, -16px); }
     }
-
     .camera-rig {
-      transform-origin: 540px 1080px;
+      transform-origin: 485px 860px;
       animation: cameraPushIn calc(var(--dur) + 1s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
     }
 
-    /* Hurt fawn trembling gently in pain (NO mouth movement) */
-    @keyframes fawnTremble {
-      0%, 100% {
-        transform: translateY(0px) rotate(0deg);
-      }
-      50% {
-        transform: translateY(-5px) rotate(-0.8deg);
-      }
+    /* Top Title Banner Pop */
+    @keyframes bannerPop {
+      0% { transform: scale(0.8) translateY(-18px); opacity: 0; }
+      18%, 100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .title-banner {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bannerPop calc(var(--dur) + 1s) cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
     }
 
-    .fawn-group {
-      transform-origin: 350px 1340px;
-      animation: fawnTremble 2.2s ease-in-out infinite;
+    /* Dharma Scale tilts down on the right (Dharma/Justice heavier) & Gyani side rises up (lighter) */
+    @keyframes scaleBeamTilt {
+      0%, 18% { transform: rotate(0deg); }
+      45%, 100% { transform: rotate(11deg); }
+    }
+    .scale-beam {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: scaleBeamTilt calc(var(--dur) + 1s) cubic-bezier(0.22, 1.1, 0.36, 1) forwards;
     }
 
-    /* Anxious mother deer leaning forward & breathing worriedly (NO mouth movement) */
-    @keyframes motherWorry {
-      0%, 100% {
-        transform: translateX(0px) translateY(0px);
-      }
-      50% {
-        transform: translateX(-16px) translateY(-6px);
-      }
+    /* Counter-rotate left pan so Gyani stays upright while rising */
+    @keyframes leftPanCounter {
+      0%, 18% { transform: rotate(0deg); }
+      45%, 100% { transform: rotate(-11deg); }
+    }
+    .left-pan-inner {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: leftPanCounter calc(var(--dur) + 1s) cubic-bezier(0.22, 1.1, 0.36, 1) forwards;
     }
 
-    .mother-group {
-      transform-origin: 750px 1180px;
-      animation: motherWorry 2.6s ease-in-out infinite;
+    /* Counter-rotate right pan so Dharma Emblem stays upright while going down */
+    @keyframes rightPanCounter {
+      0%, 18% { transform: rotate(0deg); }
+      45%, 100% { transform: rotate(-11deg); }
+    }
+    .right-pan-inner {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: rightPanCounter calc(var(--dur) + 1s) cubic-bezier(0.22, 1.1, 0.36, 1) forwards;
     }
 
-    /* Emotional golden-cyan bond energy ripples between fawn and mother deer */
-    @keyframes bondWave {
-      0% {
-        stroke-dashoffset: 120;
-        opacity: 0.35;
-      }
-      50% {
-        opacity: 0.95;
-      }
-      100% {
-        stroke-dashoffset: 0;
-        opacity: 0.35;
-      }
+    /* Red Rejection Overlay fades in over Gyani */
+    @keyframes rejectFade {
+      0%, 42% { opacity: 0; transform: scale(0.7); }
+      56%, 100% { opacity: 1; transform: scale(1); }
+    }
+    .reject-cross {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: rejectFade calc(var(--dur) + 1s) cubic-bezier(0.22, 1.2, 0.36, 1) forwards;
     }
 
-    .emotional-bond {
-      stroke-dasharray: 16 14;
-      animation: bondWave 2.8s linear infinite;
+    /* Subtle Third Eye pulse on Gyani */
+    @keyframes thirdEyePulse {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; filter: drop-shadow(0 0 8px #00F5D4); }
     }
+    .divine-third-eye { animation: thirdEyePulse 1.8s ease-in-out infinite; }
 
-    /* Drifting twilight mist and fireflies */
-    @keyframes mistDrift {
-      0% { transform: translateX(-35px); opacity: 0.38; }
-      100% { transform: translateX(35px); opacity: 0.65; }
+    /* Vikram speaking mouth (subtle vertical animation) */
+    @keyframes heroSpeak {
+      0%, 100% { transform: scaleY(0.25); }
+      50% { transform: scaleY(1.15); }
     }
-
-    .mist-layer {
-      animation: mistDrift 5s ease-in-out infinite alternate;
+    .hero-mouth {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: heroSpeak 0.38s ease-in-out infinite;
     }
-
-    @keyframes fireflyFloat {
-      0%, 100% { transform: translate(0px, 0px); opacity: 0.3; }
-      50% { transform: translate(20px, -30px); opacity: 0.95; }
-    }
-
-    .firefly-1 { animation: fireflyFloat 3.3s ease-in-out infinite; }
-    .firefly-2 { animation: fireflyFloat 4.1s ease-in-out infinite 0.7s; }
-    .firefly-3 { animation: fireflyFloat 2.9s ease-in-out infinite 1.4s; }
-    .firefly-4 { animation: fireflyFloat 3.7s ease-in-out infinite 2.0s; }
   </style>
 </head>
 <body>
   <div class="canvas-container">
     <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <!-- Emotional Twilight Forest Gradient -->
-        <linearGradient id="emotionalForestSky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#060E12" />
-          <stop offset="38%" stop-color="#14362E" />
-          <stop offset="72%" stop-color="#244B38" />
-          <stop offset="100%" stop-color="#091513" />
+        <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#040712" />
+          <stop offset="40%" stop-color="#111936" />
+          <stop offset="72%" stop-color="#221E4A" />
+          <stop offset="100%" stop-color="#070B14" />
         </linearGradient>
 
-        <!-- Soft Warm Twilight Sun/Moon Rim Light -->
-        <radialGradient id="twilightHaloGrad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#FFF3B0" stop-opacity="0.65" />
-          <stop offset="45%" stop-color="#F4A261" stop-opacity="0.25" />
-          <stop offset="100%" stop-color="#14362E" stop-opacity="0" />
-        </radialGradient>
-
-        <linearGradient id="moonRayGrad" x1="0.5" y1="0" x2="0.5" y2="1">
-          <stop offset="0%" stop-color="#FFF3B0" stop-opacity="0.32" />
-          <stop offset="60%" stop-color="#F4A261" stop-opacity="0.12" />
-          <stop offset="100%" stop-color="#06D6A0" stop-opacity="0" />
+        <!-- EXACT REFERENCE: Divyadrishti Gyani Gradients -->
+        <linearGradient id="suitorSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="65%" stop-color="#D4844A" />
+          <stop offset="100%" stop-color="#9E5625" />
+        </linearGradient>
+        <linearGradient id="gyaniBlueGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#60A5FA" />
+          <stop offset="52%" stop-color="#1D4ED8" />
+          <stop offset="100%" stop-color="#172554" />
         </linearGradient>
 
-        <!-- Fawn & Old Mother Deer Coat Gradients -->
-        <linearGradient id="fawnCoatGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#F4A261" />
-          <stop offset="55%" stop-color="#D9823B" />
-          <stop offset="100%" stop-color="#9C4E1A" />
+        <!-- EXACT REFERENCE: Raja Vikramaditya Gradients -->
+        <linearGradient id="vikramSkin" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E59A5E" />
+          <stop offset="60%" stop-color="#D98A4E" />
+          <stop offset="100%" stop-color="#A85D2A" />
+        </linearGradient>
+        <linearGradient id="saffronClothGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FF9F1C" />
+          <stop offset="55%" stop-color="#F77F00" />
+          <stop offset="100%" stop-color="#B84A00" />
         </linearGradient>
 
-        <linearGradient id="oldDeerCoatGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#C98A54" />
-          <stop offset="55%" stop-color="#9C6334" />
-          <stop offset="100%" stop-color="#6B3E1B" />
-        </linearGradient>
-
-        <!-- Name Plaque Gradient -->
-        <linearGradient id="nameTagGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#2B1410" />
-          <stop offset="50%" stop-color="#1A0C0A" />
-          <stop offset="100%" stop-color="#0F0706" />
+        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFF099" />
+          <stop offset="45%" stop-color="#FFD166" />
+          <stop offset="100%" stop-color="#D97706" />
         </linearGradient>
 
         <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
@@ -175,214 +159,198 @@
           <stop offset="50%" stop-color="#E09F3E" />
           <stop offset="100%" stop-color="#9E5A08" />
         </linearGradient>
+
+        <clipPath id="gyaniClip">
+          <circle cx="0" cy="0" r="68" />
+        </clipPath>
       </defs>
 
-      <!-- CAMERA RIG START -->
+      <!-- CAMERA RIG -->
       <g class="camera-rig">
-        <!-- 1. Deep Twilight Forest Backdrop -->
-        <rect x="-60" y="-60" width="1200" height="2040" fill="url(#emotionalForestSky)" />
+        <rect x="-60" y="-60" width="1200" height="2040" fill="url(#bgSky)" />
 
-        <!-- Far Forest Tree Trunks & Overhanging Canopy -->
-        <g fill="#081C17" opacity="0.92">
-          <path d="M-40,0 L1120,0 L1120,310 Q840,240 660,295 Q540,220 420,295 Q240,240 -40,310 Z" />
-          <rect x="25" y="140" width="105" height="1200" />
-          <rect x="210" y="210" width="60" height="1100" />
-          <rect x="815" y="210" width="60" height="1100" />
-          <rect x="950" y="140" width="105" height="1200" />
+        <!-- Subtle Stars -->
+        <g fill="#FEF3C7" opacity="0.72">
+          <circle cx="150" cy="180" r="3" />
+          <circle cx="310" cy="145" r="2.5" />
+          <circle cx="770" cy="175" r="3.5" />
+          <circle cx="900" cy="280" r="2.5" />
         </g>
 
-        <!-- Warm Twilight Rim Light & Soft Beam -->
-        <circle cx="540" cy="760" r="440" fill="url(#twilightHaloGrad)" />
-        <polygon points="280,0 800,0 980,1520 100,1520" fill="url(#moonRayGrad)" />
-
-        <!-- Mossy Forest Ground -->
-        <path d="M-40,1210 Q540,1135 1120,1210 L1120,1960 L-40,1960 Z"
-          fill="#12271D" stroke="#07120D" stroke-width="6" />
-        <!-- Moss & Grass Tufts -->
-        <g fill="#1B4332">
-          <path d="M140,1360 Q155,1315 170,1360 Q185,1320 200,1360 Z" />
-          <path d="M510,1410 Q525,1365 540,1410 Q555,1370 570,1410 Z" />
-          <path d="M880,1380 Q895,1335 910,1380 Q925,1340 940,1380 Z" />
-        </g>
-
-        <!-- Emotional Golden-Teal Gaze Line Connecting Mother & Hurt Fawn -->
-        <path class="emotional-bond"
-          d="M475,1235 Q565,1155 645,1065"
-          fill="none" stroke="#FFE66D" stroke-width="4.5" stroke-linecap="round" />
-        <path class="emotional-bond"
-          d="M485,1255 Q575,1180 655,1095"
-          fill="none" stroke="#72EFDD" stroke-width="3" stroke-linecap="round" />
-
-        <!-- 2. INJURED FAWN ON LEFT LOOKING TOWARD ITS MOTHER ("वह मासूम बच्चा दर्द से कराहते हुए अपनी माँ को पुकार रहा था") -->
-        <g class="fawn-group">
-          <!-- Ornate Name Plaque Above Fawn -->
-          <g transform="translate(345, 975)">
-            <line x1="0" y1="30" x2="0" y2="66" stroke="#FFD166" stroke-width="3" stroke-dasharray="5 4" opacity="0.88" />
-            <rect x="-175" y="-30" width="350" height="58" rx="29" fill="url(#nameTagGrad)" stroke="#FFD166" stroke-width="4" />
-            <rect x="-168" y="-23" width="336" height="44" rx="22" fill="none" stroke="#E09F3E" stroke-width="1.5" opacity="0.7" />
-            <circle cx="-150" cy="0" r="5" fill="#E63946" />
-            <circle cx="150" cy="0" r="5" fill="#E63946" />
-            <text x="0" y="11" text-anchor="middle" fill="#FFE66D" font-size="31" font-weight="800" letter-spacing="0.8">घायल हिरण का बच्चा</text>
+        <!-- TOP BANNER (Safe Zone x=485, y=245) -->
+        <g transform="translate(485, 245)">
+          <g class="title-banner">
+            <rect x="-325" y="-44" width="650" height="88" rx="44" fill="#2B1410" stroke="#FFD166" stroke-width="5" />
+            <text x="0" y="13" text-anchor="middle" fill="#FFE66D" font-size="34" font-weight="800">धर्म और न्याय का तराज़ू ⚖️</text>
           </g>
+        </g>
 
-          <!-- Ground Shadow -->
-          <ellipse cx="345" cy="1445" rx="155" ry="32" fill="rgba(0,0,0,0.52)" />
+        <!-- GOLDEN SCALE OF DHARMA (Center Pivot at x=485, y=460) -->
+        <g transform="translate(485, 460)">
+          <!-- Center Pillar -->
+          <rect x="-14" y="0" width="28" height="440" rx="8" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+          <path d="M-95,440 L95,440 L75,395 L-75,395 Z" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
 
-          <!-- Folded / Injured Legs on Moss -->
-          <path d="M265,1390 L225,1432 L248,1442 L295,1404 Z"
-            fill="#B86B2B" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
-          <path d="M395,1395 L445,1436 L464,1420 L418,1380 Z"
-            fill="#B86B2B" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
-          <path d="M415,1358 L468,1385 L455,1408 L398,1380 Z"
-            fill="url(#fawnCoatGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
-          <!-- Injury Mark on Leg & Flank -->
-          <path d="M438,1375 L450,1388 M448,1370 L436,1388"
-            stroke="#DC2626" stroke-width="4.5" stroke-linecap="round" />
+          <!-- Pivot Ornament -->
+          <circle cx="0" cy="0" r="24" fill="#DC2626" stroke="#FFD166" stroke-width="5" />
 
-          <!-- Fawn's Spotted Body -->
-          <ellipse cx="345" cy="1348" rx="115" ry="66" transform="rotate(6 345 1348)"
-            fill="url(#fawnCoatGrad)" stroke="#1A110B" stroke-width="6" />
-          <g fill="#FFF3D6" opacity="0.9">
-            <circle cx="295" cy="1330" r="9.5" />
-            <circle cx="332" cy="1322" r="10.5" />
-            <circle cx="372" cy="1334" r="9.5" />
-            <circle cx="315" cy="1355" r="8.5" />
-            <circle cx="355" cy="1362" r="8.5" />
-            <circle cx="395" cy="1348" r="7.5" />
+          <!-- Tilting Beam -->
+          <g class="scale-beam">
+            <rect x="-255" y="-12" width="510" height="24" rx="12" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+            <circle cx="-245" cy="0" r="14" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+            <circle cx="245" cy="0" r="14" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+
+            <!-- LEFT PAN: Divyadrishti Gyani (Lighter -> Rises Up) -->
+            <g transform="translate(-245, 0)">
+              <g class="left-pan-inner">
+                <!-- Chains -->
+                <line x1="0" y1="0" x2="-78" y2="165" stroke="#FFD166" stroke-width="4" stroke-dasharray="10 6" />
+                <line x1="0" y1="0" x2="78" y2="165" stroke="#FFD166" stroke-width="4" stroke-dasharray="10 6" />
+                <!-- Golden Pan Dish -->
+                <path d="M-92,165 Q0,210 92,165 Z" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+
+                <!-- Gyani Medallion on Left Pan -->
+                <g transform="translate(0, 95)">
+                  <circle r="72" fill="#0F2557" stroke="#60A5FA" stroke-width="5" />
+                  <g clip-path="url(#gyaniClip)">
+                    <g transform="scale(0.85) translate(-540, -985)">
+                      <!-- Torso & Angavastra -->
+                      <path d="M432,1095 C475,1065 605,1065 648,1095 L638,1330 L442,1330 Z"
+                        fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+                      <path d="M432,1095 C475,1084 548,1188 625,1330 L442,1330 Z"
+                        fill="url(#gyaniBlueGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+                      <!-- Head -->
+                      <rect x="516" y="1032" width="48" height="58" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5" />
+                      <path d="M484,905 L596,905 L592,1002 C588,1042 560,1062 540,1062 C520,1062 492,1042 488,1002 Z"
+                        fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
+                      <path d="M480,942 C476,880 604,880 604,942 C578,912 502,912 480,942 Z"
+                        fill="#111827" stroke="#1A110B" stroke-width="5" />
+                      <circle cx="496" cy="888" r="22" fill="#111827" stroke="#1A110B" stroke-width="5" />
+                      <g class="divine-third-eye">
+                        <path d="M522,924 Q540,910 558,924 Q540,938 522,924 Z" fill="#00F5D4" stroke="#FFD166" stroke-width="3" />
+                        <circle cx="540" cy="924" r="5.5" fill="#0F2557" />
+                      </g>
+                      <path d="M500,956 Q518,948 534,958" fill="none" stroke="#111827" stroke-width="5" stroke-linecap="round" />
+                      <path d="M546,958 Q562,948 580,956" fill="none" stroke="#111827" stroke-width="5" stroke-linecap="round" />
+                      <path d="M504,974 Q518,982 532,974" fill="none" stroke="#1A110B" stroke-width="4" stroke-linecap="round" />
+                      <path d="M548,974 Q562,982 576,974" fill="none" stroke="#1A110B" stroke-width="4" stroke-linecap="round" />
+                      <path d="M540,972 L536,1000 L545,1002" fill="none" stroke="#8C4A19" stroke-width="4" stroke-linecap="round" />
+                      <path d="M524,1022 Q540,1032 556,1022" fill="none" stroke="#1A110B" stroke-width="4" stroke-linecap="round" />
+                    </g>
+                  </g>
+
+                  <!-- Red X Rejection Stamp -->
+                  <g class="reject-cross">
+                    <circle r="72" fill="#991B1B" opacity="0.45" />
+                    <path d="M-28,-28 L28,28 M28,-28 L-28,28" stroke="#FCA5A5" stroke-width="11" stroke-linecap="round" />
+                  </g>
+                </g>
+
+                <!-- Hindi Name Tag -->
+                <rect x="-112" y="198" width="224" height="44" rx="22" fill="#0F2557" stroke="#60A5FA" stroke-width="3.5" />
+                <text x="0" y="228" text-anchor="middle" fill="#FFFBEB" font-size="22" font-weight="800">दिव्यदृष्टि ज्ञानी</text>
+              </g>
+            </g>
+
+            <!-- RIGHT PAN: Dharma & Justice (Heavier -> Goes Down) -->
+            <g transform="translate(245, 0)">
+              <g class="right-pan-inner">
+                <!-- Chains -->
+                <line x1="0" y1="0" x2="-78" y2="165" stroke="#FFD166" stroke-width="4" stroke-dasharray="10 6" />
+                <line x1="0" y1="0" x2="78" y2="165" stroke="#FFD166" stroke-width="4" stroke-dasharray="10 6" />
+                <!-- Golden Pan Dish -->
+                <path d="M-92,165 Q0,210 92,165 Z" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
+
+                <!-- Glowing Dharma Emblem on Right Pan -->
+                <g transform="translate(0, 96)">
+                  <circle r="68" fill="#064E3B" stroke="#FFD166" stroke-width="5" />
+                  <polygon points="0,-46 14,-14 46,0 14,14 0,46 -14,14 -46,0 -14,-14" fill="#FFD166" stroke="#1A110B" stroke-width="3" />
+                  <circle r="14" fill="#06D6A0" stroke="#1A110B" stroke-width="3" />
+                </g>
+
+                <!-- Label -->
+                <rect x="-105" y="198" width="210" height="44" rx="22" fill="#064E3B" stroke="#34D399" stroke-width="3.5" />
+                <text x="0" y="228" text-anchor="middle" fill="#A7F3D0" font-size="23" font-weight="800">धर्म और न्याय</text>
+              </g>
+            </g>
           </g>
-          <path d="M312,1340 L330,1356 M328,1338 L310,1354"
-            stroke="#DC2626" stroke-width="4.5" stroke-linecap="round" />
-
-          <!-- Tail -->
-          <path d="M235,1328 Q210,1310 222,1342 Z"
-            fill="#FFF3D6" stroke="#1A110B" stroke-width="4" />
-
-          <!-- Neck & Head Turned Upward Toward Mother Deer (NO mouth movement) -->
-          <path d="M402,1322 L442,1242 L488,1255 L448,1346 Z"
-            fill="url(#fawnCoatGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-
-          <!-- Ears -->
-          <ellipse cx="438" cy="1192" rx="14" ry="32" transform="rotate(-26 438 1192)"
-            fill="url(#fawnCoatGrad)" stroke="#1A110B" stroke-width="4.5" />
-          <ellipse cx="498" cy="1198" rx="14" ry="32" transform="rotate(24 498 1198)"
-            fill="url(#fawnCoatGrad)" stroke="#1A110B" stroke-width="4.5" />
-
-          <!-- Head -->
-          <ellipse cx="472" cy="1235" rx="48" ry="38" transform="rotate(-8 472 1235)"
-            fill="url(#fawnCoatGrad)" stroke="#1A110B" stroke-width="6" />
-          <ellipse cx="505" cy="1244" rx="23" ry="17"
-            fill="#FDE68A" stroke="#1A110B" stroke-width="4" />
-          <circle cx="520" cy="1240" r="6.5" fill="#1A110B" />
-          <!-- Closed Expressive Mouth Line -->
-          <path d="M492,1252 Q505,1248 516,1253" fill="none" stroke="#1A110B" stroke-width="3" stroke-linecap="round" />
-
-          <!-- Teary Doe Eye Gazing at Mother -->
-          <ellipse cx="474" cy="1225" rx="13" ry="11" fill="#FFFFFF" stroke="#1A110B" stroke-width="3.5" />
-          <circle cx="477" cy="1223" r="6.5" fill="#1A110B" />
-          <circle cx="479" cy="1221" r="2.3" fill="#FFFFFF" />
-          <path d="M467,1238 Q462,1252 467,1259 Q472,1252 467,1238 Z"
-            fill="#72EFDD" stroke="#0E7490" stroke-width="2" />
         </g>
 
-        <!-- 3. ANXIOUS OLD MOTHER DEER ON RIGHT ("और पास ही उसकी बूढ़ी माँ भी व्याकुल खड़ी थी") -->
-        <g class="mother-group">
-          <!-- Ornate Name Plaque Above Mother Deer -->
-          <g transform="translate(755, 765)">
-            <line x1="0" y1="30" x2="0" y2="68" stroke="#FFD166" stroke-width="3" stroke-dasharray="5 4" opacity="0.88" />
-            <rect x="-126" y="-30" width="252" height="58" rx="29" fill="url(#nameTagGrad)" stroke="#FFD166" stroke-width="4" />
-            <rect x="-119" y="-23" width="238" height="44" rx="22" fill="none" stroke="#E09F3E" stroke-width="1.5" opacity="0.7" />
-            <circle cx="-102" cy="0" r="5" fill="#E63946" />
-            <circle cx="102" cy="0" r="5" fill="#E63946" />
-            <text x="0" y="11" text-anchor="middle" fill="#FFE66D" font-size="33" font-weight="800" letter-spacing="1">बूढ़ी हिरणी</text>
+        <!-- Explanatory Strip -->
+        <g transform="translate(485, 975)">
+          <rect x="-320" y="-36" width="640" height="72" rx="36" fill="#2B1410" stroke="#DC2626" stroke-width="4" />
+          <text x="0" y="11" text-anchor="middle" fill="#FCA5A5" font-size="29" font-weight="800">सुनने में सही... पर धर्म पर नहीं टिकता!</text>
+        </g>
+
+        <!-- RAJA VIKRAMADITYA (EXACT REFERENCE FACE & TORSO FROM scene1_2.html, centered at x=485) -->
+        <g transform="translate(-85, 425)">
+          <!-- Flowing Saffron Angavastra -->
+          <path d="M445,1035 C335,1125 245,1320 205,1550 C275,1532 325,1558 375,1525 C395,1355 440,1190 495,1085 Z"
+            fill="url(#saffronClothGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+
+          <!-- Muscular Torso -->
+          <path d="M412,1032 C465,988 675,988 728,1038 C735,1115 695,1255 660,1445 L480,1445 C445,1255 405,1115 412,1032 Z"
+            fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+
+          <!-- Sacred Thread (Janeu) -->
+          <path d="M475,1010 Q568,1215 655,1415" fill="none" stroke="#FFFBEB" stroke-width="6.5" stroke-linecap="round" />
+          <path d="M475,1010 Q568,1215 655,1415" fill="none" stroke="#1A110B" stroke-width="2" stroke-dasharray="12 6" />
+
+          <!-- Royal Gold & Rudraksha Necklaces -->
+          <path d="M485,1012 Q570,1110 655,1015" fill="none" stroke="#78350F" stroke-width="9" stroke-linecap="round" />
+          <path d="M485,1012 Q570,1110 655,1015" fill="none" stroke="#FFD166" stroke-width="5.5" stroke-dasharray="10 8" stroke-linecap="round" />
+          <path d="M465,1018 Q570,1158 675,1022" fill="none" stroke="url(#goldCrownGrad)" stroke-width="11" stroke-linecap="round" />
+          <circle cx="570" cy="1096" r="15" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
+          <circle cx="570" cy="1096" r="7.5" fill="#06D6A0" />
+
+          <!-- EXACT REFERENCE VIKRAMADITYA HEAD -->
+          <g>
+            <path d="M528,960 L612,960 L620,1028 L520,1028 Z" fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" />
+            <path d="M498,850 C470,900 470,975 498,1015 C516,990 520,940 520,900 Z" fill="#111827" stroke="#1A110B" stroke-width="5" />
+            <path d="M642,850 C670,900 670,975 642,1015 C624,990 620,940 620,900 Z" fill="#111827" stroke="#1A110B" stroke-width="5" />
+
+            <path d="M504,825 L636,825 L630,922 C626,962 592,990 570,990 C548,990 514,962 510,922 Z"
+              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+
+            <circle cx="500" cy="915" r="13" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+            <circle cx="640" cy="915" r="13" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
+
+            <path d="M565,832 L575,832 L572,872 L568,872 Z" fill="#E63946" />
+            <circle cx="570" cy="879" r="4" fill="#FFD166" />
+
+            <path d="M520,882 Q540,874 558,885" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round" />
+            <path d="M582,885 Q600,874 620,882" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round" />
+
+            <ellipse cx="539" cy="898" rx="13.5" ry="8" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="541" cy="898" r="5" fill="#111827" />
+            <ellipse cx="601" cy="898" rx="13.5" ry="8" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
+            <circle cx="603" cy="898" r="5" fill="#111827" />
+
+            <path d="M570,892 L564,928 L576,931" fill="none" stroke="#6E3512" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M534,948 Q555,936 570,944 Q585,936 606,948 Q590,956 570,949 Q550,956 534,948 Z" fill="#111827" />
+
+            <!-- Speaking Mouth (Vikram Lip-Sync) -->
+            <g transform="translate(570, 965)">
+              <ellipse class="hero-mouth" cx="0" cy="0" rx="16" ry="8" fill="#4A0418" stroke="#1A110B" stroke-width="2.5" />
+            </g>
+
+            <!-- Ornate Golden Mukut -->
+            <path d="M496,835 L508,765 L540,795 L570,730 L600,795 L632,765 L644,835 Z"
+              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
+            <rect x="494" y="822" width="152" height="20" rx="6" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
+            <circle cx="570" cy="788" r="11" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+            <circle cx="526" cy="832" r="6" fill="#06D6A0" />
+            <circle cx="570" cy="832" r="7" fill="#E63946" />
+            <circle cx="614" cy="832" r="6" fill="#06D6A0" />
           </g>
-
-          <!-- Ground Shadow -->
-          <ellipse cx="775" cy="1420" rx="180" ry="36" fill="rgba(0,0,0,0.52)" />
-
-          <!-- Four Slender Legs (Slightly trembling / hesitant stance) -->
-          <rect x="668" y="1215" width="24" height="195" rx="10" transform="rotate(6 668 1215)"
-            fill="#7F4A22" stroke="#1A110B" stroke-width="5" />
-          <rect x="712" y="1220" width="24" height="195" rx="10" transform="rotate(-3 712 1220)"
-            fill="url(#oldDeerCoatGrad)" stroke="#1A110B" stroke-width="5" />
-          <rect x="822" y="1218" width="24" height="195" rx="10" transform="rotate(4 822 1218)"
-            fill="#7F4A22" stroke="#1A110B" stroke-width="5" />
-          <rect x="865" y="1212" width="24" height="195" rx="10" transform="rotate(-4 865 1212)"
-            fill="url(#oldDeerCoatGrad)" stroke="#1A110B" stroke-width="5" />
-          <!-- Hooves -->
-          <rect x="652" y="1398" width="26" height="16" rx="4" fill="#1A110B" />
-          <rect x="714" y="1402" width="26" height="16" rx="4" fill="#1A110B" />
-          <rect x="814" y="1400" width="26" height="16" rx="4" fill="#1A110B" />
-          <rect x="870" y="1396" width="26" height="16" rx="4" fill="#1A110B" />
-
-          <!-- Mother Deer's Lean Elderly Body with Silver-Grey Age Streaks -->
-          <ellipse cx="775" cy="1165" rx="145" ry="78" transform="rotate(-5 775 1165)"
-            fill="url(#oldDeerCoatGrad)" stroke="#1A110B" stroke-width="6" />
-          <!-- Subtle Elderly Grey Fur Highlights on Back & Shoulder -->
-          <path d="M685,1125 Q775,1102 875,1128"
-            fill="none" stroke="#CBD5E1" stroke-width="5" stroke-linecap="round" opacity="0.55" />
-          <path d="M695,1148 Q745,1142 785,1152"
-            fill="none" stroke="#583115" stroke-width="3.5" stroke-linecap="round" opacity="0.6" />
-
-          <!-- Tail -->
-          <path d="M915,1145 Q948,1125 935,1168 Z"
-            fill="#E2E8F0" stroke="#1A110B" stroke-width="4.5" />
-
-          <!-- Graceful Neck Inclined Downward Toward Fawn -->
-          <path d="M655,1145 L615,1035 L668,1025 L712,1135 Z"
-            fill="url(#oldDeerCoatGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-          <!-- Soft Cream Throat Patch -->
-          <path d="M624,1045 L655,1135 L676,1128 L644,1040 Z"
-            fill="#FDE68A" opacity="0.7" />
-
-          <!-- Alert, Worried Ears -->
-          <ellipse cx="622" cy="968" rx="15" ry="38" transform="rotate(-32 622 968)"
-            fill="url(#oldDeerCoatGrad)" stroke="#1A110B" stroke-width="5" />
-          <ellipse cx="678" cy="975" rx="15" ry="38" transform="rotate(18 678 975)"
-            fill="url(#oldDeerCoatGrad)" stroke="#1A110B" stroke-width="5" />
-
-          <!-- Mother Deer Head Looking Down at Hurt Fawn (NO mouth movement) -->
-          <ellipse cx="636" cy="1022" rx="54" ry="42" transform="rotate(-18 636 1022)"
-            fill="url(#oldDeerCoatGrad)" stroke="#1A110B" stroke-width="6" />
-          <!-- Grey-Frosted Muzzle (Showing Age) -->
-          <ellipse cx="595" cy="1038" rx="26" ry="19" transform="rotate(-18 595 1038)"
-            fill="#E2E8F0" stroke="#1A110B" stroke-width="4.5" />
-          <circle cx="576" cy="1038" r="7.5" fill="#1A110B" />
-          <!-- Closed Worried Mouth Line -->
-          <path d="M582,1050 Q596,1046 610,1052" fill="none" stroke="#1A110B" stroke-width="3.2" stroke-linecap="round" />
-
-          <!-- Anxious Maternal Eye + Worried Brow -->
-          <path d="M614,998 Q630,988 646,996" fill="none" stroke="#1A110B" stroke-width="4" stroke-linecap="round" />
-          <ellipse cx="630" cy="1014" rx="14" ry="11.5" fill="#FFFFFF" stroke="#1A110B" stroke-width="3.5" />
-          <circle cx="626" cy="1016" r="7" fill="#1A110B" />
-          <circle cx="624" cy="1014" r="2.5" fill="#FFFFFF" />
-          <!-- Maternal Tear Drop -->
-          <path d="M634,1028 Q629,1042 634,1050 Q639,1042 634,1028 Z"
-            fill="#72EFDD" stroke="#0E7490" stroke-width="2" />
-        </g>
-
-        <!-- Foreground Jungle Ferns, Mist & Fireflies -->
-        <g fill="#06140F" opacity="0.95">
-          <path d="M0,1920 Q145,1700 280,1920 Z" />
-          <path d="M800,1920 Q945,1690 1080,1920 Z" />
-        </g>
-        <g class="mist-layer">
-          <ellipse cx="540" cy="1840" rx="680" ry="120" fill="#06140F" opacity="0.88" />
-        </g>
-        <g fill="#FFD166">
-          <circle class="firefly-1" cx="235" cy="910" r="5.5" />
-          <circle class="firefly-2" cx="865" cy="840" r="6" />
-          <circle class="firefly-3" cx="545" cy="960" r="5" />
-          <circle class="firefly-4" cx="195" cy="1160" r="5" />
         </g>
       </g>
-      <!-- CAMERA RIG END -->
 
-      <!-- 4. ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
+      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
       <g pointer-events="none">
         <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
         <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
         <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
-
         <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
         <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
         <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
