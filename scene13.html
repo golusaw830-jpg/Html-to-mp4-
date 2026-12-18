@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scene 13 - Mother Lets Them Go (6.171s)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0D0708;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Noto Sans Devanagari", "Segoe UI", sans-serif;
+    }
+    svg#stage {
+      width: 100%;
+      height: 100%;
+      max-width: 100vw;
+      max-height: 100vh;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <svg id="stage" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Cool Midnight Outside Sky -->
+      <linearGradient id="outsideNight" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#060B18"/>
+        <stop offset="55%" stop-color="#132645"/>
+        <stop offset="100%" stop-color="#1E3A5F"/>
+      </linearGradient>
+
+      <!-- Warm Sorrowful Interior Hut Wall -->
+      <linearGradient id="interiorWall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#24120C"/>
+        <stop offset="55%" stop-color="#4A2316"/>
+        <stop offset="100%" stop-color="#1A0B07"/>
+      </linearGradient>
+
+      <linearGradient id="maaSkin" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F2B880"/>
+        <stop offset="100%" stop-color="#B86B35"/>
+      </linearGradient>
+
+      <linearGradient id="maaSaree" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#B91C1C"/>
+        <stop offset="55%" stop-color="#7F1D1D"/>
+        <stop offset="100%" stop-color="#450A0A"/>
+      </linearGradient>
+
+      <linearGradient id="goldBorder" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F6C85F"/>
+        <stop offset="50%" stop-color="#E59838"/>
+        <stop offset="100%" stop-color="#B85D19"/>
+      </linearGradient>
+
+      <clipPath id="frameClip">
+        <rect x="44" y="44" width="992" height="1832" rx="28"/>
+      </clipPath>
+
+      <clipPath id="doorOpeningClip">
+        <rect x="130" y="420" width="445" height="1080" rx="18"/>
+      </clipPath>
+    </defs>
+
+    <g clip-path="url(#frameClip)">
+      <!-- Interior Mud Wall -->
+      <rect x="0" y="0" width="1080" height="1920" fill="url(#interiorWall)"/>
+
+      <!-- Camera Rig (Slow Emotional Push-In toward Mother's Tearful Face) -->
+      <g id="cameraRig" transform="translate(0,0)">
+        <!-- Floor -->
+        <rect x="0" y="1490" width="1080" height="430" fill="#1C0E08" stroke="#1A110B" stroke-width="8"/>
+
+        <!-- ==================== OUTSIDE DOORWAY: VEERVAR & SON WALKING AWAY ==================== -->
+        <g clip-path="url(#doorOpeningClip)">
+          <rect x="130" y="420" width="445" height="1080" fill="url(#outsideNight)"/>
+          <!-- Moon outside -->
+          <circle cx="265" cy="590" r="68" fill="#FFFBEB" opacity="0.9"/>
+          <!-- Distant Hilltop Path -->
+          <path d="M 130 1240 Q 350 1120 575 1190 L 575 1500 L 130 1500 Z" fill="#0B132B"/>
+
+          <!-- Walking Silhouettes (Veervar & Son moving into the night) -->
+          <g id="walkingPair" transform="translate(355, 1180)" fill="#090D16" stroke="#93C5FD" stroke-width="3">
+            <!-- Veervar -->
+            <g transform="translate(-35, 0)">
+              <circle cx="0" cy="-145" r="34"/>
+              <path d="M -38 -102 L 38 -102 L 46 110 L -46 110 Z"/>
+              <!-- Holding Son's hand -->
+              <line x1="36" y1="-40" x2="78" y2="12" stroke="#090D16" stroke-width="14" stroke-linecap="round"/>
+            </g>
+            <!-- Son -->
+            <g transform="translate(55, 58)">
+              <circle cx="0" cy="-92" r="24"/>
+              <path d="M -26 -62 L 26 -62 L 32 76 L -32 76 Z"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- Heavy Wooden Door Frame -->
+        <rect x="130" y="420" width="445" height="1080" rx="18" fill="none" stroke="#3B1E14" stroke-width="34"/>
+        <rect x="130" y="420" width="445" height="1080" rx="18" fill="none" stroke="#1A110B" stroke-width="8"/>
+
+        <!-- ==================== MOTHER (MAA, RIGHT, HOLDING PALLU, TEARS, SILENT) ==================== -->
+        <g id="maaGroup" transform="translate(745, 1080)">
+          <!-- Dark Hair Behind Shoulders -->
+          <path d="M -96 -140 C -135 -40, -145 120, -125 320 L 125 320 C 145 120, 135 -40, 96 -140 Z" fill="#18121E" stroke="#1A110B" stroke-width="9"/>
+
+          <!-- Crimson Saree Body -->
+          <path d="M -150 65 C -195 215, -185 430, -165 560 L 165 560 C 185 430, 195 215, 150 65 Z" fill="url(#maaSaree)" stroke="#1A110B" stroke-width="10"/>
+          <path d="M -125 110 Q 0 215 125 110" fill="none" stroke="#F6C85F" stroke-width="12" stroke-linecap="round"/>
+
+          <!-- Raised Hand Holding Saree Pallu to Mouth (Restraining Grief) -->
+          <g id="griefHand">
+            <path d="M -95 155 C -115 80, -75 20, -15 -22 L 18 14 C -25 55, -55 105, -45 180 Z" fill="url(#maaSkin)" stroke="#1A110B" stroke-width="8"/>
+            <ellipse cx="4" cy="-8" rx="28" ry="20" fill="url(#maaSkin)" stroke="#1A110B" stroke-width="6"/>
+            <!-- Gold Bangles -->
+            <rect x="-65" y="48" width="38" height="12" rx="4" transform="rotate(-35 -46 54)" fill="#F6C85F" stroke="#1A110B" stroke-width="3.5"/>
+          </g>
+
+          <!-- Neck -->
+          <rect x="-32" y="-22" width="64" height="72" rx="18" fill="url(#maaSkin)" stroke="#1A110B" stroke-width="8"/>
+
+          <!-- Mother's Head -->
+          <g id="maaHead" transform="translate(0, -132)">
+            <path d="M -112 22 C -124 -116, 124 -116, 112 22 Z" fill="#18121E" stroke="#1A110B" stroke-width="8"/>
+            <!-- Sindoor & Saree Pallu Draped Over Head -->
+            <path d="M -120 12 C -132 -140, 132 -140, 120 12" fill="none" stroke="url(#maaSaree)" stroke-width="24"/>
+            <path d="M -120 12 C -132 -140, 132 -140, 120 12" fill="none" stroke="#F6C85F" stroke-width="6"/>
+
+            <path d="M -78 -72 L 78 -72 C 78 -8, 66 44, 50 74 C 32 104, -32 104, -50 74 C -66 44, -78 -8, -78 -72 Z" fill="url(#maaSkin)" stroke="#1A110B" stroke-width="9"/>
+
+            <!-- Red Bindi -->
+            <circle cx="0" cy="-22" r="9" fill="#E63946" stroke="#1A110B" stroke-width="2.5"/>
+
+            <!-- Sorrowful Eyebrows -->
+            <path d="M -56 -12 Q -32 -28 -12 -8" fill="none" stroke="#1A110B" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M 56 -12 Q 32 -28 12 -8" fill="none" stroke="#1A110B" stroke-width="6.5" stroke-linecap="round"/>
+
+            <!-- Tear-filled Eyes Looking Left Toward Doorway -->
+            <ellipse cx="-32" cy="10" rx="16" ry="11" fill="#FFFFFF" stroke="#1A110B" stroke-width="4"/>
+            <circle cx="-36" cy="10" r="6" fill="#1A110B"/>
+            <ellipse cx="32" cy="10" rx="16" ry="11" fill="#FFFFFF" stroke="#1A110B" stroke-width="4"/>
+            <circle cx="28" cy="10" r="6" fill="#1A110B"/>
+
+            <!-- Falling Tears -->
+            <path id="tearL" d="M -36 22 Q -46 46 -36 58 Q -26 46 -36 22 Z" fill="#72EFDD" stroke="#0E7490" stroke-width="3"/>
+            <path id="tearR" d="M 28 22 Q 18 46 28 58 Q 38 46 28 22 Z" fill="#72EFDD" stroke="#0E7490" stroke-width="3"/>
+
+            <!-- Nose & Silent Closed Lips -->
+            <path d="M 0 6 L -5 36 L 6 40" fill="none" stroke="#8C4A22" stroke-width="4" stroke-linecap="round"/>
+            <path d="M -18 64 Q 0 56 18 64" fill="none" stroke="#7F1D1D" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- Subtitle Pill (Safe Zone) -->
+      <g transform="translate(540, 265)">
+        <rect x="-430" y="-62" width="860" height="124" rx="28" fill="#1A110B" fill-opacity="0.92" stroke="#F6C85F" stroke-width="6"/>
+        <text id="subText" x="0" y="14" text-anchor="middle" fill="#FFD166" font-size="38" font-weight="800">कलेजा दहला देने वाली बात यह थी...</text>
+      </g>
+    </g>
+
+    <!-- MITHILA FOLK-ART BORDER -->
+    <rect x="20" y="20" width="1040" height="1880" rx="34" fill="none" stroke="url(#goldBorder)" stroke-width="26"/>
+    <rect x="44" y="44" width="992" height="1832" rx="26" fill="none" stroke="#1A110B" stroke-width="10"/>
+    <rect x="33" y="33" width="1014" height="1854" rx="29" fill="none" stroke="#1A110B" stroke-width="5" stroke-dasharray="16 14"/>
+
+    <g fill="#F6C85F" stroke="#1A110B" stroke-width="6">
+      <circle cx="52" cy="52" r="22"/><circle cx="52" cy="52" r="8" fill="#A61C24"/>
+      <circle cx="1028" cy="52" r="22"/><circle cx="1028" cy="52" r="8" fill="#A61C24"/>
+      <circle cx="52" cy="1868" r="22"/><circle cx="52" cy="1868" r="8" fill="#A61C24"/>
+      <circle cx="1028" cy="1868" r="22"/><circle cx="1028" cy="1868" r="8" fill="#A61C24"/>
+    </g>
+  </svg>
+
+  <script>
+    (function () {
+      const DURATION = 6.171;
+      const startTime = performance.now();
+
+      const cameraRig = document.getElementById("cameraRig");
+      const walkingPair = document.getElementById("walkingPair");
+      const tearL = document.getElementById("tearL");
+      const tearR = document.getElementById("tearR");
+      const subText = document.getElementById("subText");
+
+      function tick(now) {
+        const elapsed = ((now - startTime) / 1000) % DURATION;
+        const p = elapsed / DURATION;
+
+        // Slow push-in toward the doorway and mother's grief
+        const scale = 1 + p * 0.065;
+        cameraRig.setAttribute("transform", `translate(${(540 * (1 - scale)).toFixed(1)}, ${(980 * (1 - scale)).toFixed(1)}) scale(${scale.toFixed(3)})`);
+
+        // Veervar & Son walking further away into the night
+        const walkX = 355 - p * 52;
+        const walkScale = 1 - p * 0.24;
+        const bob = Math.abs(Math.sin(elapsed * 6)) * -6;
+        walkingPair.setAttribute("transform", `translate(${walkX.toFixed(1)}, ${(1180 + bob).toFixed(1)}) scale(${walkScale.toFixed(3)})`);
+
+        // Falling tears down mother's cheeks
+        const fallL = ((elapsed * 44) % 72);
+        const fallR = (((elapsed + 0.5) * 44) % 72);
+        tearL.setAttribute("transform", `translate(0, ${fallL.toFixed(1)})`);
+        tearR.setAttribute("transform", `translate(0, ${fallR.toFixed(1)})`);
+
+        // Subtitle switch after pause
+        subText.textContent = elapsed >= 2.9 ? "माँ ने भी रोकने की कोशिश नहीं की!" : "कलेजा दहला देने वाली बात यह थी...";
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

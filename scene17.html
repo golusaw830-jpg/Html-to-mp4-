@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scene 17 - Raja's Shock &amp; Remorse (6.429s)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #1A0A04;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Noto Sans Devanagari", "Segoe UI", sans-serif;
+    }
+    svg#stage {
+      width: 100%;
+      height: 100%;
+      max-width: 100vw;
+      max-height: 100vh;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <svg id="stage" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Morning Kesariya-Laali Sunlight Gradient -->
+      <linearGradient id="morningSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#451A03"/>
+        <stop offset="42%" stop-color="#C2410C"/>
+        <stop offset="76%" stop-color="#FF8C42"/>
+        <stop offset="100%" stop-color="#FDE68A"/>
+      </linearGradient>
+
+      <!-- Morning Sunbeam Rays -->
+      <linearGradient id="sunBeam" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="#FF8C42" stop-opacity="0"/>
+      </linearGradient>
+
+      <linearGradient id="rajaSkin" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#E59A5E"/>
+        <stop offset="100%" stop-color="#A85D2A"/>
+      </linearGradient>
+
+      <linearGradient id="royalRobe" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#9B1C1C"/>
+        <stop offset="100%" stop-color="#4C0A0A"/>
+      </linearGradient>
+
+      <linearGradient id="goldCrown" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FFF099"/>
+        <stop offset="50%" stop-color="#F6C85F"/>
+        <stop offset="100%" stop-color="#B85D19"/>
+      </linearGradient>
+
+      <linearGradient id="bladeGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="40%" stop-color="#DCE9F5"/>
+        <stop offset="75%" stop-color="#7A96B0"/>
+        <stop offset="100%" stop-color="#FFFFFF"/>
+      </linearGradient>
+
+      <linearGradient id="goldBorder" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F6C85F"/>
+        <stop offset="50%" stop-color="#E59838"/>
+        <stop offset="100%" stop-color="#B85D19"/>
+      </linearGradient>
+
+      <clipPath id="frameClip">
+        <rect x="44" y="44" width="992" height="1832" rx="28"/>
+      </clipPath>
+    </defs>
+
+    <g clip-path="url(#frameClip)">
+      <!-- Morning Temple Backdrop -->
+      <rect x="0" y="0" width="1080" height="1920" fill="url(#morningSky)"/>
+
+      <!-- Camera Rig (Wide reveal -> fast zoom on Raja's trembling sword) -->
+      <g id="cameraRig" transform="translate(0,0)">
+        <!-- Morning Sunbeams Piercing Temple Arch -->
+        <polygon points="180,260 440,260 760,1580 120,1580" fill="url(#sunBeam)"/>
+        <polygon points="560,260 820,260 1040,1580 440,1580" fill="url(#sunBeam)" opacity="0.65"/>
+
+        <!-- Carved Temple Pillars & Archway -->
+        <g stroke="#1A110B" stroke-width="9" stroke-linejoin="round">
+          <rect x="44" y="220" width="135" height="1360" fill="#3B1A12"/>
+          <rect x="901" y="220" width="135" height="1360" fill="#3B1A12"/>
+          <path d="M 160 520 Q 540 240 920 520 L 920 260 L 160 260 Z" fill="#2A120C"/>
+        </g>
+
+        <!-- Soft Drifting Morning Smoke -->
+        <g id="smokeGroup" fill="#FDE68A" opacity="0.22">
+          <ellipse cx="320" cy="1380" rx="280" ry="70"/>
+          <ellipse cx="760" cy="1450" rx="310" ry="85"/>
+        </g>
+
+        <!-- Temple Floor -->
+        <path d="M 0 1480 Q 540 1435 1080 1480 L 1080 1920 L 0 1920 Z" fill="#2A0F08" stroke="#1A110B" stroke-width="8"/>
+
+        <!-- ==================== RAJA SHUDRAKA (COLORED 2D CEL-SHADED, SHOCKED & REMORSEFUL) ==================== -->
+        <g id="rajaGroup" transform="translate(540, 1080)">
+          <!-- Crimson Royal Cape -->
+          <path d="M -215 440 L -175 55 L 175 55 L 215 440 Z" fill="#5C1111" stroke="#1A110B" stroke-width="10"/>
+
+          <!-- Royal Robe Torso -->
+          <path d="M -175 440 C -165 180, -105 65, 0 65 C 105 65, 165 180, 175 440 Z" fill="url(#royalRobe)" stroke="#1A110B" stroke-width="10"/>
+          <path d="M -95 95 L 0 250 L 95 95" fill="none" stroke="url(#goldCrown)" stroke-width="14" stroke-linecap="round"/>
+          <circle cx="0" cy="185" r="18" fill="#06D6A0" stroke="#1A110B" stroke-width="5"/>
+
+          <!-- Neck -->
+          <rect x="-44" y="-16" width="88" height="86" rx="22" fill="url(#rajaSkin)" stroke="#1A110B" stroke-width="9"/>
+
+          <!-- Head -->
+          <g id="rajaHead" transform="translate(0, -145)">
+            <path d="M -92 -102 L 92 -102 L 84 26 C 78 78, 36 106, 0 106 C -36 106, -78 78, -84 26 Z" fill="url(#rajaSkin)" stroke="#1A110B" stroke-width="10"/>
+
+            <!-- Golden Kundals -->
+            <circle cx="-94" cy="12" r="17" fill="url(#goldCrown)" stroke="#1A110B" stroke-width="5"/>
+            <circle cx="94" cy="12" r="17" fill="url(#goldCrown)" stroke="#1A110B" stroke-width="5"/>
+
+            <!-- Tilak -->
+            <path d="M -8 -78 L 8 -78 L 4 -38 L -4 -38 Z" fill="#E63946"/>
+
+            <!-- Shocked / Remorseful Eyebrows -->
+            <path d="M -68 -28 Q -42 -48 -14 -24" fill="none" stroke="#1A110B" stroke-width="9" stroke-linecap="round"/>
+            <path d="M 68 -28 Q 42 -48 14 -24" fill="none" stroke="#1A110B" stroke-width="9" stroke-linecap="round"/>
+
+            <!-- Wide Trembling Eyes -->
+            <ellipse cx="-38" cy="-4" rx="22" ry="16" fill="#FFFFFF" stroke="#1A110B" stroke-width="4.5"/>
+            <circle cx="-38" cy="-4" r="6" fill="#1A110B"/>
+            <ellipse cx="38" cy="-4" rx="22" ry="16" fill="#FFFFFF" stroke="#1A110B" stroke-width="4.5"/>
+            <circle cx="38" cy="-4" r="6" fill="#1A110B"/>
+
+            <!-- Falling Tear of Remorse -->
+            <path id="rajaTear" d="M -42 12 Q -52 34 -42 46 Q -32 34 -42 12 Z" fill="#72EFDD" stroke="#0E7490" stroke-width="3"/>
+
+            <!-- Nose & Mustache -->
+            <path d="M 0 -4 L -8 34 L 8 38" fill="none" stroke="#6E3512" stroke-width="5" stroke-linecap="round"/>
+            <path d="M -48 52 Q -22 38 0 48 Q 22 38 48 52" fill="none" stroke="#1A110B" stroke-width="8" stroke-linecap="round"/>
+
+            <!-- Shocked Open Mouth -->
+            <ellipse id="mouthShape" cx="0" cy="70" rx="24" ry="14" fill="#4A0A0A" stroke="#1A110B" stroke-width="4"/>
+
+            <!-- Ornate Golden Mukut -->
+            <path d="M -100 -90 L -82 -185 L -38 -148 L 0 -225 L 38 -148 L 82 -185 L 100 -90 Z" fill="url(#goldCrown)" stroke="#1A110B" stroke-width="8" stroke-linejoin="round"/>
+            <rect x="-104" y="-102" width="208" height="22" rx="8" fill="url(#goldCrown)" stroke="#1A110B" stroke-width="6"/>
+            <circle cx="0" cy="-158" r="13" fill="#E63946" stroke="#1A110B" stroke-width="4"/>
+          </g>
+
+          <!-- Sword & Trembling Arm (Moves up toward neck on remorse beat) -->
+          <g id="swordArm" transform="translate(0, 120) rotate(-36)">
+            <!-- Steel Blade -->
+            <path d="M -290 -18 L 230 -14 L 305 0 L 230 14 L -290 18 Z" fill="url(#bladeGrad)" stroke="#1A110B" stroke-width="8" stroke-linejoin="round"/>
+            <!-- Crossguard & Hilt -->
+            <rect x="-305" y="-52" width="22" height="104" rx="7" fill="url(#goldCrown)" stroke="#1A110B" stroke-width="6"/>
+            <rect x="-395" y="-16" width="94" height="32" rx="8" fill="#5B2C16" stroke="#1A110B" stroke-width="6"/>
+            <!-- Gripping Hand -->
+            <ellipse cx="-345" cy="0" rx="34" ry="24" fill="url(#rajaSkin)" stroke="#1A110B" stroke-width="7"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- Subtitle Pill (Safe Zone) -->
+      <g transform="translate(540, 265)">
+        <rect x="-430" y="-62" width="860" height="124" rx="28" fill="#1A110B" fill-opacity="0.92" stroke="#F6C85F" stroke-width="6"/>
+        <text id="subText" x="0" y="14" text-anchor="middle" fill="#FFD166" font-size="38" font-weight="800">सुबह यह मंज़र देख राजा काँप उठा...</text>
+      </g>
+    </g>
+
+    <!-- MITHILA FOLK-ART BORDER -->
+    <rect x="20" y="20" width="1040" height="1880" rx="34" fill="none" stroke="url(#goldBorder)" stroke-width="26"/>
+    <rect x="44" y="44" width="992" height="1832" rx="26" fill="none" stroke="#1A110B" stroke-width="10"/>
+    <rect x="33" y="33" width="1014" height="1854" rx="29" fill="none" stroke="#1A110B" stroke-width="5" stroke-dasharray="16 14"/>
+
+    <g fill="#F6C85F" stroke="#1A110B" stroke-width="6">
+      <circle cx="52" cy="52" r="22"/><circle cx="52" cy="52" r="8" fill="#A61C24"/>
+      <circle cx="1028" cy="52" r="22"/><circle cx="1028" cy="52" r="8" fill="#A61C24"/>
+      <circle cx="52" cy="1868" r="22"/><circle cx="52" cy="1868" r="8" fill="#A61C24"/>
+      <circle cx="1028" cy="1868" r="22"/><circle cx="1028" cy="1868" r="8" fill="#A61C24"/>
+    </g>
+  </svg>
+
+  <script>
+    (function () {
+      const DURATION = 6.429;
+      const startTime = performance.now();
+
+      const cameraRig = document.getElementById("cameraRig");
+      const swordArm = document.getElementById("swordArm");
+      const rajaTear = document.getElementById("rajaTear");
+      const smokeGroup = document.getElementById("smokeGroup");
+      const subText = document.getElementById("subText");
+
+      function tick(now) {
+        const elapsed = ((now - startTime) / 1000) % DURATION;
+        const p = elapsed / DURATION;
+
+        // Wide reveal -> faster push-in toward Raja's trembling sword
+        const scale = elapsed < 3.0 ? 1 + (elapsed / 3.0) * 0.04 : 1.04 + ((elapsed - 3.0) / 3.429) * 0.1;
+        let shakeX = 0;
+        if (elapsed >= 2.8 && elapsed <= 6.2) {
+          shakeX = Math.sin(elapsed * 42) * 3.5;
+        }
+        cameraRig.setAttribute("transform", `translate(${(540 * (1 - scale) + shakeX).toFixed(1)}, ${(980 * (1 - scale)).toFixed(1)}) scale(${scale.toFixed(3)})`);
+
+        // Sword raises to neck after 2.9s
+        const lift = elapsed < 2.9 ? 0 : Math.min(1, (elapsed - 2.9) / 1.2);
+        const sy = 120 - lift * 135;
+        const sAngle = -36 + lift * 36;
+        swordArm.setAttribute("transform", `translate(0, ${sy.toFixed(1)}) rotate(${sAngle.toFixed(1)})`);
+
+        // Falling tear
+        const tearY = ((elapsed * 42) % 64);
+        rajaTear.setAttribute("transform", `translate(0, ${tearY.toFixed(1)})`);
+
+        // Gentle smoke drift
+        smokeGroup.setAttribute("transform", `translate(${(Math.sin(elapsed * 0.8) * 36).toFixed(1)}, 0)`);
+
+        // Subtitle switch
+        subText.textContent = elapsed >= 3.0 ? "पश्चाताप में गर्दन पर तलवार रख ली!" : "सुबह यह मंज़र देख राजा काँप उठा...";
+        subText.setAttribute("fill", elapsed >= 3.0 ? "#FCA5A5" : "#FFD166");
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

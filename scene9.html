@@ -3,248 +3,231 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Episode 3 Reply - Scene 9 (4.608s)</title>
+  <title>Scene 9 - Rajlaxmi's Stern Condition (4.929s)</title>
   <style>
-    :root { --dur: 4.608s; }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #050814;
-      font-family: 'Noto Sans Devanagari', sans-serif;
+      background: #09040A;
       display: flex;
       align-items: center;
       justify-content: center;
+      font-family: "Noto Sans Devanagari", "Segoe UI", sans-serif;
     }
-
-    .canvas-container {
-      width: min(100vw, calc(100vh * 9 / 16));
-      height: min(100vh, calc(100vw * 16 / 9));
-      position: relative;
-      overflow: hidden;
-    }
-
-    svg { width: 100%; height: 100%; display: block; }
-
-    /* One-time smooth camera push-in: calc(var(--dur) + 1s) */
-    @keyframes cameraPushIn {
-      0% { transform: scale(1) translate(0px, 0px); }
-      100% { transform: scale(1.06) translate(0px, -14px); }
-    }
-    .camera-rig {
-      transform-origin: 485px 860px;
-      animation: cameraPushIn calc(var(--dur) + 1s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-    }
-
-    /* Typing reveal animation for "हाँ" */
-    @keyframes typingClipReveal {
-      0%, 10% { width: 0px; }
-      38%, 100% { width: 220px; }
-    }
-    .typing-clip-rect {
-      animation: typingClipReveal calc(var(--dur) + 1s) steps(10, end) forwards;
-    }
-
-    /* Blinking cursor inside comment input */
-    @keyframes cursorBlink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-    .typing-cursor {
-      animation: cursorBlink 0.7s infinite;
-    }
-
-    /* Green Tick pops in right after typing completes */
-    @keyframes greenTickPop {
-      0%, 42% { transform: scale(0); opacity: 0; }
-      52% { transform: scale(1.22); opacity: 1; }
-      58%, 100% { transform: scale(1); opacity: 1; }
-    }
-    .green-tick-badge {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: greenTickPop calc(var(--dur) + 1s) cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
-    }
-
-    /* Golden Pin drops onto top-right corner of Comment Box */
-    @keyframes goldenPinDrop {
-      0%, 46% { transform: translate(45px, -75px) rotate(28deg) scale(1.25); opacity: 0; }
-      56% { transform: translate(0, 4px) rotate(-6deg) scale(0.96); opacity: 1; }
-      62%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
-    }
-    .golden-pin-actor {
-      transform-box: fill-box;
-      transform-origin: bottom left;
-      animation: goldenPinDrop calc(var(--dur) + 1s) cubic-bezier(0.22, 0.9, 0.36, 1) forwards;
-    }
-
-    /* Vikram speaking mouth (subtle vertical animation) */
-    @keyframes heroSpeak {
-      0%, 100% { transform: scaleY(0.25); }
-      50% { transform: scaleY(1.15); }
-    }
-    .hero-mouth {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: heroSpeak 0.38s ease-in-out infinite;
+    svg#stage {
+      width: 100%;
+      height: 100%;
+      max-width: 100vw;
+      max-height: 100vh;
+      display: block;
     }
   </style>
 </head>
 <body>
-  <div class="canvas-container">
-    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#040712" />
-          <stop offset="45%" stop-color="#121B3D" />
-          <stop offset="100%" stop-color="#221E4A" />
-        </linearGradient>
+  <svg id="stage" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Dark Ominous Night-to-Crimson Sky -->
+      <linearGradient id="nightCrimsonSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#070614"/>
+        <stop offset="50%" stop-color="#2A0E24"/>
+        <stop offset="100%" stop-color="#4A0A12"/>
+      </linearGradient>
 
-        <clipPath id="typingRevealClip">
-          <rect class="typing-clip-rect" x="-140" y="-42" width="0" height="84" />
-        </clipPath>
+      <!-- Glowing Hilltop Temple Aura -->
+      <radialGradient id="templeGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFF3B0" stop-opacity="0.95"/>
+        <stop offset="35%" stop-color="#F97316" stop-opacity="0.65"/>
+        <stop offset="70%" stop-color="#DC2626" stop-opacity="0.3"/>
+        <stop offset="100%" stop-color="#2A0E24" stop-opacity="0"/>
+      </radialGradient>
 
-        <!-- EXACT REFERENCE: Raja Vikramaditya Gradients -->
-        <linearGradient id="vikramSkin" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#E59A5E" />
-          <stop offset="60%" stop-color="#D98A4E" />
-          <stop offset="100%" stop-color="#A85D2A" />
-        </linearGradient>
-        <linearGradient id="saffronClothGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#FF9F1C" />
-          <stop offset="55%" stop-color="#F77F00" />
-          <stop offset="100%" stop-color="#B84A00" />
-        </linearGradient>
-        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#FFF099" />
-          <stop offset="45%" stop-color="#FFD166" />
-          <stop offset="100%" stop-color="#D97706" />
-        </linearGradient>
-        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#FFD166" />
-          <stop offset="50%" stop-color="#E09F3E" />
-          <stop offset="100%" stop-color="#9E5A08" />
-        </linearGradient>
-      </defs>
+      <linearGradient id="goddessSkin" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F7C59F"/>
+        <stop offset="65%" stop-color="#E59A5E"/>
+        <stop offset="100%" stop-color="#B86B35"/>
+      </linearGradient>
 
-      <!-- CAMERA RIG -->
-      <g class="camera-rig">
-        <rect x="-60" y="-60" width="1200" height="2040" fill="url(#bgSky)" />
+      <linearGradient id="crimsonSaree" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#C81E1E"/>
+        <stop offset="55%" stop-color="#9B1C1C"/>
+        <stop offset="100%" stop-color="#4C0A0A"/>
+      </linearGradient>
 
-        <!-- Subtle Stars -->
-        <g fill="#FEF3C7" opacity="0.72">
-          <circle cx="150" cy="180" r="3" />
-          <circle cx="310" cy="145" r="2.5" />
-          <circle cx="770" cy="175" r="3.5" />
-          <circle cx="900" cy="280" r="2.5" />
-        </g>
+      <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FFF099"/>
+        <stop offset="50%" stop-color="#F6C85F"/>
+        <stop offset="100%" stop-color="#B85D19"/>
+      </linearGradient>
 
-        <!-- TOP CHALLENGE HEADER (Safe Zone x=485, y=245) -->
-        <g transform="translate(485, 245)">
-          <rect x="-325" y="-44" width="650" height="88" rx="44" fill="#2B1410" stroke="#FFD166" stroke-width="5" />
-          <text x="0" y="13" text-anchor="middle" fill="#FFE66D" font-size="33" font-weight="800">अगली पहेली के लिए तैयार हैं? 🔥</text>
-        </g>
+      <linearGradient id="goldBorder" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F6C85F"/>
+        <stop offset="50%" stop-color="#E59838"/>
+        <stop offset="100%" stop-color="#B85D19"/>
+      </linearGradient>
 
-        <!-- INTERACTIVE COMMENT BOX (Safe Zone x=485, y=500) -->
-        <g transform="translate(485, 500)">
-          <rect x="-315" y="-128" width="630" height="256" rx="32" fill="#180E22" stroke="#FFD166" stroke-width="5.5" />
-          <text x="0" y="-62" text-anchor="middle" fill="#72EFDD" font-size="30" font-weight="800">कमेंट बॉक्स में लिखें 👇</text>
+      <clipPath id="frameClip">
+        <rect x="44" y="44" width="992" height="1832" rx="28"/>
+      </clipPath>
+    </defs>
 
-          <!-- Input Field -->
-          <rect x="-272" y="-26" width="544" height="114" rx="22" fill="#0B0612" stroke="#72EFDD" stroke-width="3.5" />
+    <g clip-path="url(#frameClip)">
+      <!-- Background Sky -->
+      <rect x="0" y="0" width="1080" height="1920" fill="url(#nightCrimsonSky)"/>
 
-          <!-- Typed Hindi Text "हाँ" -->
-          <g transform="translate(-40, 31)" clip-path="url(#typingRevealClip)">
-            <text x="-40" y="16" fill="#FFFBEB" font-size="52" font-weight="800">हाँ</text>
-          </g>
-          <!-- Blinking Cursor -->
-          <rect class="typing-cursor" x="15" y="4" width="4" height="52" rx="2" fill="#72EFDD" />
+      <!-- Camera Rig (Shifts focus slightly toward the distant glowing Devi Mandir) -->
+      <g id="cameraRig" transform="translate(0,0)">
 
-          <!-- Green Tick Badge (Separate outer/inner <g>!) -->
-          <g transform="translate(155, 31)">
-            <g class="green-tick-badge">
-              <circle r="30" fill="#059669" stroke="#A7F3D0" stroke-width="4" />
-              <path d="M-12,2 L-3,11 L13,-9" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-            </g>
-          </g>
+        <!-- Distant Hilltop & Devi Mandir (Upper Right) -->
+        <g id="templeGroup">
+          <circle id="templeAura" cx="780" cy="610" r="245" fill="url(#templeGlow)" opacity="0.55"/>
+          <!-- Hill Silhouette -->
+          <path d="M 420 1120 Q 650 690 830 710 Q 980 730 1100 1060 L 1100 1920 L 420 1920 Z" fill="#16060E" stroke="#1A110B" stroke-width="8"/>
 
-          <!-- Golden Pin at Top-Right Corner (Separate outer/inner <g>!) -->
-          <g transform="translate(278, -122)">
-            <g class="golden-pin-actor">
-              <circle r="34" fill="#2B1410" stroke="#FFD166" stroke-width="4" />
-              <rect x="-10" y="-14" width="20" height="8" rx="4" fill="#FFD166" />
-              <polygon points="-3,0 3,0 0,18" fill="#FFFBEB" />
+          <!-- Devi Mandir Shikhara & Arch -->
+          <g transform="translate(780, 625)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round">
+            <rect x="-86" y="10" width="172" height="96" fill="#2A0A14"/>
+            <path d="M -98 10 L -60 -86 L 0 -145 L 60 -86 L 98 10 Z" fill="#450A14"/>
+            <!-- Glowing Temple Doorway & Diya -->
+            <path d="M -28 106 L -28 52 Q 0 28 28 52 L 28 106 Z" fill="#FF9F1C"/>
+            <ellipse id="templeDiya" cx="0" cy="78" rx="12" ry="18" fill="#FFF3B0"/>
+            <!-- Trishul (Trident) atop Mandir -->
+            <g stroke="#FFD166" stroke-width="6" fill="none" stroke-linecap="round">
+              <line x1="0" y1="-145" x2="0" y2="-218"/>
+              <path d="M -22 -184 Q 0 -158 22 -184"/>
             </g>
           </g>
         </g>
 
-        <!-- RAJA VIKRAMADITYA (EXACT REFERENCE FACE & TORSO FROM scene1_2.html, centered at x=485) -->
-        <g transform="translate(-85, 425)">
-          <path d="M445,1035 C335,1125 245,1320 205,1550 C275,1532 325,1558 375,1525 C395,1355 440,1190 495,1085 Z"
-            fill="url(#saffronClothGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-          <path d="M412,1032 C465,988 675,988 728,1038 C735,1115 695,1255 660,1445 L480,1445 C445,1255 405,1115 412,1032 Z"
-            fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
-          <path d="M475,1010 Q568,1215 655,1415" fill="none" stroke="#FFFBEB" stroke-width="6.5" stroke-linecap="round" />
-          <path d="M475,1010 Q568,1215 655,1415" fill="none" stroke="#1A110B" stroke-width="2" stroke-dasharray="12 6" />
-          <path d="M485,1012 Q570,1110 655,1015" fill="none" stroke="#78350F" stroke-width="9" stroke-linecap="round" />
-          <path d="M485,1012 Q570,1110 655,1015" fill="none" stroke="#FFD166" stroke-width="5.5" stroke-dasharray="10 8" stroke-linecap="round" />
-          <path d="M465,1018 Q570,1158 675,1022" fill="none" stroke="url(#goldCrownGrad)" stroke-width="11" stroke-linecap="round" />
-          <circle cx="570" cy="1096" r="15" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
-          <circle cx="570" cy="1096" r="7.5" fill="#06D6A0" />
+        <!-- Glowing Guiding Line from Rajlaxmi's Finger to Temple (appears after pause) -->
+        <line id="guideLine" x1="510" y1="930" x2="750" y2="660" stroke="#FFD166" stroke-width="5" stroke-dasharray="14 14" opacity="0"/>
 
-          <!-- EXACT REFERENCE VIKRAMADITYA HEAD -->
-          <g>
-            <path d="M528,960 L612,960 L620,1028 L520,1028 Z" fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" />
-            <path d="M498,850 C470,900 470,975 498,1015 C516,990 520,940 520,900 Z" fill="#111827" stroke="#1A110B" stroke-width="5" />
-            <path d="M642,850 C670,900 670,975 642,1015 C624,990 620,940 620,900 Z" fill="#111827" stroke="#1A110B" stroke-width="5" />
-            <path d="M504,825 L636,825 L630,922 C626,962 592,990 570,990 C548,990 514,962 510,922 Z"
-              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-            <circle cx="500" cy="915" r="13" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
-            <circle cx="640" cy="915" r="13" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
-            <path d="M565,832 L575,832 L572,872 L568,872 Z" fill="#E63946" />
-            <circle cx="570" cy="879" r="4" fill="#FFD166" />
-            <path d="M520,882 Q540,874 558,885" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round" />
-            <path d="M582,885 Q600,874 620,882" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round" />
-            <ellipse cx="539" cy="898" rx="13.5" ry="8" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
-            <circle cx="541" cy="898" r="5" fill="#111827" />
-            <ellipse cx="601" cy="898" rx="13.5" ry="8" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
-            <circle cx="603" cy="898" r="5" fill="#111827" />
-            <path d="M570,892 L564,928 L576,931" fill="none" stroke="#6E3512" stroke-width="4.5" stroke-linecap="round" />
-            <path d="M534,948 Q555,936 570,944 Q585,936 606,948 Q590,956 570,949 Q550,956 534,948 Z" fill="#111827" />
-            <!-- Speaking Mouth -->
-            <g transform="translate(570, 965)">
-              <ellipse class="hero-mouth" cx="0" cy="0" rx="16" ry="8" fill="#4A0418" stroke="#1A110B" stroke-width="2.5" />
+        <!-- ==================== RAJLAXMI (LEFT FOREGROUND, POINTING, SPEAKER ACTIVE) ==================== -->
+        <g id="rajlaxmiGroup" transform="translate(335, 1175)">
+          <!-- Long Flowing Hair -->
+          <path d="M -115 -180 C -170 -60, -185 150, -165 360 L 145 360 C 165 150, 150 -60, 115 -180 Z" fill="#140D1A" stroke="#1A110B" stroke-width="9"/>
+
+          <!-- Crimson & Gold Saree Body -->
+          <path d="M -190 55 C -235 200, -225 420, -200 590 L 185 590 C 210 420, 220 200, 180 55 Z" fill="url(#crimsonSaree)" stroke="#1A110B" stroke-width="10"/>
+          <path d="M -155 110 Q 0 230 155 110" fill="none" stroke="url(#goldTrim)" stroke-width="14" stroke-linecap="round"/>
+
+          <!-- Necklace -->
+          <path d="M -68 68 Q 0 155 68 68" fill="none" stroke="url(#goldTrim)" stroke-width="11" stroke-linecap="round"/>
+
+          <!-- Pointing Right Arm (Raised toward hilltop temple) -->
+          <g id="pointingArm">
+            <path d="M 105 95 C 165 20, 205 -65, 242 -155 L 285 -135 C 245 -35, 200 65, 125 145 Z" fill="url(#goddessSkin)" stroke="#1A110B" stroke-width="8" stroke-linejoin="round"/>
+            <!-- Gold Bangles -->
+            <rect x="208" y="-110" width="44" height="16" rx="5" transform="rotate(24 230 -102)" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="4"/>
+            <rect x="198" y="-88" width="44" height="16" rx="5" transform="rotate(24 220 -80)" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="4"/>
+            <!-- Extended Pointing Finger -->
+            <path d="M 262 -145 L 298 -225" stroke="url(#goddessSkin)" stroke-width="18" stroke-linecap="round"/>
+            <path d="M 262 -145 L 298 -225" stroke="#1A110B" stroke-width="4.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- Neck -->
+          <rect x="-34" y="-20" width="68" height="78" rx="20" fill="url(#goddessSkin)" stroke="#1A110B" stroke-width="8"/>
+
+          <!-- Head (Stern, Intense Expression) -->
+          <g transform="translate(0, -138)">
+            <path d="M -118 28 C -132 -120, 132 -120, 118 28 Z" fill="#18121E" stroke="#1A110B" stroke-width="8"/>
+            <path d="M -80 -76 L 80 -76 C 80 -8, 68 46, 52 78 C 34 110, -34 110, -52 78 C -68 46, -80 -8, -80 -76 Z" fill="url(#goddessSkin)" stroke="#1A110B" stroke-width="9"/>
+
+            <!-- Crown & Jhumkas -->
+            <circle cx="-84" cy="18" r="14" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="4"/>
+            <circle cx="84" cy="18" r="14" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="4"/>
+            <path d="M -88 -66 L -70 -152 L -30 -116 L 0 -186 L 30 -116 L 70 -152 L 88 -66 Z" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round"/>
+            <rect x="-92" y="-76" width="184" height="20" rx="7" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="6"/>
+            <circle cx="0" cy="-128" r="11" fill="#E63946" stroke="#1A110B" stroke-width="3.5"/>
+
+            <!-- Bindi & Stern Brows -->
+            <circle cx="0" cy="-24" r="8.5" fill="#E63946" stroke="#1A110B" stroke-width="2.5"/>
+            <path d="M -58 -14 Q -32 -6 -10 2" fill="none" stroke="#1A110B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M 58 -14 Q 32 -6 10 2" fill="none" stroke="#1A110B" stroke-width="7" stroke-linecap="round"/>
+
+            <!-- Glowing Determined Eyes -->
+            <ellipse id="eyeL" cx="-34" cy="8" rx="17" ry="11" fill="#FFE066" stroke="#1A110B" stroke-width="4"/>
+            <circle cx="-30" cy="8" r="6" fill="#1A110B"/>
+            <ellipse id="eyeR" cx="34" cy="8" rx="17" ry="11" fill="#FFE066" stroke="#1A110B" stroke-width="4"/>
+            <circle cx="38" cy="8" r="6" fill="#1A110B"/>
+
+            <!-- Nose & Nath -->
+            <path d="M 0 4 L -5 36 L 6 40" fill="none" stroke="#8C4A22" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="13" cy="42" r="9" fill="none" stroke="#F6C85F" stroke-width="3.5"/>
+
+            <!-- Active Speaker Lip-Sync Mouth -->
+            <g transform="translate(0, 68)">
+              <ellipse id="mouthShape" cx="0" cy="0" rx="20" ry="6" fill="#6B0F1A" stroke="#1A110B" stroke-width="3.5"/>
             </g>
-            <!-- Ornate Golden Mukut -->
-            <path d="M496,835 L508,765 L540,795 L570,730 L600,795 L632,765 L644,835 Z"
-              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-            <rect x="494" y="822" width="152" height="20" rx="6" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
-            <circle cx="570" cy="788" r="11" fill="#E63946" stroke="#1A110B" stroke-width="3" />
-            <circle cx="526" cy="832" r="6" fill="#06D6A0" />
-            <circle cx="570" cy="832" r="7" fill="#E63946" />
-            <circle cx="614" cy="832" r="6" fill="#06D6A0" />
           </g>
         </g>
       </g>
 
-      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
-      <g pointer-events="none">
-        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
-        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
-        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
-        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
-        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
-        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
-        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
-        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
-        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
-        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
-        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      <!-- Subtitle Pill (Safe Zone) -->
+      <g transform="translate(540, 265)">
+        <rect x="-430" y="-62" width="860" height="124" rx="28" fill="#1A110B" fill-opacity="0.92" stroke="#F6C85F" stroke-width="6"/>
+        <text id="subText" x="0" y="14" text-anchor="middle" fill="#FFD166" font-size="40" font-weight="800">एक ही उपाय है...</text>
       </g>
-    </svg>
-  </div>
+    </g>
+
+    <!-- MITHILA FOLK-ART BORDER -->
+    <rect x="20" y="20" width="1040" height="1880" rx="34" fill="none" stroke="url(#goldBorder)" stroke-width="26"/>
+    <rect x="44" y="44" width="992" height="1832" rx="26" fill="none" stroke="#1A110B" stroke-width="10"/>
+    <rect x="33" y="33" width="1014" height="1854" rx="29" fill="none" stroke="#1A110B" stroke-width="5" stroke-dasharray="16 14"/>
+
+    <g fill="#F6C85F" stroke="#1A110B" stroke-width="6">
+      <circle cx="52" cy="52" r="22"/><circle cx="52" cy="52" r="8" fill="#A61C24"/>
+      <circle cx="1028" cy="52" r="22"/><circle cx="1028" cy="52" r="8" fill="#A61C24"/>
+      <circle cx="52" cy="1868" r="22"/><circle cx="52" cy="1868" r="8" fill="#A61C24"/>
+      <circle cx="1028" cy="1868" r="22"/><circle cx="1028" cy="1868" r="8" fill="#A61C24"/>
+    </g>
+  </svg>
+
+  <script>
+    (function () {
+      const DURATION = 4.929;
+      const startTime = performance.now();
+
+      const cameraRig = document.getElementById("cameraRig");
+      const templeAura = document.getElementById("templeAura");
+      const templeDiya = document.getElementById("templeDiya");
+      const guideLine = document.getElementById("guideLine");
+      const mouthShape = document.getElementById("mouthShape");
+      const subText = document.getElementById("subText");
+
+      function tick(now) {
+        const elapsed = ((now - startTime) / 1000) % DURATION;
+        const p = elapsed / DURATION;
+
+        // Rack-focus style subtle zoom toward the hilltop Devi Mandir
+        const scale = 1 + p * 0.075;
+        const panX = -p * 32;
+        const panY = p * 22;
+        cameraRig.setAttribute("transform", `translate(${(540 * (1 - scale) + panX).toFixed(1)}, ${(860 * (1 - scale) + panY).toFixed(1)}) scale(${scale.toFixed(3)})`);
+
+        // Temple glow & diya flicker intensify after pause (1.9s)
+        const reveal = elapsed >= 1.9;
+        const auraOp = reveal ? 0.78 + Math.sin(elapsed * 8) * 0.16 : 0.4;
+        templeAura.setAttribute("opacity", auraOp.toFixed(2));
+
+        const diyaScale = 1 + Math.sin(elapsed * 18) * 0.16;
+        templeDiya.setAttribute("transform", `translate(0, 96) scale(1, ${diyaScale.toFixed(2)}) translate(0, -96)`);
+
+        guideLine.setAttribute("opacity", reveal ? "0.7" : "0");
+        subText.textContent = reveal ? "अपने बेटे की बलि देवी को देनी होगी!" : "एक ही उपाय है...";
+        subText.setAttribute("fill", reveal ? "#FCA5A5" : "#FFD166");
+
+        // Active speaker lip-sync (brief pause between 1.5s and 1.9s)
+        const speaking = !(elapsed > 1.5 && elapsed < 1.9);
+        const ry = speaking ? 5 + Math.abs(Math.sin(elapsed * 17)) * 12 : 3;
+        mouthShape.setAttribute("ry", ry.toFixed(1));
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
 </body>
 </html>

@@ -3,291 +3,260 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Episode 3 Reply - Scene 2 (5.146s)</title>
+  <title>Scene 2 - Midnight Palace Cries (5.874s)</title>
   <style>
-    :root { --dur: 5.146s; }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #050814;
-      font-family: 'Noto Sans Devanagari', sans-serif;
+      background: #070C17;
       display: flex;
       align-items: center;
       justify-content: center;
+      font-family: "Noto Sans Devanagari", "Segoe UI", sans-serif;
     }
-
-    .canvas-container {
-      width: min(100vw, calc(100vh * 9 / 16));
-      height: min(100vh, calc(100vw * 16 / 9));
-      position: relative;
-      overflow: hidden;
-    }
-
-    svg { width: 100%; height: 100%; display: block; }
-
-    /* One-time smooth camera push-in: calc(var(--dur) + 1s) */
-    @keyframes cameraPushIn {
-      0% { transform: scale(1) translate(0px, 0px); }
-      100% { transform: scale(1.06) translate(0px, -14px); }
-    }
-    .camera-rig {
-      transform-origin: 485px 860px;
-      animation: cameraPushIn calc(var(--dur) + 1s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-    }
-
-    /* Comment Card Slide-In */
-    @keyframes cardSlideIn {
-      0% { transform: translateY(-45px); opacity: 0; }
-      18%, 100% { transform: translateY(0); opacity: 1; }
-    }
-    .comment-card {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: cardSlideIn calc(var(--dur) + 1s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    /* Red X Stamp slams onto the wrong answer */
-    @keyframes crossStamp {
-      0%, 42% { transform: scale(2.4) rotate(-18deg); opacity: 0; }
-      52%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
-    }
-    .wrong-stamp {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: crossStamp calc(var(--dur) + 1s) cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
-    }
-
-    /* Flowing saffron angavastra */
-    @keyframes capeFlow {
-      0%, 100% { transform: skewX(0deg) scaleX(1); }
-      50% { transform: skewX(-6deg) scaleX(1.04); }
-    }
-    .saffron-cape {
-      transform-origin: 365px 1030px;
-      animation: capeFlow 2.2s ease-in-out infinite;
-    }
-
-    /* Vikram speaking mouth (subtle vertical animation) */
-    @keyframes heroSpeak {
-      0%, 100% { transform: scaleY(0.25); }
-      50% { transform: scaleY(1.15); }
-    }
-    .hero-mouth {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: heroSpeak 0.38s ease-in-out infinite;
+    svg#stage {
+      width: 100%;
+      height: 100%;
+      max-width: 100vw;
+      max-height: 100vh;
+      display: block;
     }
   </style>
 </head>
 <body>
-  <div class="canvas-container">
-    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <!-- Rich Midnight Sky -->
-        <linearGradient id="nightSkyGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#040712" />
-          <stop offset="45%" stop-color="#111936" />
-          <stop offset="100%" stop-color="#221E4A" />
-        </linearGradient>
+  <svg id="stage" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Deep Midnight Indigo Sky -->
+      <linearGradient id="midnightSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#060B18"/>
+        <stop offset="48%" stop-color="#112240"/>
+        <stop offset="80%" stop-color="#1D3557"/>
+        <stop offset="100%" stop-color="#2A1E3D"/>
+      </linearGradient>
 
-        <!-- Vikram Skin & Royal Attire Gradients (EXACT REFERENCE MATCH) -->
-        <linearGradient id="vikramSkin" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#E59A5E" />
-          <stop offset="60%" stop-color="#D98A4E" />
-          <stop offset="100%" stop-color="#A85D2A" />
-        </linearGradient>
+      <!-- Silver Moon Glow -->
+      <radialGradient id="silverMoonGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.95"/>
+        <stop offset="45%" stop-color="#93C5FD" stop-opacity="0.4"/>
+        <stop offset="100%" stop-color="#93C5FD" stop-opacity="0"/>
+      </radialGradient>
 
-        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#FFF099" />
-          <stop offset="45%" stop-color="#FFD166" />
-          <stop offset="100%" stop-color="#D97706" />
-        </linearGradient>
+      <!-- Palace Sandstone Wall Gradient -->
+      <linearGradient id="palaceWall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#2D2338"/>
+        <stop offset="55%" stop-color="#1F1829"/>
+        <stop offset="100%" stop-color="#140E1C"/>
+      </linearGradient>
 
-        <linearGradient id="saffronClothGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#FF9F1C" />
-          <stop offset="55%" stop-color="#F77F00" />
-          <stop offset="100%" stop-color="#B84A00" />
-        </linearGradient>
+      <!-- Warm Palace Window Light -->
+      <linearGradient id="windowGlow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FFF3B0"/>
+        <stop offset="60%" stop-color="#F59E0B"/>
+        <stop offset="100%" stop-color="#B45309"/>
+      </linearGradient>
 
-        <linearGradient id="swordBladeGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#94A3B8" />
-          <stop offset="45%" stop-color="#F8FAFC" />
-          <stop offset="55%" stop-color="#E0FBFC" />
-          <stop offset="100%" stop-color="#64748B" />
-        </linearGradient>
+      <!-- Ornate Gold Frame Border -->
+      <linearGradient id="goldBorder" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F6C85F"/>
+        <stop offset="50%" stop-color="#E59838"/>
+        <stop offset="100%" stop-color="#B85D19"/>
+      </linearGradient>
 
-        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#FFD166" />
-          <stop offset="50%" stop-color="#E09F3E" />
-          <stop offset="100%" stop-color="#9E5A08" />
-        </linearGradient>
-      </defs>
+      <clipPath id="frameClip">
+        <rect x="44" y="44" width="992" height="1832" rx="28"/>
+      </clipPath>
+    </defs>
 
-      <!-- CAMERA RIG -->
-      <g class="camera-rig">
-        <rect x="-60" y="-60" width="1200" height="2040" fill="url(#nightSkyGrad)" />
+    <!-- Main Clipped Stage -->
+    <g clip-path="url(#frameClip)">
+      <!-- Background Sky -->
+      <rect x="0" y="0" width="1080" height="1920" fill="url(#midnightSky)"/>
 
-        <!-- Subtle Stars -->
-        <g fill="#FEF3C7" opacity="0.72">
-          <circle cx="150" cy="190" r="3" />
-          <circle cx="310" cy="150" r="2.5" />
-          <circle cx="770" cy="175" r="3.5" />
-          <circle cx="900" cy="280" r="2.5" />
-          <circle cx="140" cy="520" r="2" />
+      <!-- Twinkling Stars -->
+      <g id="starsGroup" fill="#FFFBEB"></g>
+
+      <!-- Moon & Halo -->
+      <circle cx="770" cy="390" r="290" fill="url(#silverMoonGlow)"/>
+      <circle cx="770" cy="390" r="130" fill="#FFFBEB" stroke="#1A110B" stroke-width="8"/>
+      <circle cx="735" cy="355" r="22" fill="#E2E8F0" opacity="0.5"/>
+      <circle cx="805" cy="410" r="28" fill="#E2E8F0" opacity="0.4"/>
+
+      <!-- Drifting Night Clouds -->
+      <g id="cloudsGroup" fill="#1E293B" opacity="0.65">
+        <path d="M 80 420 Q 150 370 230 390 Q 300 350 380 395 Q 450 385 480 430 L 80 430 Z"/>
+        <path d="M 620 490 Q 700 440 790 465 Q 870 430 950 475 L 980 510 L 600 510 Z"/>
+      </g>
+
+      <!-- Distant Flying Bats -->
+      <g id="batsGroup" fill="#090D16">
+        <path d="M 280 300 Q 294 282 308 298 Q 322 282 336 300 Q 320 295 308 306 Q 296 295 280 300 Z"/>
+        <path d="M 355 255 Q 366 242 377 253 Q 388 242 399 255 Q 386 251 377 259 Q 368 251 355 255 Z"/>
+      </g>
+
+      <!-- Camera Rig for Palace + Pan -->
+      <g id="cameraRig" transform="translate(0,0)">
+        <!-- Distant Hills -->
+        <path d="M 0 1160 Q 270 980 540 1090 Q 810 960 1080 1140 L 1080 1920 L 0 1920 Z" fill="#0F172A" stroke="#1A110B" stroke-width="6"/>
+
+        <!-- Grand Royal Palace Silhouette & Architecture -->
+        <g id="palaceGroup" stroke="#1A110B" stroke-width="8" stroke-linejoin="round">
+          <!-- Back Central Tall Dome -->
+          <rect x="440" y="640" width="200" height="440" fill="url(#palaceWall)"/>
+          <path d="M 430 640 Q 540 480 650 640 Z" fill="#3B234A"/>
+          <line x1="540" y1="435" x2="540" y2="510" stroke="#F6C85F" stroke-width="8"/>
+          <circle cx="540" cy="430" r="14" fill="#F6C85F"/>
+          <!-- Waving Royal Flag -->
+          <path id="royalFlag" d="M 540 442 L 625 462 L 540 485 Z" fill="#E63946" stroke="#1A110B" stroke-width="4"/>
+
+          <!-- Left & Right Chhatri Domes -->
+          <rect x="195" y="760" width="145" height="360" fill="url(#palaceWall)"/>
+          <path d="M 185 760 Q 267 640 350 760 Z" fill="#3B234A"/>
+          <circle cx="267" cy="632" r="10" fill="#F6C85F"/>
+
+          <rect x="740" y="760" width="145" height="360" fill="url(#palaceWall)"/>
+          <path d="M 730 760 Q 812 640 895 760 Z" fill="#3B234A"/>
+          <circle cx="812" cy="632" r="10" fill="#F6C85F"/>
+
+          <!-- Main Fort Ramparts & Battlements -->
+          <path d="M 90 950 L 990 950 L 990 1440 L 90 1440 Z" fill="url(#palaceWall)"/>
+          <path d="M 90 950 L 90 920 L 145 920 L 145 950 L 200 950 L 200 920 L 255 920 L 255 950 L 310 950 L 310 920 L 365 920 L 365 950 L 715 950 L 715 920 L 770 920 L 770 950 L 825 950 L 825 920 L 880 920 L 880 950 L 935 950 L 935 920 L 990 920 L 990 950" fill="#2A1E3D"/>
+
+          <!-- Glowing Jharokha Windows -->
+          <g fill="url(#windowGlow)" stroke="#1A110B" stroke-width="5">
+            <path d="M 490 735 Q 540 695 590 735 L 590 805 L 490 805 Z"/>
+            <path d="M 235 840 Q 267 810 300 840 L 300 895 L 235 895 Z"/>
+            <path d="M 780 840 Q 812 810 845 840 L 845 895 L 780 895 Z"/>
+            <path d="M 210 1030 Q 245 1000 280 1030 L 280 1095 L 210 1095 Z"/>
+            <path d="M 800 1030 Q 835 1000 870 1030 L 870 1095 L 800 1095 Z"/>
+          </g>
+
+          <!-- Grand Arched Palace Gate -->
+          <path d="M 420 1440 L 420 1200 Q 540 1080 660 1200 L 660 1440 Z" fill="#0B0710" stroke="#F6C85F" stroke-width="10"/>
+          <line x1="540" y1="1140" x2="540" y2="1440" stroke="#F6C85F" stroke-width="5" opacity="0.7"/>
         </g>
 
-        <!-- VIEWER COMMENT CARD (Safe Zone: x=485, y=405) -->
-        <g transform="translate(485, 405)">
-          <g class="comment-card">
-            <rect x="-335" y="-135" width="670" height="270" rx="28" fill="#1A0C0A" stroke="#FFD166" stroke-width="5.5" />
-            <!-- Viewer Avatar -->
-            <circle cx="-262" cy="-58" r="34" fill="#06D6A0" stroke="#1A110B" stroke-width="4" />
-            <text x="-262" y="-46" text-anchor="middle" fill="#1A110B" font-size="30" font-weight="800">S</text>
-            <!-- Viewer Handle -->
-            <text x="-208" y="-49" fill="#72EFDD" font-size="28" font-weight="700">@shinchan_sigma1560</text>
-            <!-- Inner Reply Box -->
-            <rect x="-295" y="-2" width="590" height="106" rx="18" fill="#0F0706" stroke="#E09F3E" stroke-width="3.5" />
-            <text x="-258" y="62" fill="#FFFBEB" font-size="36" font-weight="800">1 — दिव्यदृष्टि ज्ञानी</text>
+        <!-- Torch Stands at Gate -->
+        <g id="torches">
+          <rect x="372" y="1310" width="16" height="130" fill="#4A2C18" stroke="#1A110B" stroke-width="4"/>
+          <ellipse cx="380" cy="1295" rx="18" ry="28" fill="#FF9F1C" class="torchFlame"/>
+          <ellipse cx="380" cy="1298" rx="9" ry="15" fill="#FFF3B0"/>
 
-            <!-- Red X Wrong Stamp (Separate outer/inner <g>) -->
-            <g transform="translate(228, 51)">
-              <g class="wrong-stamp">
-                <circle r="35" fill="#DC2626" stroke="#FFE66D" stroke-width="4" />
-                <path d="M-12,-12 L12,12 M12,-12 L-12,12" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" />
-              </g>
-            </g>
-          </g>
+          <rect x="692" y="1310" width="16" height="130" fill="#4A2C18" stroke="#1A110B" stroke-width="4"/>
+          <ellipse cx="700" cy="1295" rx="18" ry="28" fill="#FF9F1C" class="torchFlame"/>
+          <ellipse cx="700" cy="1298" rx="9" ry="15" fill="#FFF3B0"/>
         </g>
 
-        <!-- RAJA VIKRAMADITYA (EXACT REFERENCE MATCH, NO NAME PLAQUE, CENTERED AT x=485) -->
-        <g transform="translate(-85, 0)">
-          <!-- Flowing Saffron Angavastra -->
-          <path class="saffron-cape"
-            d="M445,1035 C335,1125 245,1320 205,1550 C275,1532 325,1558 375,1525 C395,1355 440,1190 495,1085 Z"
-            fill="url(#saffronClothGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-          <path class="saffron-cape"
-            d="M216,1542 C275,1526 322,1550 372,1518"
-            fill="none" stroke="#FFD166" stroke-width="6" />
+        <!-- Courtyard Ground -->
+        <path d="M 0 1440 Q 540 1390 1080 1440 L 1080 1920 L 0 1920 Z" fill="#0D0A14" stroke="#1A110B" stroke-width="6"/>
+        <!-- Cobblestone Path -->
+        <path d="M 435 1440 L 645 1440 L 840 1920 L 240 1920 Z" fill="#1F1928" stroke="#2F263B" stroke-width="4"/>
 
-          <!-- Muscular Torso -->
-          <path d="M412,1032 C465,988 675,988 728,1038 C735,1115 695,1255 660,1445 L480,1445 C445,1255 405,1115 412,1032 Z"
-            fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
+        <!-- Expanding Screaming/Crying Soundwave Ripples from Palace Gate -->
+        <g id="soundwaves" fill="none" stroke-linecap="round">
+          <circle id="wave1" cx="540" cy="1330" r="80" stroke="#F87171" stroke-width="9" opacity="0.8"/>
+          <circle id="wave2" cx="540" cy="1330" r="140" stroke="#60A5FA" stroke-width="7" opacity="0.6"/>
+          <circle id="wave3" cx="540" cy="1330" r="200" stroke="#F87171" stroke-width="5" opacity="0.4"/>
+        </g>
 
-          <!-- Sculpted Pecs & Six-Pack Abs -->
-          <path d="M452,1130 Q522,1162 568,1122 M572,1122 Q618,1162 688,1130"
-            fill="none" stroke="#6E3512" stroke-width="5" stroke-linecap="round" />
-          <path d="M570,1125 L570,1360 M515,1215 Q545,1224 565,1215 M575,1215 Q595,1224 625,1215 M520,1275 Q548,1284 566,1275 M574,1275 Q592,1284 620,1275 M528,1335 Q550,1342 566,1335 M574,1335 Q590,1342 612,1335"
-            fill="none" stroke="#6E3512" stroke-width="3.8" stroke-linecap="round" />
-
-          <!-- Sacred Thread (Janeu) -->
-          <path d="M475,1010 Q568,1215 655,1415" fill="none" stroke="#FFFBEB" stroke-width="6.5" stroke-linecap="round" />
-          <path d="M475,1010 Q568,1215 655,1415" fill="none" stroke="#1A110B" stroke-width="2" stroke-dasharray="12 6" />
-
-          <!-- Royal Gold & Rudraksha Necklaces -->
-          <path d="M485,1012 Q570,1110 655,1015" fill="none" stroke="#78350F" stroke-width="9" stroke-linecap="round" />
-          <path d="M485,1012 Q570,1110 655,1015" fill="none" stroke="#FFD166" stroke-width="5.5" stroke-dasharray="10 8" stroke-linecap="round" />
-          <path d="M465,1018 Q570,1158 675,1022" fill="none" stroke="url(#goldCrownGrad)" stroke-width="11" stroke-linecap="round" />
-          <circle cx="570" cy="1096" r="15" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
-          <circle cx="570" cy="1096" r="7.5" fill="#06D6A0" />
-
-          <!-- Left Arm -->
-          <path d="M422,1036 C355,1062 325,1140 348,1208 C368,1245 412,1232 430,1185 L452,1108"
-            fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
-          <rect x="358" y="1088" width="52" height="17" rx="6" transform="rotate(-24 384 1096)"
-            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
-
-          <!-- Right Arm & Sword -->
-          <g>
-            <polygon points="745,1335 900,820 924,805 918,840 775,1345"
-              fill="url(#swordBladeGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
-            <line x1="760" y1="1340" x2="914" y2="822" stroke="#FFFFFF" stroke-width="3" />
-            <polygon points="912,812 918,790 924,812 946,818 924,824 918,846 912,824 890,818" fill="#FFFBEB" />
-
-            <rect x="715" y="1330" width="76" height="18" rx="6" transform="rotate(18 753 1339)"
-              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
-            <rect x="730" y="1345" width="24" height="58" rx="5" transform="rotate(18 742 1374)"
-              fill="#78350F" stroke="#1A110B" stroke-width="4" />
-            <circle cx="732" cy="1409" r="14" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
-
-            <path d="M715,1040 C778,1105 798,1230 770,1340 L720,1333 C728,1240 712,1160 678,1115 Z"
-              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
-            <rect x="716" y="1142" width="56" height="17" rx="6" transform="rotate(16 744 1150)"
-              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
-            <rect x="724" y="1303" width="50" height="21" rx="5" transform="rotate(12 749 1313)"
-              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
-          </g>
-
-          <!-- Royal Saffron Dhoti -->
-          <path d="M480,1440 L660,1440 L692,1880 L578,1880 L570,1625 L562,1880 L448,1880 Z"
-            fill="url(#saffronClothGrad)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
-          <path d="M518,1470 L498,1870 M546,1470 L538,1870 M596,1470 L608,1870 M626,1470 L648,1870"
-            stroke="#9A3412" stroke-width="4" />
-          <rect x="474" y="1428" width="192" height="32" rx="8"
-            fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
-          <circle cx="570" cy="1444" r="16" fill="#E63946" stroke="#1A110B" stroke-width="4" />
-
-          <!-- VIKRAMADITYA'S HEAD (WITH ANIMATED SPEAKING MOUTH) -->
-          <g>
-            <path d="M528,960 L612,960 L620,1028 L520,1028 Z" fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" />
-            <path d="M498,850 C470,900 470,975 498,1015 C516,990 520,940 520,900 Z" fill="#111827" stroke="#1A110B" stroke-width="5" />
-            <path d="M642,850 C670,900 670,975 642,1015 C624,990 620,940 620,900 Z" fill="#111827" stroke="#1A110B" stroke-width="5" />
-
-            <path d="M504,825 L636,825 L630,922 C626,962 592,990 570,990 C548,990 514,962 510,922 Z"
-              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-
-            <circle cx="500" cy="915" r="13" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
-            <circle cx="640" cy="915" r="13" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
-
-            <path d="M565,832 L575,832 L572,872 L568,872 Z" fill="#E63946" />
-            <circle cx="570" cy="879" r="4" fill="#FFD166" />
-
-            <path d="M520,882 Q540,874 558,885" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round" />
-            <path d="M582,885 Q600,874 620,882" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round" />
-
-            <ellipse cx="539" cy="898" rx="13.5" ry="8" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
-            <circle cx="541" cy="898" r="5" fill="#111827" />
-            <ellipse cx="601" cy="898" rx="13.5" ry="8" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
-            <circle cx="603" cy="898" r="5" fill="#111827" />
-
-            <path d="M570,892 L564,928 L576,931" fill="none" stroke="#6E3512" stroke-width="4.5" stroke-linecap="round" />
-            <path d="M534,948 Q555,936 570,944 Q585,936 606,948 Q590,956 570,949 Q550,956 534,948 Z" fill="#111827" />
-
-            <!-- Speaking Mouth (Vikram Lip-Sync) -->
-            <g transform="translate(570, 965)">
-              <ellipse class="hero-mouth" cx="0" cy="0" rx="16" ry="8" fill="#4A0418" stroke="#1A110B" stroke-width="2.5" />
-            </g>
-
-            <!-- Ornate Golden Mukut -->
-            <path d="M496,835 L508,765 L540,795 L570,730 L600,795 L632,765 L644,835 Z"
-              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-            <rect x="494" y="822" width="152" height="20" rx="6" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
-            <circle cx="570" cy="788" r="11" fill="#E63946" stroke="#1A110B" stroke-width="3" />
-            <circle cx="526" cy="832" r="6" fill="#06D6A0" />
-            <circle cx="570" cy="832" r="7" fill="#E63946" />
-            <circle cx="614" cy="832" r="6" fill="#06D6A0" />
-          </g>
+        <!-- Eerie Faint Woman Silhouette Near Gate -->
+        <g transform="translate(540, 1340)" fill="#1D1221" stroke="#F87171" stroke-width="3">
+          <circle cx="0" cy="-35" r="20"/>
+          <path d="M -28 85 C -24 25, -18 -10, 0 -10 C 18 -10, 24 25, 28 85 Z"/>
         </g>
       </g>
 
-      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
-      <g pointer-events="none">
-        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
-        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
-        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
-        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
-        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
-        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
-        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
-        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
-        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
-        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
-        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      <!-- Subtitle Pill (Safe Zone) -->
+      <g transform="translate(540, 275)">
+        <rect x="-415" y="-62" width="830" height="124" rx="28" fill="#1A110B" fill-opacity="0.9" stroke="#F6C85F" stroke-width="6"/>
+        <text x="0" y="14" text-anchor="middle" fill="#FFD166" font-size="44" font-weight="800">महल के बाहर चीख-चीखकर रोना!</text>
       </g>
-    </svg>
-  </div>
+    </g>
+
+    <!-- ==================== MITHILA FOLK-ART BORDER ==================== -->
+    <rect x="20" y="20" width="1040" height="1880" rx="34" fill="none" stroke="url(#goldBorder)" stroke-width="26"/>
+    <rect x="44" y="44" width="992" height="1832" rx="26" fill="none" stroke="#1A110B" stroke-width="10"/>
+    <rect x="33" y="33" width="1014" height="1854" rx="29" fill="none" stroke="#1A110B" stroke-width="5" stroke-dasharray="16 14"/>
+
+    <!-- Corner Rosettes -->
+    <g fill="#F6C85F" stroke="#1A110B" stroke-width="6">
+      <circle cx="52" cy="52" r="22"/><circle cx="52" cy="52" r="8" fill="#A61C24"/>
+      <circle cx="1028" cy="52" r="22"/><circle cx="1028" cy="52" r="8" fill="#A61C24"/>
+      <circle cx="52" cy="1868" r="22"/><circle cx="52" cy="1868" r="8" fill="#A61C24"/>
+      <circle cx="1028" cy="1868" r="22"/><circle cx="1028" cy="1868" r="8" fill="#A61C24"/>
+    </g>
+  </svg>
+
+  <script>
+    (function () {
+      const DURATION = 5.874;
+      const startTime = performance.now();
+      const svgNS = "http://www.w3.org/2000/svg";
+
+      const starsGroup = document.getElementById("starsGroup");
+      const cameraRig = document.getElementById("cameraRig");
+      const cloudsGroup = document.getElementById("cloudsGroup");
+      const batsGroup = document.getElementById("batsGroup");
+      const royalFlag = document.getElementById("royalFlag");
+      const wave1 = document.getElementById("wave1");
+      const wave2 = document.getElementById("wave2");
+      const wave3 = document.getElementById("wave3");
+
+      // Generate twinkling stars
+      const stars = [];
+      for (let i = 0; i < 28; i++) {
+        const c = document.createElementNS(svgNS, "circle");
+        const cx = 60 + Math.random() * 960;
+        const cy = 70 + Math.random() * 620;
+        const r = 1.5 + Math.random() * 3.5;
+        c.setAttribute("cx", cx);
+        c.setAttribute("cy", cy);
+        c.setAttribute("r", r);
+        starsGroup.appendChild(c);
+        stars.push({ el: c, phase: Math.random() * Math.PI * 2 });
+      }
+
+      function animateWave(el, t, offset) {
+        const p = (t * 0.65 + offset) % 1;
+        const r = 60 + p * 380;
+        const op = Math.max(0, 1 - p) * 0.85;
+        el.setAttribute("r", r.toFixed(1));
+        el.setAttribute("opacity", op.toFixed(2));
+      }
+
+      function tick(now) {
+        const elapsed = ((now - startTime) / 1000) % DURATION;
+        const p = elapsed / DURATION;
+
+        // Smooth downward pan & subtle zoom toward the palace gate
+        const scale = 1 + p * 0.08;
+        const panY = -p * 42;
+        cameraRig.setAttribute("transform", `translate(${(540 * (1 - scale)).toFixed(1)}, ${(980 * (1 - scale) + panY).toFixed(1)}) scale(${scale.toFixed(3)})`);
+
+        // Clouds & bats drift
+        cloudsGroup.setAttribute("transform", `translate(${(elapsed * 14).toFixed(1)}, 0)`);
+        batsGroup.setAttribute("transform", `translate(${(-elapsed * 26).toFixed(1)}, ${(Math.sin(elapsed * 3) * 14).toFixed(1)})`);
+
+        // Waving palace flag
+        const waveY = Math.sin(elapsed * 6) * 12;
+        royalFlag.setAttribute("d", `M 540 442 L 625 ${(462 + waveY).toFixed(1)} L 540 485 Z`);
+
+        // Twinkling stars
+        for (const s of stars) {
+          s.el.setAttribute("opacity", (0.35 + Math.abs(Math.sin(elapsed * 2.5 + s.phase)) * 0.65).toFixed(2));
+        }
+
+        // Expanding crying soundwave ripples from palace gate
+        animateWave(wave1, elapsed, 0);
+        animateWave(wave2, elapsed, 0.33);
+        animateWave(wave3, elapsed, 0.66);
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
 </body>
 </html>

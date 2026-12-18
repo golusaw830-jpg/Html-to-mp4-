@@ -3,364 +3,309 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Episode 3 Reply - Scene 5 (5.587s)</title>
+  <title>Scene 5 - Rajlaxmi at Palace Gate (6.279s)</title>
   <style>
-    :root { --dur: 5.587s; }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #050814;
-      font-family: 'Noto Sans Devanagari', sans-serif;
+      background: #070B18;
       display: flex;
       align-items: center;
       justify-content: center;
+      font-family: "Noto Sans Devanagari", "Segoe UI", sans-serif;
     }
-
-    .canvas-container {
-      width: min(100vw, calc(100vh * 9 / 16));
-      height: min(100vh, calc(100vw * 16 / 9));
-      position: relative;
-      overflow: hidden;
-    }
-
-    svg { width: 100%; height: 100%; display: block; }
-
-    /* One-time smooth camera push-in: calc(var(--dur) + 1s) */
-    @keyframes cameraPushIn {
-      0% { transform: scale(1) translate(0px, 0px); }
-      100% { transform: scale(1.06) translate(0px, -16px); }
-    }
-    .camera-rig {
-      transform-origin: 485px 860px;
-      animation: cameraPushIn calc(var(--dur) + 1s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-    }
-
-    /* Top Title Banner Pop */
-    @keyframes bannerPop {
-      0% { transform: scale(0.8) translateY(-18px); opacity: 0; }
-      18%, 100% { transform: scale(1) translateY(0); opacity: 1; }
-    }
-    .title-banner {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: bannerPop calc(var(--dur) + 1s) cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
-    }
-
-    /* Dharma Scale tilts down on the right (Dharma/Justice heavier) & Gyani side rises up (lighter) */
-    @keyframes scaleBeamTilt {
-      0%, 18% { transform: rotate(0deg); }
-      45%, 100% { transform: rotate(11deg); }
-    }
-    .scale-beam {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: scaleBeamTilt calc(var(--dur) + 1s) cubic-bezier(0.22, 1.1, 0.36, 1) forwards;
-    }
-
-    /* Counter-rotate left pan so Gyani stays upright while rising */
-    @keyframes leftPanCounter {
-      0%, 18% { transform: rotate(0deg); }
-      45%, 100% { transform: rotate(-11deg); }
-    }
-    .left-pan-inner {
-      transform-box: fill-box;
-      transform-origin: top center;
-      animation: leftPanCounter calc(var(--dur) + 1s) cubic-bezier(0.22, 1.1, 0.36, 1) forwards;
-    }
-
-    /* Counter-rotate right pan so Dharma Emblem stays upright while going down */
-    @keyframes rightPanCounter {
-      0%, 18% { transform: rotate(0deg); }
-      45%, 100% { transform: rotate(-11deg); }
-    }
-    .right-pan-inner {
-      transform-box: fill-box;
-      transform-origin: top center;
-      animation: rightPanCounter calc(var(--dur) + 1s) cubic-bezier(0.22, 1.1, 0.36, 1) forwards;
-    }
-
-    /* Red Rejection Overlay fades in over Gyani */
-    @keyframes rejectFade {
-      0%, 42% { opacity: 0; transform: scale(0.7); }
-      56%, 100% { opacity: 1; transform: scale(1); }
-    }
-    .reject-cross {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: rejectFade calc(var(--dur) + 1s) cubic-bezier(0.22, 1.2, 0.36, 1) forwards;
-    }
-
-    /* Subtle Third Eye pulse on Gyani */
-    @keyframes thirdEyePulse {
-      0%, 100% { opacity: 0.75; }
-      50% { opacity: 1; filter: drop-shadow(0 0 8px #00F5D4); }
-    }
-    .divine-third-eye { animation: thirdEyePulse 1.8s ease-in-out infinite; }
-
-    /* Vikram speaking mouth (subtle vertical animation) */
-    @keyframes heroSpeak {
-      0%, 100% { transform: scaleY(0.25); }
-      50% { transform: scaleY(1.15); }
-    }
-    .hero-mouth {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: heroSpeak 0.38s ease-in-out infinite;
+    svg#stage {
+      width: 100%;
+      height: 100%;
+      max-width: 100vw;
+      max-height: 100vh;
+      display: block;
     }
   </style>
 </head>
 <body>
-  <div class="canvas-container">
-    <svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="bgSky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#040712" />
-          <stop offset="40%" stop-color="#111936" />
-          <stop offset="72%" stop-color="#221E4A" />
-          <stop offset="100%" stop-color="#070B14" />
-        </linearGradient>
+  <svg id="stage" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Deep Midnight Indigo Night Sky -->
+      <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#050914"/>
+        <stop offset="55%" stop-color="#101D38"/>
+        <stop offset="100%" stop-color="#221933"/>
+      </linearGradient>
 
-        <!-- EXACT REFERENCE: Divyadrishti Gyani Gradients -->
-        <linearGradient id="suitorSkin" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#E59A5E" />
-          <stop offset="65%" stop-color="#D4844A" />
-          <stop offset="100%" stop-color="#9E5625" />
-        </linearGradient>
-        <linearGradient id="gyaniBlueGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#60A5FA" />
-          <stop offset="52%" stop-color="#1D4ED8" />
-          <stop offset="100%" stop-color="#172554" />
-        </linearGradient>
+      <!-- Golden Divine Aura Behind Rajlaxmi -->
+      <radialGradient id="divineHalo" cx="50%" cy="46%" r="50%">
+        <stop offset="0%" stop-color="#FFF3B0" stop-opacity="0.92"/>
+        <stop offset="42%" stop-color="#FFD166" stop-opacity="0.45"/>
+        <stop offset="78%" stop-color="#F59E0B" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#101D38" stop-opacity="0"/>
+      </radialGradient>
 
-        <!-- EXACT REFERENCE: Raja Vikramaditya Gradients -->
-        <linearGradient id="vikramSkin" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#E59A5E" />
-          <stop offset="60%" stop-color="#D98A4E" />
-          <stop offset="100%" stop-color="#A85D2A" />
-        </linearGradient>
-        <linearGradient id="saffronClothGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#FF9F1C" />
-          <stop offset="55%" stop-color="#F77F00" />
-          <stop offset="100%" stop-color="#B84A00" />
-        </linearGradient>
+      <!-- Rajlaxmi Skin & Royal Crimson-Gold Attire -->
+      <linearGradient id="goddessSkin" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F7C59F"/>
+        <stop offset="65%" stop-color="#E59A5E"/>
+        <stop offset="100%" stop-color="#B86B35"/>
+      </linearGradient>
 
-        <linearGradient id="goldCrownGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#FFF099" />
-          <stop offset="45%" stop-color="#FFD166" />
-          <stop offset="100%" stop-color="#D97706" />
-        </linearGradient>
+      <linearGradient id="crimsonSaree" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#C81E1E"/>
+        <stop offset="55%" stop-color="#9B1C1C"/>
+        <stop offset="100%" stop-color="#4C0A0A"/>
+      </linearGradient>
 
-        <linearGradient id="borderGold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#FFD166" />
-          <stop offset="50%" stop-color="#E09F3E" />
-          <stop offset="100%" stop-color="#9E5A08" />
-        </linearGradient>
+      <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FFF099"/>
+        <stop offset="50%" stop-color="#F6C85F"/>
+        <stop offset="100%" stop-color="#B85D19"/>
+      </linearGradient>
 
-        <clipPath id="gyaniClip">
-          <circle cx="0" cy="0" r="68" />
-        </clipPath>
-      </defs>
+      <linearGradient id="fireTearGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FFF3B0"/>
+        <stop offset="45%" stop-color="#FF9F1C"/>
+        <stop offset="100%" stop-color="#E63946"/>
+      </linearGradient>
 
-      <!-- CAMERA RIG -->
-      <g class="camera-rig">
-        <rect x="-60" y="-60" width="1200" height="2040" fill="url(#bgSky)" />
+      <linearGradient id="goldBorder" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F6C85F"/>
+        <stop offset="50%" stop-color="#E59838"/>
+        <stop offset="100%" stop-color="#B85D19"/>
+      </linearGradient>
 
-        <!-- Subtle Stars -->
-        <g fill="#FEF3C7" opacity="0.72">
-          <circle cx="150" cy="180" r="3" />
-          <circle cx="310" cy="145" r="2.5" />
-          <circle cx="770" cy="175" r="3.5" />
-          <circle cx="900" cy="280" r="2.5" />
+      <clipPath id="frameClip">
+        <rect x="44" y="44" width="992" height="1832" rx="28"/>
+      </clipPath>
+    </defs>
+
+    <g clip-path="url(#frameClip)">
+      <!-- Night Sky Backdrop -->
+      <rect x="0" y="0" width="1080" height="1920" fill="url(#nightSky)"/>
+
+      <!-- Camera Rig (Slow Dramatic Push-In) -->
+      <g id="cameraRig" transform="translate(0,0)">
+        <!-- Massive Palace Gate Background -->
+        <g stroke="#1A110B" stroke-width="10" stroke-linejoin="round">
+          <rect x="44" y="240" width="992" height="1380" fill="#1E1728"/>
+          <!-- Grand Arched Doorway -->
+          <path d="M 190 1540 L 190 760 Q 540 420 890 760 L 890 1540 Z" fill="#0E0A14" stroke="#F6C85F" stroke-width="12"/>
+          <!-- Carved Side Pillars -->
+          <rect x="110" y="680" width="76" height="860" fill="#2D223B"/>
+          <rect x="894" y="680" width="76" height="860" fill="#2D223B"/>
         </g>
 
-        <!-- TOP BANNER (Safe Zone x=485, y=245) -->
-        <g transform="translate(485, 245)">
-          <g class="title-banner">
-            <rect x="-325" y="-44" width="650" height="88" rx="44" fill="#2B1410" stroke="#FFD166" stroke-width="5" />
-            <text x="0" y="13" text-anchor="middle" fill="#FFE66D" font-size="34" font-weight="800">धर्म और न्याय का तराज़ू ⚖️</text>
+        <!-- Glowing Divine Halo Behind Rajlaxmi -->
+        <circle id="haloOuter" cx="540" cy="830" r="390" fill="url(#divineHalo)"/>
+        <circle cx="540" cy="830" r="245" fill="none" stroke="#FFD166" stroke-width="5" stroke-dasharray="20 14" opacity="0.72"/>
+
+        <!-- Courtyard Ground -->
+        <path d="M 0 1510 Q 540 1455 1080 1510 L 1080 1920 L 0 1920 Z" fill="#0B0812" stroke="#1A110B" stroke-width="6"/>
+
+        <!-- ==================== RAJLAXMI (DIVINE, SILENT IN SCENE 5) ==================== -->
+        <g id="rajlaxmiGroup" transform="translate(540, 1020)">
+          <!-- Long Flowing Hair (Behind Shoulders & Saree) -->
+          <path d="M -135 -180 C -195 -60, -215 160, -190 360 C -165 440, -125 480, -85 495 L 85 495 C 125 480, 165 440, 190 360 C 215 160, 195 -60, 135 -180 Z" fill="#140D1A" stroke="#1A110B" stroke-width="9"/>
+          <path d="M -150 -40 Q -175 140 -150 320 M 150 -40 Q 175 140 150 320" fill="none" stroke="#2D1F38" stroke-width="5" stroke-linecap="round"/>
+
+          <!-- Flowing Crimson & Gold Pallu / Veil -->
+          <path d="M -210 50 C -265 190, -255 390, -220 510 L 220 510 C 255 390, 265 190, 210 50 Z" fill="url(#crimsonSaree)" stroke="#1A110B" stroke-width="10" stroke-linejoin="round"/>
+          <!-- Golden Border Trim on Saree -->
+          <path d="M -185 110 Q 0 240 185 110" fill="none" stroke="url(#goldTrim)" stroke-width="16" stroke-linecap="round"/>
+
+          <!-- Torso & Arms Folded Gently -->
+          <path d="M -135 90 C -115 45, 115 45, 135 90 L 165 495 L -165 495 Z" fill="url(#crimsonSaree)" stroke="#1A110B" stroke-width="9"/>
+          <!-- Ornate Gold Necklace & Mala -->
+          <path d="M -78 68 Q 0 165 78 68" fill="none" stroke="url(#goldTrim)" stroke-width="12" stroke-linecap="round"/>
+          <path d="M -98 76 Q 0 230 98 76" fill="none" stroke="#FFF3B0" stroke-width="8" stroke-dasharray="14 8" stroke-linecap="round"/>
+          <circle cx="0" cy="148" r="14" fill="#06D6A0" stroke="#1A110B" stroke-width="4"/>
+
+          <!-- Neck -->
+          <rect x="-38" y="-22" width="76" height="82" rx="22" fill="url(#goddessSkin)" stroke="#1A110B" stroke-width="8"/>
+
+          <!-- Head & Graceful Features -->
+          <g id="headGroup" transform="translate(0, -145)">
+            <!-- Dark Hair Crown & Side Locks -->
+            <path d="M -128 30 C -142 -128, 142 -128, 128 30 C 110 95, -110 95, -128 30 Z" fill="#18121E" stroke="#1A110B" stroke-width="8"/>
+            <!-- Face (Refined Oval Shape) -->
+            <path d="M -86 -82 L 86 -82 C 86 -10, 74 48, 56 82 C 36 116, 18 126, 0 126 C -18 126, -36 116, -56 82 C -74 48, -86 -10, -86 -82 Z" fill="url(#goddessSkin)" stroke="#1A110B" stroke-width="9"/>
+
+            <!-- Soft Cheek Blush -->
+            <ellipse cx="-48" cy="36" rx="16" ry="9" fill="#E63946" opacity="0.22"/>
+            <ellipse cx="48" cy="36" rx="16" ry="9" fill="#E63946" opacity="0.22"/>
+
+            <!-- Golden Jhumkas -->
+            <circle cx="-90" cy="18" r="16" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="4"/>
+            <path d="M -100 32 L -80 32 L -74 52 L -106 52 Z" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="3"/>
+            <circle cx="90" cy="18" r="16" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="4"/>
+            <path d="M 80 32 L 100 32 L 106 52 L 74 52 Z" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="3"/>
+
+            <!-- Royal Golden Mukut & Maang Tikka -->
+            <path d="M -94 -72 L -74 -165 L -32 -125 L 0 -202 L 32 -125 L 74 -165 L 94 -72 Z" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="8" stroke-linejoin="round"/>
+            <rect x="-98" y="-82" width="196" height="22" rx="8" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="6"/>
+            <circle cx="0" cy="-140" r="12" fill="#E63946" stroke="#1A110B" stroke-width="4"/>
+            <line x1="0" y1="-60" x2="0" y2="-44" stroke="#F6C85F" stroke-width="5"/>
+            <circle cx="0" cy="-42" r="7" fill="#FFF3B0" stroke="#1A110B" stroke-width="2.5"/>
+
+            <!-- Sorrowful Bindi -->
+            <circle cx="0" cy="-28" r="9" fill="#E63946" stroke="#1A110B" stroke-width="2.5"/>
+
+            <!-- Arched Graceful Eyebrows -->
+            <path d="M -64 -18 Q -38 -32 -14 -12" fill="none" stroke="#1A110B" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M 64 -18 Q 38 -32 14 -12" fill="none" stroke="#1A110B" stroke-width="6.5" stroke-linecap="round"/>
+
+            <!-- Luminous Winged Eyes (Shift to fiery glow on pause) -->
+            <path d="M -58 6 Q -36 -14 -16 4" fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round"/>
+            <ellipse id="eyeL" cx="-36" cy="5" rx="18" ry="12" fill="#FFFFFF" stroke="#1A110B" stroke-width="4"/>
+            <circle cx="-36" cy="5" r="7" fill="#1A110B"/>
+            <circle cx="-33" cy="2" r="2.5" fill="#FFFFFF"/>
+
+            <path d="M 58 6 Q 36 -14 16 4" fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round"/>
+            <ellipse id="eyeR" cx="36" cy="5" rx="18" ry="12" fill="#FFFFFF" stroke="#1A110B" stroke-width="4"/>
+            <circle cx="36" cy="5" r="7" fill="#1A110B"/>
+            <circle cx="39" cy="2" r="2.5" fill="#FFFFFF"/>
+
+            <!-- Tears turning into Fire Drops -->
+            <g id="tearsGroup">
+              <path id="tearL" d="M -38 20 Q -48 44 -38 56 Q -28 44 -38 20 Z" fill="#72EFDD" stroke="#0E7490" stroke-width="3"/>
+              <path id="tearR" d="M 38 20 Q 28 44 38 56 Q 48 44 38 20 Z" fill="#72EFDD" stroke="#0E7490" stroke-width="3"/>
+            </g>
+
+            <!-- Delicate Nose & Golden Nath (Nose Ring) -->
+            <path d="M 0 2 L -6 38 L 6 42" fill="none" stroke="#8C4A22" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="14" cy="44" r="10" fill="none" stroke="#F6C85F" stroke-width="3.5"/>
+
+            <!-- Soft Sorrowful Lips -->
+            <path d="M -24 68 Q 0 56 24 68 Q 0 78 -24 68 Z" fill="#9B1C1C" stroke="#1A110B" stroke-width="3"/>
           </g>
         </g>
 
-        <!-- GOLDEN SCALE OF DHARMA (Center Pivot at x=485, y=460) -->
-        <g transform="translate(485, 460)">
-          <!-- Center Pillar -->
-          <rect x="-14" y="0" width="28" height="440" rx="8" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
-          <path d="M-95,440 L95,440 L75,395 L-75,395 Z" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
-
-          <!-- Pivot Ornament -->
-          <circle cx="0" cy="0" r="24" fill="#DC2626" stroke="#FFD166" stroke-width="5" />
-
-          <!-- Tilting Beam -->
-          <g class="scale-beam">
-            <rect x="-255" y="-12" width="510" height="24" rx="12" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
-            <circle cx="-245" cy="0" r="14" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
-            <circle cx="245" cy="0" r="14" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
-
-            <!-- LEFT PAN: Divyadrishti Gyani (Lighter -> Rises Up) -->
-            <g transform="translate(-245, 0)">
-              <g class="left-pan-inner">
-                <!-- Chains -->
-                <line x1="0" y1="0" x2="-78" y2="165" stroke="#FFD166" stroke-width="4" stroke-dasharray="10 6" />
-                <line x1="0" y1="0" x2="78" y2="165" stroke="#FFD166" stroke-width="4" stroke-dasharray="10 6" />
-                <!-- Golden Pan Dish -->
-                <path d="M-92,165 Q0,210 92,165 Z" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
-
-                <!-- Gyani Medallion on Left Pan -->
-                <g transform="translate(0, 95)">
-                  <circle r="72" fill="#0F2557" stroke="#60A5FA" stroke-width="5" />
-                  <g clip-path="url(#gyaniClip)">
-                    <g transform="scale(0.85) translate(-540, -985)">
-                      <!-- Torso & Angavastra -->
-                      <path d="M432,1095 C475,1065 605,1065 648,1095 L638,1330 L442,1330 Z"
-                        fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-                      <path d="M432,1095 C475,1084 548,1188 625,1330 L442,1330 Z"
-                        fill="url(#gyaniBlueGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
-                      <!-- Head -->
-                      <rect x="516" y="1032" width="48" height="58" fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5" />
-                      <path d="M484,905 L596,905 L592,1002 C588,1042 560,1062 540,1062 C520,1062 492,1042 488,1002 Z"
-                        fill="url(#suitorSkin)" stroke="#1A110B" stroke-width="5.5" stroke-linejoin="round" />
-                      <path d="M480,942 C476,880 604,880 604,942 C578,912 502,912 480,942 Z"
-                        fill="#111827" stroke="#1A110B" stroke-width="5" />
-                      <circle cx="496" cy="888" r="22" fill="#111827" stroke="#1A110B" stroke-width="5" />
-                      <g class="divine-third-eye">
-                        <path d="M522,924 Q540,910 558,924 Q540,938 522,924 Z" fill="#00F5D4" stroke="#FFD166" stroke-width="3" />
-                        <circle cx="540" cy="924" r="5.5" fill="#0F2557" />
-                      </g>
-                      <path d="M500,956 Q518,948 534,958" fill="none" stroke="#111827" stroke-width="5" stroke-linecap="round" />
-                      <path d="M546,958 Q562,948 580,956" fill="none" stroke="#111827" stroke-width="5" stroke-linecap="round" />
-                      <path d="M504,974 Q518,982 532,974" fill="none" stroke="#1A110B" stroke-width="4" stroke-linecap="round" />
-                      <path d="M548,974 Q562,982 576,974" fill="none" stroke="#1A110B" stroke-width="4" stroke-linecap="round" />
-                      <path d="M540,972 L536,1000 L545,1002" fill="none" stroke="#8C4A19" stroke-width="4" stroke-linecap="round" />
-                      <path d="M524,1022 Q540,1032 556,1022" fill="none" stroke="#1A110B" stroke-width="4" stroke-linecap="round" />
-                    </g>
-                  </g>
-
-                  <!-- Red X Rejection Stamp -->
-                  <g class="reject-cross">
-                    <circle r="72" fill="#991B1B" opacity="0.45" />
-                    <path d="M-28,-28 L28,28 M28,-28 L-28,28" stroke="#FCA5A5" stroke-width="11" stroke-linecap="round" />
-                  </g>
-                </g>
-
-                <!-- Hindi Name Tag -->
-                <rect x="-112" y="198" width="224" height="44" rx="22" fill="#0F2557" stroke="#60A5FA" stroke-width="3.5" />
-                <text x="0" y="228" text-anchor="middle" fill="#FFFBEB" font-size="22" font-weight="800">दिव्यदृष्टि ज्ञानी</text>
-              </g>
-            </g>
-
-            <!-- RIGHT PAN: Dharma & Justice (Heavier -> Goes Down) -->
-            <g transform="translate(245, 0)">
-              <g class="right-pan-inner">
-                <!-- Chains -->
-                <line x1="0" y1="0" x2="-78" y2="165" stroke="#FFD166" stroke-width="4" stroke-dasharray="10 6" />
-                <line x1="0" y1="0" x2="78" y2="165" stroke="#FFD166" stroke-width="4" stroke-dasharray="10 6" />
-                <!-- Golden Pan Dish -->
-                <path d="M-92,165 Q0,210 92,165 Z" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" stroke-linejoin="round" />
-
-                <!-- Glowing Dharma Emblem on Right Pan -->
-                <g transform="translate(0, 96)">
-                  <circle r="68" fill="#064E3B" stroke="#FFD166" stroke-width="5" />
-                  <polygon points="0,-46 14,-14 46,0 14,14 0,46 -14,14 -46,0 -14,-14" fill="#FFD166" stroke="#1A110B" stroke-width="3" />
-                  <circle r="14" fill="#06D6A0" stroke="#1A110B" stroke-width="3" />
-                </g>
-
-                <!-- Label -->
-                <rect x="-105" y="198" width="210" height="44" rx="22" fill="#064E3B" stroke="#34D399" stroke-width="3.5" />
-                <text x="0" y="228" text-anchor="middle" fill="#A7F3D0" font-size="23" font-weight="800">धर्म और न्याय</text>
-              </g>
-            </g>
+        <!-- ==================== ANIMATED PALACE DOORS (OPENING) ==================== -->
+        <g id="doorsGroup" stroke="#1A110B" stroke-width="8" stroke-linejoin="round">
+          <!-- Left Heavy Wooden Door -->
+          <g id="leftDoor">
+            <rect x="190" y="640" width="350" height="900" fill="#3B1E14"/>
+            <rect x="218" y="680" width="294" height="820" fill="none" stroke="#F6C85F" stroke-width="5" opacity="0.7"/>
+            <circle cx="495" cy="1100" r="22" fill="#F6C85F"/>
+          </g>
+          <!-- Right Heavy Wooden Door -->
+          <g id="rightDoor">
+            <rect x="540" y="640" width="350" height="900" fill="#3B1E14"/>
+            <rect x="568" y="680" width="294" height="820" fill="none" stroke="#F6C85F" stroke-width="5" opacity="0.7"/>
+            <circle cx="585" cy="1100" r="22" fill="#F6C85F"/>
           </g>
         </g>
 
-        <!-- Explanatory Strip -->
-        <g transform="translate(485, 975)">
-          <rect x="-320" y="-36" width="640" height="72" rx="36" fill="#2B1410" stroke="#DC2626" stroke-width="4" />
-          <text x="0" y="11" text-anchor="middle" fill="#FCA5A5" font-size="29" font-weight="800">सुनने में सही... पर धर्म पर नहीं टिकता!</text>
-        </g>
-
-        <!-- RAJA VIKRAMADITYA (EXACT REFERENCE FACE & TORSO FROM scene1_2.html, centered at x=485) -->
-        <g transform="translate(-85, 425)">
-          <!-- Flowing Saffron Angavastra -->
-          <path d="M445,1035 C335,1125 245,1320 205,1550 C275,1532 325,1558 375,1525 C395,1355 440,1190 495,1085 Z"
-            fill="url(#saffronClothGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-
-          <!-- Muscular Torso -->
-          <path d="M412,1032 C465,988 675,988 728,1038 C735,1115 695,1255 660,1445 L480,1445 C445,1255 405,1115 412,1032 Z"
-            fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="7" stroke-linejoin="round" />
-
-          <!-- Sacred Thread (Janeu) -->
-          <path d="M475,1010 Q568,1215 655,1415" fill="none" stroke="#FFFBEB" stroke-width="6.5" stroke-linecap="round" />
-          <path d="M475,1010 Q568,1215 655,1415" fill="none" stroke="#1A110B" stroke-width="2" stroke-dasharray="12 6" />
-
-          <!-- Royal Gold & Rudraksha Necklaces -->
-          <path d="M485,1012 Q570,1110 655,1015" fill="none" stroke="#78350F" stroke-width="9" stroke-linecap="round" />
-          <path d="M485,1012 Q570,1110 655,1015" fill="none" stroke="#FFD166" stroke-width="5.5" stroke-dasharray="10 8" stroke-linecap="round" />
-          <path d="M465,1018 Q570,1158 675,1022" fill="none" stroke="url(#goldCrownGrad)" stroke-width="11" stroke-linecap="round" />
-          <circle cx="570" cy="1096" r="15" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
-          <circle cx="570" cy="1096" r="7.5" fill="#06D6A0" />
-
-          <!-- EXACT REFERENCE VIKRAMADITYA HEAD -->
-          <g>
-            <path d="M528,960 L612,960 L620,1028 L520,1028 Z" fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" />
-            <path d="M498,850 C470,900 470,975 498,1015 C516,990 520,940 520,900 Z" fill="#111827" stroke="#1A110B" stroke-width="5" />
-            <path d="M642,850 C670,900 670,975 642,1015 C624,990 620,940 620,900 Z" fill="#111827" stroke="#1A110B" stroke-width="5" />
-
-            <path d="M504,825 L636,825 L630,922 C626,962 592,990 570,990 C548,990 514,962 510,922 Z"
-              fill="url(#vikramSkin)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-
-            <circle cx="500" cy="915" r="13" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
-            <circle cx="640" cy="915" r="13" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="4" />
-
-            <path d="M565,832 L575,832 L572,872 L568,872 Z" fill="#E63946" />
-            <circle cx="570" cy="879" r="4" fill="#FFD166" />
-
-            <path d="M520,882 Q540,874 558,885" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round" />
-            <path d="M582,885 Q600,874 620,882" fill="none" stroke="#111827" stroke-width="7" stroke-linecap="round" />
-
-            <ellipse cx="539" cy="898" rx="13.5" ry="8" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
-            <circle cx="541" cy="898" r="5" fill="#111827" />
-            <ellipse cx="601" cy="898" rx="13.5" ry="8" fill="#FFFFFF" stroke="#1A110B" stroke-width="3" />
-            <circle cx="603" cy="898" r="5" fill="#111827" />
-
-            <path d="M570,892 L564,928 L576,931" fill="none" stroke="#6E3512" stroke-width="4.5" stroke-linecap="round" />
-            <path d="M534,948 Q555,936 570,944 Q585,936 606,948 Q590,956 570,949 Q550,956 534,948 Z" fill="#111827" />
-
-            <!-- Speaking Mouth (Vikram Lip-Sync) -->
-            <g transform="translate(570, 965)">
-              <ellipse class="hero-mouth" cx="0" cy="0" rx="16" ry="8" fill="#4A0418" stroke="#1A110B" stroke-width="2.5" />
-            </g>
-
-            <!-- Ornate Golden Mukut -->
-            <path d="M496,835 L508,765 L540,795 L570,730 L600,795 L632,765 L644,835 Z"
-              fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="6" stroke-linejoin="round" />
-            <rect x="494" y="822" width="152" height="20" rx="6" fill="url(#goldCrownGrad)" stroke="#1A110B" stroke-width="5" />
-            <circle cx="570" cy="788" r="11" fill="#E63946" stroke="#1A110B" stroke-width="3" />
-            <circle cx="526" cy="832" r="6" fill="#06D6A0" />
-            <circle cx="570" cy="832" r="7" fill="#E63946" />
-            <circle cx="614" cy="832" r="6" fill="#06D6A0" />
-          </g>
-        </g>
+        <!-- Rising Fire Embers (Activate after pause) -->
+        <g id="embersGroup"></g>
       </g>
 
-      <!-- ORNATE AMAR CHITRA KATHA GOLDEN FRAME BORDER -->
-      <g pointer-events="none">
-        <rect x="0" y="0" width="1080" height="1920" fill="none" stroke="#1A110B" stroke-width="36" />
-        <rect x="22" y="22" width="1036" height="1876" rx="18" fill="none" stroke="url(#borderGold)" stroke-width="14" />
-        <rect x="40" y="40" width="1000" height="1840" rx="12" fill="none" stroke="#FFD166" stroke-width="3" stroke-dasharray="18 10" />
-        <path d="M22,130 Q22,22 130,22 L95,22 Q45,45 22,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
-        <circle cx="52" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
-        <path d="M1058,130 Q1058,22 950,22 L985,22 Q1035,45 1058,95 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
-        <circle cx="1028" cy="52" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
-        <path d="M22,1790 Q22,1898 130,1898 L95,1898 Q45,1875 22,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
-        <circle cx="52" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
-        <path d="M1058,1790 Q1058,1898 950,1898 L985,1898 Q1035,1875 1058,1825 Z" fill="#FFD166" stroke="#1A110B" stroke-width="4" />
-        <circle cx="1028" cy="1868" r="10" fill="#E63946" stroke="#1A110B" stroke-width="3" />
+      <!-- Subtitle Pill (Safe Zone) -->
+      <g transform="translate(540, 275)">
+        <rect x="-425" y="-62" width="850" height="124" rx="28" fill="#1A110B" fill-opacity="0.92" stroke="#F6C85F" stroke-width="6"/>
+        <text x="0" y="14" text-anchor="middle" fill="#FFD166" font-size="42" font-weight="800">आँसू नहीं... दुख की आग!</text>
       </g>
-    </svg>
-  </div>
+    </g>
+
+    <!-- MITHILA FOLK-ART BORDER -->
+    <rect x="20" y="20" width="1040" height="1880" rx="34" fill="none" stroke="url(#goldBorder)" stroke-width="26"/>
+    <rect x="44" y="44" width="992" height="1832" rx="26" fill="none" stroke="#1A110B" stroke-width="10"/>
+    <rect x="33" y="33" width="1014" height="1854" rx="29" fill="none" stroke="#1A110B" stroke-width="5" stroke-dasharray="16 14"/>
+
+    <g fill="#F6C85F" stroke="#1A110B" stroke-width="6">
+      <circle cx="52" cy="52" r="22"/><circle cx="52" cy="52" r="8" fill="#A61C24"/>
+      <circle cx="1028" cy="52" r="22"/><circle cx="1028" cy="52" r="8" fill="#A61C24"/>
+      <circle cx="52" cy="1868" r="22"/><circle cx="52" cy="1868" r="8" fill="#A61C24"/>
+      <circle cx="1028" cy="1868" r="22"/><circle cx="1028" cy="1868" r="8" fill="#A61C24"/>
+    </g>
+  </svg>
+
+  <script>
+    (function () {
+      const DURATION = 6.279;
+      const startTime = performance.now();
+      const svgNS = "http://www.w3.org/2000/svg";
+
+      const cameraRig = document.getElementById("cameraRig");
+      const haloOuter = document.getElementById("haloOuter");
+      const tearL = document.getElementById("tearL");
+      const tearR = document.getElementById("tearR");
+      const eyeL = document.getElementById("eyeL");
+      const eyeR = document.getElementById("eyeR");
+      const leftDoor = document.getElementById("leftDoor");
+      const rightDoor = document.getElementById("rightDoor");
+      const embersGroup = document.getElementById("embersGroup");
+
+      const embers = [];
+      for (let i = 0; i < 18; i++) {
+        const c = document.createElementNS(svgNS, "circle");
+        const x = 320 + Math.random() * 440;
+        const y = 700 + Math.random() * 520;
+        const r = 3 + Math.random() * 6;
+        c.setAttribute("cx", x);
+        c.setAttribute("cy", y);
+        c.setAttribute("r", r);
+        c.setAttribute("fill", i % 2 === 0 ? "#FF9F1C" : "#FFD166");
+        c.setAttribute("opacity", "0");
+        embersGroup.appendChild(c);
+        embers.push({ el: c, x, y, speed: 65 + Math.random() * 110, phase: Math.random() * Math.PI * 2 });
+      }
+
+      function tick(now) {
+        const elapsed = ((now - startTime) / 1000) % DURATION;
+        const p = elapsed / DURATION;
+
+        // Slow push-in toward Rajlaxmi's glowing face
+        const scale = 1 + p * 0.11;
+        cameraRig.setAttribute("transform", `translate(${(540 * (1 - scale)).toFixed(1)}, ${(880 * (1 - scale)).toFixed(1)}) scale(${scale.toFixed(3)})`);
+
+        // Palace Gate Opening Animation (0s - 1.6s smooth swing apart)
+        const doorP = Math.min(1, elapsed / 1.6);
+        const easeOut = 1 - Math.pow(1 - doorP, 3);
+        const doorSlide = easeOut * 365;
+        leftDoor.setAttribute("transform", `translate(${(-doorSlide).toFixed(1)}, 0)`);
+        rightDoor.setAttribute("transform", `translate(${doorSlide.toFixed(1)}, 0)`);
+
+        // Gentle divine halo pulse
+        haloOuter.setAttribute("opacity", (0.78 + Math.sin(elapsed * 3) * 0.16).toFixed(2));
+
+        // Transition after 3.4s pause: tears turn from cyan water to drops of fire!
+        const fireMode = elapsed >= 3.4;
+        const fall = ((elapsed * 48) % 68);
+        tearL.setAttribute("transform", `translate(0, ${fall.toFixed(1)})`);
+        tearR.setAttribute("transform", `translate(0, ${fall.toFixed(1)})`);
+
+        if (fireMode) {
+          tearL.setAttribute("fill", "url(#fireTearGrad)");
+          tearL.setAttribute("stroke", "#9B1C1C");
+          tearR.setAttribute("fill", "url(#fireTearGrad)");
+          tearR.setAttribute("stroke", "#9B1C1C");
+          eyeL.setAttribute("fill", "#FFE066");
+          eyeR.setAttribute("fill", "#FFE066");
+
+          for (const e of embers) {
+            const ft = elapsed - 3.4;
+            const ny = e.y - ((ft * e.speed) % 420);
+            const nx = e.x + Math.sin(ft * 3 + e.phase) * 20;
+            e.el.setAttribute("cx", nx.toFixed(1));
+            e.el.setAttribute("cy", ny.toFixed(1));
+            e.el.setAttribute("opacity", (0.45 + Math.sin(ft * 6 + e.phase) * 0.35).toFixed(2));
+          }
+        } else {
+          tearL.setAttribute("fill", "#72EFDD");
+          tearL.setAttribute("stroke", "#0E7490");
+          tearR.setAttribute("fill", "#72EFDD");
+          tearR.setAttribute("stroke", "#0E7490");
+          eyeL.setAttribute("fill", "#FFFFFF");
+          eyeR.setAttribute("fill", "#FFFFFF");
+          for (const e of embers) e.el.setAttribute("opacity", "0");
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
 </body>
 </html>

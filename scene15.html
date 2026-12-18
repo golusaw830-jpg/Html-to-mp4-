@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scene 15 - Sister's Grief &amp; Collapse (6.121s)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0B0407;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Noto Sans Devanagari", "Segoe UI", sans-serif;
+    }
+    svg#stage {
+      width: 100%;
+      height: 100%;
+      max-width: 100vw;
+      max-height: 100vh;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <svg id="stage" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Darkening Sorrowful Sky -->
+      <linearGradient id="griefSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0A040D"/>
+        <stop offset="52%" stop-color="#2D0C16"/>
+        <stop offset="100%" stop-color="#5C131D"/>
+      </linearGradient>
+
+      <linearGradient id="sisterSkin" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F5C08A"/>
+        <stop offset="100%" stop-color="#B86B35"/>
+      </linearGradient>
+
+      <linearGradient id="sisterDress" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F59E0B"/>
+        <stop offset="55%" stop-color="#B45309"/>
+        <stop offset="100%" stop-color="#451A03"/>
+      </linearGradient>
+
+      <linearGradient id="goldBorder" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#F6C85F"/>
+        <stop offset="50%" stop-color="#E59838"/>
+        <stop offset="100%" stop-color="#B85D19"/>
+      </linearGradient>
+
+      <clipPath id="frameClip">
+        <rect x="44" y="44" width="992" height="1832" rx="28"/>
+      </clipPath>
+    </defs>
+
+    <g clip-path="url(#frameClip)">
+      <!-- Background Sky -->
+      <rect x="0" y="0" width="1080" height="1920" fill="url(#griefSky)"/>
+
+      <!-- Camera Rig (Slow High-Angle Pull-Back) -->
+      <g id="cameraRig" transform="translate(0,0)">
+        <!-- Distant Temple Gate Arch -->
+        <g stroke="#1A110B" stroke-width="10" stroke-linejoin="round">
+          <rect x="85" y="460" width="910" height="1040" fill="#1F0A10"/>
+          <path d="M 225 1500 L 225 760 Q 540 440 855 760 L 855 1500 Z" fill="#0B0509" stroke="#F6C85F" stroke-width="10"/>
+          <!-- Temple Bell Hanging -->
+          <line x1="540" y1="485" x2="540" y2="620" stroke="#F6C85F" stroke-width="6"/>
+          <path d="M 510 620 L 570 620 L 585 690 L 495 690 Z" fill="#E59838"/>
+        </g>
+
+        <!-- Stone Temple Floor -->
+        <path d="M 0 1440 Q 540 1390 1080 1440 L 1080 1920 L 0 1920 Z" fill="#16070B" stroke="#1A110B" stroke-width="8"/>
+
+        <!-- Fallen Shadow Hint of Brother in Foreground Left (YouTube Safe) -->
+        <g fill="#0A0406" opacity="0.72" stroke="#991B1B" stroke-width="3">
+          <ellipse cx="260" cy="1535" rx="145" ry="38"/>
+          <path d="M 110 1530 Q 240 1465 390 1525 Z"/>
+        </g>
+
+        <!-- ==================== SISTER (CHHOTI BEHEN, COLLAPSING TO KNEES) ==================== -->
+        <g id="sisterGroup" transform="translate(565, 1140)">
+          <!-- Long Braided Hair Flowing Behind -->
+          <path d="M -68 -110 C -110 -10, -120 120, -98 250 L 98 250 C 120 120, 110 -10, 68 -110 Z" fill="#140D1A" stroke="#1A110B" stroke-width="8"/>
+
+          <!-- Outstretched Arms Reaching in Shock/Grief -->
+          <g id="armsGroup" stroke="#1A110B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M -75 75 L -225 -10 L -245 30 L -95 125 Z" fill="url(#sisterSkin)"/>
+            <path d="M 75 75 L 210 -25 L 235 15 L 95 125 Z" fill="url(#sisterSkin)"/>
+          </g>
+
+          <!-- Traditional Lehenga / Dress -->
+          <path d="M -125 320 C -115 160, -75 55, 0 55 C 75 55, 115 160, 125 320 Z" fill="url(#sisterDress)" stroke="#1A110B" stroke-width="10"/>
+          <path d="M -98 95 Q 0 185 98 95" fill="none" stroke="#FDE68A" stroke-width="8" stroke-dasharray="14 8"/>
+
+          <!-- Neck -->
+          <rect x="-28" y="-12" width="56" height="68" rx="16" fill="url(#sisterSkin)" stroke="#1A110B" stroke-width="8"/>
+
+          <!-- Head (Crying Out / Shocked) -->
+          <g id="sisterHead" transform="translate(0, -108)">
+            <circle cx="0" cy="0" r="82" fill="url(#sisterSkin)" stroke="#1A110B" stroke-width="9"/>
+            <path d="M -84 -12 C -84 -104, 84 -104, 84 -12 C 58 -42, -58 -42, -84 -12 Z" fill="#140D1A"/>
+            <!-- Small Bindi -->
+            <circle cx="0" cy="-22" r="6" fill="#E63946"/>
+            <!-- Distressed Eyebrows -->
+            <path d="M -52 -6 Q -28 -26 -10 -2" fill="none" stroke="#1A110B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M 52 -6 Q 28 -26 10 -2" fill="none" stroke="#1A110B" stroke-width="7" stroke-linecap="round"/>
+            <!-- Wide Tearful Eyes -->
+            <ellipse cx="-28" cy="12" rx="15" ry="12" fill="#FFFFFF" stroke="#1A110B" stroke-width="4"/>
+            <circle cx="-30" cy="12" r="5" fill="#1A110B"/>
+            <ellipse cx="28" cy="12" rx="15" ry="12" fill="#FFFFFF" stroke="#1A110B" stroke-width="4"/>
+            <circle cx="26" cy="12" r="5" fill="#1A110B"/>
+            <!-- Falling Tears -->
+            <path id="tearL" d="M -32 24 Q -42 46 -32 58 Q -22 46 -32 24 Z" fill="#72EFDD" stroke="#0E7490" stroke-width="3"/>
+            <path id="tearR" d="M 28 24 Q 18 46 28 58 Q 38 46 28 24 Z" fill="#72EFDD" stroke="#0E7490" stroke-width="3"/>
+            <!-- Open Screaming Mouth -->
+            <ellipse id="mouthShape" cx="0" cy="52" rx="22" ry="16" fill="#4A0A0A" stroke="#1A110B" stroke-width="4"/>
+          </g>
+        </g>
+
+        <!-- Spreading Darkness / Shadow Overlay -->
+        <rect id="darkVeil" x="0" y="0" width="1080" height="1920" fill="#050206" opacity="0"/>
+      </g>
+
+      <!-- Subtitle Pill (Safe Zone) -->
+      <g transform="translate(540, 265)">
+        <rect x="-430" y="-62" width="860" height="124" rx="28" fill="#1A110B" fill-opacity="0.92" stroke="#F6C85F" stroke-width="6"/>
+        <text id="subText" x="0" y="14" text-anchor="middle" fill="#FFD166" font-size="38" font-weight="800">पीछे खड़ी बहन की चीख निकल गई...</text>
+      </g>
+    </g>
+
+    <!-- MITHILA FOLK-ART BORDER -->
+    <rect x="20" y="20" width="1040" height="1880" rx="34" fill="none" stroke="url(#goldBorder)" stroke-width="26"/>
+    <rect x="44" y="44" width="992" height="1832" rx="26" fill="none" stroke="#1A110B" stroke-width="10"/>
+    <rect x="33" y="33" width="1014" height="1854" rx="29" fill="none" stroke="#1A110B" stroke-width="5" stroke-dasharray="16 14"/>
+
+    <g fill="#F6C85F" stroke="#1A110B" stroke-width="6">
+      <circle cx="52" cy="52" r="22"/><circle cx="52" cy="52" r="8" fill="#A61C24"/>
+      <circle cx="1028" cy="52" r="22"/><circle cx="1028" cy="52" r="8" fill="#A61C24"/>
+      <circle cx="52" cy="1868" r="22"/><circle cx="52" cy="1868" r="8" fill="#A61C24"/>
+      <circle cx="1028" cy="1868" r="22"/><circle cx="1028" cy="1868" r="8" fill="#A61C24"/>
+    </g>
+  </svg>
+
+  <script>
+    (function () {
+      const DURATION = 6.121;
+      const startTime = performance.now();
+
+      const cameraRig = document.getElementById("cameraRig");
+      const sisterGroup = document.getElementById("sisterGroup");
+      const armsGroup = document.getElementById("armsGroup");
+      const tearL = document.getElementById("tearL");
+      const tearR = document.getElementById("tearR");
+      const mouthShape = document.getElementById("mouthShape");
+      const darkVeil = document.getElementById("darkVeil");
+      const subText = document.getElementById("subText");
+
+      function tick(now) {
+        const elapsed = ((now - startTime) / 1000) % DURATION;
+        const p = elapsed / DURATION;
+
+        // Slow high-angle pull-back
+        const scale = 1.07 - p * 0.07;
+        cameraRig.setAttribute("transform", `translate(${(540 * (1 - scale)).toFixed(1)}, ${(960 * (1 - scale)).toFixed(1)}) scale(${scale.toFixed(3)})`);
+
+        // Sister collapses downward onto her knees after 2.2s
+        const collapse = elapsed < 2.2 ? 0 : Math.min(1, (elapsed - 2.2) / 1.8);
+        const dropY = 1140 + collapse * 135;
+        const tilt = collapse * 18;
+        sisterGroup.setAttribute("transform", `translate(565, ${dropY.toFixed(1)}) rotate(${tilt.toFixed(1)})`);
+        armsGroup.setAttribute("transform", `rotate(${(collapse * 24).toFixed(1)}, 0, 80)`);
+
+        // Falling tears
+        const fall = ((elapsed * 52) % 72);
+        tearL.setAttribute("transform", `translate(0, ${fall.toFixed(1)})`);
+        tearR.setAttribute("transform", `translate(0, ${((fall + 26) % 72).toFixed(1)})`);
+
+        // Scream mouth opens wide then fades
+        const ry = elapsed < 3.4 ? 14 + Math.abs(Math.sin(elapsed * 12)) * 8 : Math.max(4, 14 - (elapsed - 3.4) * 5);
+        mouthShape.setAttribute("ry", ry.toFixed(1));
+
+        // Shadows spread across the temple floor after 3.2s
+        const darkOp = elapsed < 3.2 ? 0 : Math.min(0.68, (elapsed - 3.2) * 0.28);
+        darkVeil.setAttribute("opacity", darkOp.toFixed(2));
+        subText.textContent = elapsed >= 3.2 ? "और उसने भी वहीं प्राण त्याग दिए!" : "पीछे खड़ी बहन की चीख निकल गई...";
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
