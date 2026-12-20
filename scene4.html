@@ -3,216 +3,554 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scene 4 - Veervar Loyal Salute (2.325s)</title>
+  <title>Veervar Ep 5 - Scene 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    /* =========================================
+       BASE & VIEWPORT (1080x1920 Portrait)
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     html, body {
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+      padding: 0;
       overflow: hidden;
-      background: #140905;
+      background-color: #0B0507;
+      font-family: 'Baloo 2', sans-serif;
+      color: #FFF8E7;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: "Noto Sans Devanagari", "Segoe UI", sans-serif;
     }
-    svg#stage {
-      width: 100%;
-      height: 100%;
-      max-width: 100vw;
-      max-height: 100vh;
-      display: block;
+
+    .scene-container {
+      width: 1080px;
+      height: 1920px;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      background: #120608;
+      transform-origin: center center;
+    }
+
+    /* =========================================
+       MITHILA GOLD BORDER FRAME
+       ========================================= */
+    .mithila-frame {
+      position: absolute;
+      inset: 28px;
+      border: 8px solid #D4A017;
+      border-radius: 26px;
+      pointer-events: none;
+      z-index: 60;
+      box-shadow:
+        inset 0 0 0 6px #1A110B,
+        inset 0 0 0 12px #F4C430,
+        0 0 30px rgba(244, 196, 48, 0.35);
+    }
+
+    .mithila-corner {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      z-index: 61;
+      pointer-events: none;
+    }
+    .corner-tl { top: 20px; left: 20px; }
+    .corner-tr { top: 20px; right: 20px; transform: scaleX(-1); }
+    .corner-bl { bottom: 20px; left: 20px; transform: scaleY(-1); }
+    .corner-br { bottom: 20px; right: 20px; transform: scale(-1, -1); }
+
+    /* =========================================
+       BEAT 7: KING RISKS EVERYTHING (0.0s - 4.6s)
+       ========================================= */
+    #beat7 {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, #4E0D19 0%, #24050B 56%, #0C0204 100%);
+      z-index: 10;
+      overflow: hidden;
+      animation: beat7Exit 0.42s ease-in 4.4s forwards;
+    }
+
+    @keyframes beat7Exit {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.06); visibility: hidden; }
+    }
+
+    /* Slow trembling tilt-up camera */
+    .beat7-cam {
+      position: absolute;
+      inset: 0;
+      animation: tiltTremble 4.5s ease-in-out forwards;
+    }
+
+    @keyframes tiltTremble {
+      0% { transform: translateY(28px) scale(1); }
+      45% { transform: translateY(-6px) scale(1.04) translateX(-4px); }
+      52% { transform: translateY(-8px) scale(1.04) translateX(5px); }
+      58% { transform: translateY(-10px) scale(1.05) translateX(-3px); }
+      100% { transform: translateY(-18px) scale(1.06) translateX(0); }
+    }
+
+    .top-caption {
+      position: absolute;
+      top: 175px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 820px;
+      text-align: center;
+      font-size: 54px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #FFF8E7;
+      text-shadow:
+        -4px -4px 0 #1A110B,
+         4px -4px 0 #1A110B,
+        -4px  4px 0 #1A110B,
+         4px  4px 0 #1A110B,
+         0 10px 24px rgba(0, 0, 0, 0.75);
+      z-index: 30;
+      animation: slideDownIn 0.45s cubic-bezier(0.22, 1.3, 0.36, 1) 0.1s both;
+    }
+
+    .top-caption span {
+      color: #FFD700;
+    }
+
+    @keyframes slideDownIn {
+      from { opacity: 0; transform: translateX(-50%) translateY(-40px) scale(0.9); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    }
+
+    /* Fading Throne & Crown (Bottom Layer) */
+    .throne-layer {
+      position: absolute;
+      bottom: 290px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 680px;
+      height: 460px;
+      opacity: 0.42;
+      z-index: 5;
+      animation: fadeThrone 3.2s ease-out 0.3s forwards;
+    }
+
+    @keyframes fadeThrone {
+      from { opacity: 0.55; transform: translateX(-50%) scale(1); }
+      to { opacity: 0.18; transform: translateX(-50%) scale(0.92); }
+    }
+
+    /* Sword & King Silhouette */
+    .sacrifice-wrap {
+      position: absolute;
+      top: 390px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 780px;
+      height: 760px;
+      z-index: 14;
+      filter: drop-shadow(0 0 24px rgba(255, 190, 60, 0.35));
+    }
+
+    /* Maa Bhavani Golden Hand Stopping Sword */
+    .bhavani-hand {
+      position: absolute;
+      top: 520px;
+      right: -340px;
+      width: 520px;
+      height: 300px;
+      z-index: 22;
+      filter: drop-shadow(0 0 36px rgba(255, 224, 102, 0.95));
+      animation: handStopSword 0.55s cubic-bezier(0.18, 1.35, 0.32, 1) 1.75s forwards;
+    }
+
+    @keyframes handStopSword {
+      0% { right: -420px; opacity: 0; }
+      100% { right: 170px; opacity: 1; }
+    }
+
+    /* Blinding Golden Impact Ring */
+    .impact-ring {
+      position: absolute;
+      top: 660px;
+      left: 50%;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 18px solid #FFF3B0;
+      box-shadow: 0 0 60px #FFD700, inset 0 0 40px #FFD700;
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      z-index: 24;
+      pointer-events: none;
+      animation: ringBurst 0.85s ease-out 2.05s forwards;
+    }
+
+    @keyframes ringBurst {
+      0% { transform: translate(-50%, -50%) scale(0.2); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(7.5); opacity: 0; }
+    }
+
+    /* Lotus Petals Layer */
+    #petal-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 26;
+      overflow: hidden;
+    }
+
+    .lotus-petal {
+      position: absolute;
+      top: -40px;
+      border-radius: 50% 0 50% 0;
+      background: linear-gradient(135deg, #FFB7C5, #FF6B8B);
+      border: 2px solid #1A110B;
+      opacity: 0.9;
+      animation: driftPetal linear forwards;
+    }
+
+    @keyframes driftPetal {
+      0% { transform: translateY(-40px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(1960px) rotate(520deg) translateX(80px); opacity: 0; }
+    }
+
+    /* =========================================
+       BEAT 8: FINAL ANSWER REVEAL (4.6s - 9.08s)
+       ========================================= */
+    #beat8 {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, #1E4D2B 0%, #0D2616 58%, #06120B 100%);
+      opacity: 0;
+      z-index: 20;
+      overflow: hidden;
+      animation: beat8FadeIn 0.35s ease-out 4.45s forwards;
+    }
+
+    @keyframes beat8FadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Spinning Mandala Halo */
+    .mandala-halo {
+      position: absolute;
+      top: 47%;
+      left: 50%;
+      width: 960px;
+      height: 960px;
+      transform: translate(-50%, -50%);
+      opacity: 0.32;
+      animation: spinMandala 20s linear infinite;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    @keyframes spinMandala {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    /* Hero Reveal Card (YouTube Shorts Safe Zone) */
+    .hero-card {
+      position: absolute;
+      top: 320px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      width: 820px;
+      background: linear-gradient(180deg, #FFF6E0 0%, #FFE4A3 100%);
+      border: 12px solid #1A110B;
+      border-radius: 40px;
+      padding: 40px 36px 46px;
+      text-align: center;
+      z-index: 25;
+      box-shadow:
+        0 20px 0 #1A110B,
+        0 0 0 8px #1E9E49,
+        0 0 80px rgba(46, 204, 113, 0.75);
+      animation: popHeroCard 0.58s cubic-bezier(0.22, 1.38, 0.36, 1) 4.65s forwards;
+    }
+
+    @keyframes popHeroCard {
+      0% { opacity: 0; transform: translateX(-50%) scale(0.35) rotate(-5deg); }
+      70% { opacity: 1; transform: translateX(-50%) scale(1.04) rotate(1deg); }
+      100% { opacity: 1; transform: translateX(-50%) scale(1) rotate(0deg); }
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: #1E9E49;
+      color: #FFF8E7;
+      border: 6px solid #1A110B;
+      border-radius: 50px;
+      padding: 6px 38px;
+      font-size: 40px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 0 #1A110B;
+    }
+
+    .hero-crown-wrap {
+      width: 240px;
+      height: 240px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFD700 0%, #D4A017 75%);
+      border: 9px solid #1A110B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 0 #1A110B;
+    }
+
+    .hero-option {
+      font-size: 74px;
+      font-weight: 800;
+      color: #C8102E;
+      line-height: 1.05;
+      margin-bottom: 6px;
+      text-shadow: 3px 3px 0 rgba(26, 17, 11, 0.2);
+    }
+
+    .hero-answer {
+      font-size: 64px;
+      font-weight: 800;
+      color: #1A110B;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #1A110B;
+      color: #FFD700;
+      padding: 10px 42px;
+      border-radius: 22px;
+      font-size: 42px;
+      font-weight: 800;
+    }
+
+    /* Gold Particle Burst Layer */
+    #spark-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+      overflow: hidden;
+    }
+
+    .gold-spark {
+      position: absolute;
+      border-radius: 50%;
+      background: #FFD700;
+      border: 2px solid #1A110B;
+      opacity: 0;
+      animation: fallSpark linear forwards;
+    }
+
+    @keyframes fallSpark {
+      0% { transform: translateY(-20px) scale(0.4); opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(1940px) scale(1.1); opacity: 0; }
+    }
+
+    /* Bottom Subtitle Bar (YouTube Shorts Safe Zone) */
+    .subtitle-bar {
+      position: absolute;
+      bottom: 340px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 820px;
+      background: rgba(26, 17, 11, 0.92);
+      border: 6px solid #D4A017;
+      border-radius: 24px;
+      padding: 18px 32px;
+      text-align: center;
+      font-size: 38px;
+      font-weight: 700;
+      color: #FFF8E7;
+      z-index: 50;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .subtitle-bar .hl {
+      color: #FFD700;
     }
   </style>
 </head>
 <body>
-  <svg id="stage" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <!-- Warm Torchlit Corridor Background -->
-      <linearGradient id="corridorBg" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#1E0E0A"/>
-        <stop offset="50%" stop-color="#4A1E14"/>
-        <stop offset="100%" stop-color="#1A0B08"/>
-      </linearGradient>
+  <div class="scene-container">
+    <!-- Mithila Border Frame & Corners -->
+    <div class="mithila-frame"></div>
+    <svg class="mithila-corner corner-tl" viewBox="0 0 100 100">
+      <path d="M8,8 L90,8 L90,22 L22,22 L22,90 L8,90 Z" fill="#D4A017" stroke="#1A110B" stroke-width="5"/>
+      <circle cx="38" cy="38" r="14" fill="#C8102E" stroke="#1A110B" stroke-width="4"/>
+      <circle cx="38" cy="38" r="5" fill="#FFD700"/>
+    </svg>
+    <svg class="mithila-corner corner-tr" viewBox="0 0 100 100">
+      <path d="M8,8 L90,8 L90,22 L22,22 L22,90 L8,90 Z" fill="#D4A017" stroke="#1A110B" stroke-width="5"/>
+      <circle cx="38" cy="38" r="14" fill="#C8102E" stroke="#1A110B" stroke-width="4"/>
+      <circle cx="38" cy="38" r="5" fill="#FFD700"/>
+    </svg>
+    <svg class="mithila-corner corner-bl" viewBox="0 0 100 100">
+      <path d="M8,8 L90,8 L90,22 L22,22 L22,90 L8,90 Z" fill="#D4A017" stroke="#1A110B" stroke-width="5"/>
+      <circle cx="38" cy="38" r="14" fill="#C8102E" stroke="#1A110B" stroke-width="4"/>
+      <circle cx="38" cy="38" r="5" fill="#FFD700"/>
+    </svg>
+    <svg class="mithila-corner corner-br" viewBox="0 0 100 100">
+      <path d="M8,8 L90,8 L90,22 L22,22 L22,90 L8,90 Z" fill="#D4A017" stroke="#1A110B" stroke-width="5"/>
+      <circle cx="38" cy="38" r="14" fill="#C8102E" stroke="#1A110B" stroke-width="4"/>
+      <circle cx="38" cy="38" r="5" fill="#FFD700"/>
+    </svg>
 
-      <radialGradient id="rimGlow" cx="50%" cy="46%" r="50%">
-        <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.55"/>
-        <stop offset="55%" stop-color="#F59E0B" stop-opacity="0.2"/>
-        <stop offset="100%" stop-color="#1E0E0A" stop-opacity="0"/>
-      </radialGradient>
+    <!-- =============================================
+         BEAT 7: KING RISKS EVERYTHING (0.0s - 4.6s)
+         ============================================= -->
+    <section id="beat7">
+      <div class="beat7-cam">
+        <div class="top-caption">राजपाट, सुख और <span>जान तक</span> दांव पर!</div>
 
-      <linearGradient id="veervarSkin" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#D98A4E"/>
-        <stop offset="100%" stop-color="#8C4A22"/>
-      </linearGradient>
+        <!-- Fading Throne Silhouette -->
+        <svg class="throne-layer" viewBox="0 0 680 460">
+          <path d="M120,440 L120,180 Q340,60 560,180 L560,440 Z" fill="#D4A017" stroke="#1A110B" stroke-width="12"/>
+          <rect x="80" y="340" width="520" height="90" rx="20" fill="#8B6508" stroke="#1A110B" stroke-width="12"/>
+          <path d="M270,130 L262,58 L308,90 L340,36 L372,90 L418,58 L410,130 Z" fill="#FFD700" stroke="#1A110B" stroke-width="8"/>
+        </svg>
 
-      <linearGradient id="armorGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#64748B"/>
-        <stop offset="50%" stop-color="#334155"/>
-        <stop offset="100%" stop-color="#0F172A"/>
-      </linearGradient>
-
-      <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#FFF099"/>
-        <stop offset="50%" stop-color="#F6C85F"/>
-        <stop offset="100%" stop-color="#B85D19"/>
-      </linearGradient>
-
-      <linearGradient id="bladeGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#FFFFFF"/>
-        <stop offset="40%" stop-color="#CBD5E1"/>
-        <stop offset="75%" stop-color="#64748B"/>
-        <stop offset="100%" stop-color="#E2E8F0"/>
-      </linearGradient>
-
-      <linearGradient id="goldBorder" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#F6C85F"/>
-        <stop offset="50%" stop-color="#E59838"/>
-        <stop offset="100%" stop-color="#B85D19"/>
-      </linearGradient>
-
-      <clipPath id="frameClip">
-        <rect x="44" y="44" width="992" height="1832" rx="28"/>
-      </clipPath>
-    </defs>
-
-    <g clip-path="url(#frameClip)">
-      <!-- Background -->
-      <rect x="0" y="0" width="1080" height="1920" fill="url(#corridorBg)"/>
-      <circle cx="540" cy="860" r="480" fill="url(#rimGlow)"/>
-
-      <!-- Subtle Folk-Art Speed Lines -->
-      <g id="speedLines" stroke="#F6C85F" stroke-width="5" stroke-linecap="round" opacity="0.22">
-        <line x1="540" y1="860" x2="80" y2="300"/>
-        <line x1="540" y1="860" x2="1000" y2="300"/>
-        <line x1="540" y1="860" x2="60" y2="860"/>
-        <line x1="540" y1="860" x2="1020" y2="860"/>
-        <line x1="540" y1="860" x2="140" y2="1420"/>
-        <line x1="540" y1="860" x2="940" y2="1420"/>
-      </g>
-
-      <!-- Camera Rig (Snap Zoom-In) -->
-      <g id="cameraRig" transform="translate(0,0)">
-        <!-- Veervar Bust Close-Up -->
-        <g id="veervarGroup" transform="translate(540, 1020)">
-          <!-- Crimson Warrior Cape -->
-          <path d="M -320 420 L -240 60 L 240 60 L 320 420 Z" fill="#7F1D1D" stroke="#1A110B" stroke-width="10"/>
-
-          <!-- Armored Shoulders & Chestplate -->
-          <path d="M -275 420 C -265 180, -170 65, 0 65 C 170 65, 265 180, 275 420 Z" fill="url(#armorGrad)" stroke="#1A110B" stroke-width="12"/>
-          <path d="M -210 140 L 0 270 L 210 140" fill="none" stroke="url(#goldTrim)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="0" cy="215" r="22" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="6"/>
-
-          <!-- Hand gripping Sword Hilt on Chest -->
-          <g id="saluteArm">
-            <path d="M -185 380 C -135 280, -65 245, 25 255 L 35 315 C -35 315, -95 345, -135 420 Z" fill="url(#veervarSkin)" stroke="#1A110B" stroke-width="9"/>
-            <!-- Sword Blade aligned with the 18deg handle/hilt -->
-            <g transform="rotate(18 59 270)">
-              <path d="M 38 208 L 43 -255 L 59 -310 L 75 -255 L 80 208 Z" fill="url(#bladeGrad)" stroke="#1A110B" stroke-width="8" stroke-linejoin="round"/>
-              <line x1="59" y1="205" x2="59" y2="-282" stroke="#FFFFFF" stroke-width="4" opacity="0.85"/>
-              <!-- Sword Hilt -->
-              <rect x="45" y="210" width="28" height="120" rx="8" fill="#5B2C16" stroke="#1A110B" stroke-width="7"/>
-              <rect x="14" y="200" width="90" height="22" rx="6" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="6"/>
-              <circle cx="59" cy="336" r="18" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="6"/>
-            </g>
-            <!-- Fist wrapping over the hilt -->
-            <ellipse cx="48" cy="272" rx="34" ry="26" transform="rotate(18 48 272)" fill="url(#veervarSkin)" stroke="#1A110B" stroke-width="7"/>
-            <path d="M 28 248 L 62 258 M 32 262 L 66 272 M 36 276 L 68 286" stroke="#5C2D12" stroke-width="4" stroke-linecap="round"/>
+        <!-- King & Sword Silhouette -->
+        <svg class="sacrifice-wrap" viewBox="0 0 780 760">
+          <!-- Glowing Sword Blade Horizontal Across Neck -->
+          <g transform="translate(80, 290) rotate(-6)">
+            <rect x="0" y="0" width="480" height="28" rx="8" fill="#E8EEF5" stroke="#1A110B" stroke-width="9"/>
+            <polygon points="0,0 -48,14 0,28" fill="#FFFFFF" stroke="#1A110B" stroke-width="8"/>
+            <rect x="468" y="-34" width="24" height="96" rx="8" fill="#FFD700" stroke="#1A110B" stroke-width="8"/>
+            <rect x="492" y="-6" width="90" height="40" rx="10" fill="#5C2D12" stroke="#1A110B" stroke-width="8"/>
           </g>
+          <!-- Raja Shudraka Bust -->
+          <path d="M150,740 Q175,440 310,395 L470,395 Q605,440 630,740 Z" fill="#6A1B2E" stroke="#1A110B" stroke-width="13"/>
+          <rect x="348" y="315" width="84" height="84" rx="12" fill="#D99B66" stroke="#1A110B" stroke-width="11"/>
+          <circle cx="390" cy="220" r="102" fill="#E5AA70" stroke="#1A110B" stroke-width="12"/>
+          <path d="M294,162 L286,78 L340,118 L390,32 L440,118 L494,78 L486,162 Z" fill="#FFD700" stroke="#1A110B" stroke-width="11" stroke-linejoin="round"/>
+          <!-- Determined Closed Eyes -->
+          <path d="M332,226 Q352,238 372,226" fill="none" stroke="#1A110B" stroke-width="8" stroke-linecap="round"/>
+          <path d="M408,226 Q428,238 448,226" fill="none" stroke="#1A110B" stroke-width="8" stroke-linecap="round"/>
+        </svg>
 
-          <!-- Neck -->
-          <rect x="-56" y="-20" width="112" height="105" rx="24" fill="url(#veervarSkin)" stroke="#1A110B" stroke-width="10"/>
+        <!-- Maa Bhavani Golden Hand Stopping the Sword -->
+        <svg class="bhavani-hand" viewBox="0 0 520 300">
+          <path d="M510,120 L230,120 Q170,120 140,150 Q110,180 150,205 L245,205 L510,210 Z"
+                fill="#FFD700" stroke="#1A110B" stroke-width="12" stroke-linejoin="round"/>
+          <!-- Golden Bangles (Kangan) -->
+          <rect x="380" y="108" width="28" height="114" rx="10" fill="#C8102E" stroke="#1A110B" stroke-width="8"/>
+          <rect x="418" y="108" width="28" height="114" rx="10" fill="#FFF3B0" stroke="#1A110B" stroke-width="8"/>
+          <!-- Red Alta Palm Mark -->
+          <circle cx="195" cy="162" r="20" fill="#C8102E" opacity="0.85"/>
+        </svg>
 
-          <!-- Head -->
-          <g id="headGroup" transform="translate(0, -165)">
-            <path d="M -112 -105 L 112 -105 L 104 45 C 96 108, 44 142, 0 142 C -44 142, -96 108, -104 45 Z" fill="url(#veervarSkin)" stroke="#1A110B" stroke-width="11"/>
+        <div class="impact-ring"></div>
+      </div>
 
-            <!-- Soldier Helmet / Pagri -->
-            <path d="M -126 -65 C -128 -210, 128 -210, 126 -65 Z" fill="url(#armorGrad)" stroke="#1A110B" stroke-width="10"/>
-            <rect x="-126" y="-76" width="252" height="28" rx="10" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="7"/>
-            <path d="M 0 -240 L -18 -180 L 18 -180 Z" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="6"/>
+      <div id="petal-layer"></div>
 
-            <!-- Determined Tilak -->
-            <path d="M -9 -32 L 9 -32 L 5 8 L -5 8 Z" fill="#E63946"/>
+      <div class="subtitle-bar">
+        फिर भी राजा ने <span class="hl">अपना राजपाट, सुख और जान</span> तक दांव पर लगा दी!
+      </div>
+    </section>
 
-            <!-- Strong Eyebrows -->
-            <path d="M -82 14 Q -48 2 -18 22" fill="none" stroke="#1A110B" stroke-width="11" stroke-linecap="round"/>
-            <path d="M 82 14 Q 48 2 18 22" fill="none" stroke="#1A110B" stroke-width="11" stroke-linecap="round"/>
-
-            <!-- Alert Eyes -->
-            <ellipse cx="-46" cy="38" rx="22" ry="14" fill="#FFFFFF" stroke="#1A110B" stroke-width="5"/>
-            <circle cx="-46" cy="38" r="8" fill="#1A110B"/>
-            <ellipse cx="46" cy="38" rx="22" ry="14" fill="#FFFFFF" stroke="#1A110B" stroke-width="5"/>
-            <circle cx="46" cy="38" r="8" fill="#1A110B"/>
-
-            <!-- Nose -->
-            <path d="M 0 36 L -10 80 L 10 84" fill="none" stroke="#5C2D12" stroke-width="6" stroke-linecap="round"/>
-
-            <!-- Mustache -->
-            <path d="M -54 102 Q -26 86 0 98 Q 26 86 54 102 Q 28 110 0 102 Q -28 110 -54 102 Z" fill="#1A110B"/>
-
-            <!-- Active Speaker Lip-Sync Mouth -->
-            <g transform="translate(0, 118)">
-              <ellipse id="mouthShape" cx="0" cy="0" rx="28" ry="8" fill="#4A0A0A" stroke="#1A110B" stroke-width="5"/>
-            </g>
-          </g>
+    <!-- =============================================
+         BEAT 8: FINAL ANSWER REVEAL (4.6s - 9.08s)
+         ============================================= -->
+    <section id="beat8">
+      <!-- Spinning Mandala Halo -->
+      <svg class="mandala-halo" viewBox="0 0 800 800">
+        <g transform="translate(400,400)">
+          <circle r="360" fill="none" stroke="#FFD700" stroke-width="8" stroke-dasharray="26 16"/>
+          <circle r="290" fill="none" stroke="#FFF3B0" stroke-width="12"/>
+          <polygon points="0,-340 40,-180 -40,-180" fill="#FFD700" transform="rotate(0)"/>
+          <polygon points="0,-340 40,-180 -40,-180" fill="#FFD700" transform="rotate(45)"/>
+          <polygon points="0,-340 40,-180 -40,-180" fill="#FFD700" transform="rotate(90)"/>
+          <polygon points="0,-340 40,-180 -40,-180" fill="#FFD700" transform="rotate(135)"/>
+          <polygon points="0,-340 40,-180 -40,-180" fill="#FFD700" transform="rotate(180)"/>
+          <polygon points="0,-340 40,-180 -40,-180" fill="#FFD700" transform="rotate(225)"/>
+          <polygon points="0,-340 40,-180 -40,-180" fill="#FFD700" transform="rotate(270)"/>
+          <polygon points="0,-340 40,-180 -40,-180" fill="#FFD700" transform="rotate(315)"/>
         </g>
-      </g>
+      </svg>
 
-      <!-- Subtitle Pill (Safe Zone) -->
-      <g transform="translate(540, 275)">
-        <rect x="-390" y="-62" width="780" height="124" rx="28" fill="#1A110B" fill-opacity="0.92" stroke="#F6C85F" stroke-width="6"/>
-        <text x="0" y="14" text-anchor="middle" fill="#FFD166" font-size="46" font-weight="800">जो आज्ञा महाराज!</text>
-      </g>
-    </g>
+      <div id="spark-layer"></div>
 
-    <!-- MITHILA FOLK-ART BORDER -->
-    <rect x="20" y="20" width="1040" height="1880" rx="34" fill="none" stroke="url(#goldBorder)" stroke-width="26"/>
-    <rect x="44" y="44" width="992" height="1832" rx="26" fill="none" stroke="#1A110B" stroke-width="10"/>
-    <rect x="33" y="33" width="1014" height="1854" rx="29" fill="none" stroke="#1A110B" stroke-width="5" stroke-dasharray="16 14"/>
+      <!-- Mithila Hero Reveal Card -->
+      <div class="hero-card">
+        <div class="hero-kicker">सही जवाब • FINAL ANSWER</div>
+        <div class="hero-crown-wrap">
+          <svg viewBox="0 0 220 200" width="165" height="165">
+            <path d="M22,155 L14,62 L76,104 L110,22 L144,104 L206,62 L198,155 Z"
+                  fill="#1A110B" stroke="#FFF3B0" stroke-width="8" stroke-linejoin="round"/>
+            <circle cx="110" cy="48" r="14" fill="#FFD700"/>
+          </svg>
+        </div>
+        <div class="hero-option">OPTION D ✅</div>
+        <div class="hero-answer">राजा शूद्रक</div>
+        <div class="hero-badge">👑 सबसे बड़ा त्यागी</div>
+      </div>
 
-    <g fill="#F6C85F" stroke="#1A110B" stroke-width="6">
-      <circle cx="52" cy="52" r="22"/><circle cx="52" cy="52" r="8" fill="#A61C24"/>
-      <circle cx="1028" cy="52" r="22"/><circle cx="1028" cy="52" r="8" fill="#A61C24"/>
-      <circle cx="52" cy="1868" r="22"/><circle cx="52" cy="1868" r="8" fill="#A61C24"/>
-      <circle cx="1028" cy="1868" r="22"/><circle cx="1028" cy="1868" r="8" fill="#A61C24"/>
-    </g>
-  </svg>
+      <div class="subtitle-bar">
+        सही जवाब है <span class="hl">ऑप्शन D, यानी राजा शूद्रक!</span>
+      </div>
+    </section>
+  </div>
 
   <script>
-    (function () {
-      const DURATION = 2.325;
-      const startTime = performance.now();
-
-      const cameraRig = document.getElementById("cameraRig");
-      const headGroup = document.getElementById("headGroup");
-      const mouthShape = document.getElementById("mouthShape");
-      const speedLines = document.getElementById("speedLines");
-
-      function tick(now) {
-        const elapsed = ((now - startTime) / 1000) % DURATION;
-        const p = elapsed / DURATION;
-
-        // Snappy push-in zoom
-        const scale = 1 + Math.min(1, p * 1.4) * 0.08;
-        cameraRig.setAttribute("transform", `translate(${(540 * (1 - scale)).toFixed(1)}, ${(920 * (1 - scale)).toFixed(1)}) scale(${scale.toFixed(3)})`);
-
-        // Loyal bow nod
-        const bowY = -165 + Math.sin(p * Math.PI) * 18;
-        headGroup.setAttribute("transform", `translate(0, ${bowY.toFixed(1)})`);
-
-        // Speed lines pulse
-        speedLines.setAttribute("opacity", (0.18 + Math.sin(elapsed * 16) * 0.08).toFixed(2));
-
-        // Active speaker lip-sync for Veervar
-        const ry = 6 + Math.abs(Math.sin(elapsed * 18)) * 18;
-        mouthShape.setAttribute("ry", ry.toFixed(1));
-
-        requestAnimationFrame(tick);
+    // Drifting lotus petals for Beat 7
+    try {
+      const petalLayer = document.getElementById('petal-layer');
+      for (let i = 0; i < 24; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'lotus-petal';
+        const size = Math.floor(Math.random() * 18) + 14;
+        petal.style.width = `${size}px`;
+        petal.style.height = `${size}px`;
+        petal.style.left = `${Math.random() * 100}%`;
+        petal.style.animationDuration = `${2.2 + Math.random() * 2.0}s`;
+        petal.style.animationDelay = `${1.9 + Math.random() * 1.4}s`;
+        petalLayer.appendChild(petal);
       }
 
-      requestAnimationFrame(tick);
-    })();
+      // Gold particle burst for Beat 8
+      const sparkLayer = document.getElementById('spark-layer');
+      for (let i = 0; i < 40; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'gold-spark';
+        const size = Math.floor(Math.random() * 14) + 10;
+        spark.style.width = `${size}px`;
+        spark.style.height = `${size}px`;
+        spark.style.left = `${Math.random() * 100}%`;
+        spark.style.animationDuration = `${2.0 + Math.random() * 1.8}s`;
+        spark.style.animationDelay = `${4.6 + Math.random() * 1.6}s`;
+        sparkLayer.appendChild(spark);
+      }
+    } catch (err) {
+      console.error('Particle generation error:', err);
+    }
+
+    function fitSceneToViewport() {
+      const container = document.querySelector('.scene-container');
+      if (!container) return;
+      const scale = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
+      container.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', fitSceneToViewport);
+    fitSceneToViewport();
   </script>
 </body>
 </html>

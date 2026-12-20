@@ -3,309 +3,504 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scene 5 - Rajlaxmi at Palace Gate (6.279s)</title>
+  <title>Veervar Ep 5 - Scene 5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    /* =========================================
+       BASE & VIEWPORT (1080x1920 Portrait)
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     html, body {
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+      padding: 0;
       overflow: hidden;
-      background: #070B18;
+      background-color: #0B0507;
+      font-family: 'Baloo 2', sans-serif;
+      color: #FFF8E7;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: "Noto Sans Devanagari", "Segoe UI", sans-serif;
     }
-    svg#stage {
-      width: 100%;
-      height: 100%;
-      max-width: 100vw;
-      max-height: 100vh;
-      display: block;
+
+    .scene-container {
+      width: 1080px;
+      height: 1920px;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      background: #0D1020;
+      transform-origin: center center;
+    }
+
+    /* =========================================
+       MITHILA GOLD BORDER FRAME
+       ========================================= */
+    .mithila-frame {
+      position: absolute;
+      inset: 28px;
+      border: 8px solid #D4A017;
+      border-radius: 26px;
+      pointer-events: none;
+      z-index: 60;
+      box-shadow:
+        inset 0 0 0 6px #1A110B,
+        inset 0 0 0 12px #F4C430,
+        0 0 30px rgba(244, 196, 48, 0.35);
+    }
+
+    .mithila-corner {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      z-index: 61;
+      pointer-events: none;
+    }
+    .corner-tl { top: 20px; left: 20px; }
+    .corner-tr { top: 20px; right: 20px; transform: scaleX(-1); }
+    .corner-bl { bottom: 20px; left: 20px; transform: scaleY(-1); }
+    .corner-br { bottom: 20px; right: 20px; transform: scale(-1, -1); }
+
+    /* =========================================
+       BEAT 9: BETAAL PRAISES VIEWER (0.0s - 5.8s)
+       ========================================= */
+    #beat9 {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 24%, #2B3E6E 0%, #141B38 52%, #090B17 100%);
+      z-index: 10;
+      overflow: hidden;
+      animation: beat9Exit 0.45s ease-in 5.5s forwards;
+    }
+
+    @keyframes beat9Exit {
+      0% { opacity: 1; }
+      100% { opacity: 0; visibility: hidden; }
+    }
+
+    /* Full Moon */
+    .full-moon {
+      position: absolute;
+      top: 120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, #FFFDF0 0%, #FFEFA8 58%, #E6C76E 100%);
+      border: 8px solid #1A110B;
+      box-shadow: 0 0 110px rgba(255, 239, 168, 0.65);
+      z-index: 2;
+    }
+
+    /* Forest Silhouettes */
+    .forest-bg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 1080px;
+      height: 820px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Winner Golden Badge Floating in Safe Zone */
+    .winner-badge {
+      position: absolute;
+      top: 185px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      background: linear-gradient(135deg, #FFF3B0 0%, #FFD700 60%, #D4A017 100%);
+      color: #1A110B;
+      border: 9px solid #1A110B;
+      border-radius: 32px;
+      padding: 16px 42px;
+      text-align: center;
+      box-shadow: 0 14px 0 #1A110B, 0 0 55px rgba(255, 215, 0, 0.8);
+      z-index: 30;
+      animation: popBadge 0.55s cubic-bezier(0.22, 1.38, 0.36, 1) 0.2s forwards;
+    }
+
+    .winner-badge .top-txt {
+      font-size: 34px;
+      font-weight: 800;
+      color: #C8102E;
+      line-height: 1.05;
+    }
+
+    .winner-badge .handle-txt {
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    @keyframes popBadge {
+      0% { opacity: 0; transform: translateX(-50%) scale(0.35) rotate(-4deg); }
+      100% { opacity: 1; transform: translateX(-50%) scale(1) rotate(0deg); }
+    }
+
+    /* Betaal Exact Character Wrap */
+    .betaal-wrap {
+      position: absolute;
+      bottom: 240px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 760px;
+      height: 920px;
+      z-index: 12;
+      filter: drop-shadow(0 0 28px rgba(190, 220, 255, 0.45));
+      animation: betaalBounce 2.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes betaalBounce {
+      from { transform: translateX(-50%) translateY(0px); }
+      to { transform: translateX(-50%) translateY(-20px); }
+    }
+
+    .betaal-mouth {
+      transform-origin: 410px 448px;
+      animation: lipSync 0.32s ease-in-out infinite alternate;
+    }
+
+    @keyframes lipSync {
+      0% { transform: scaleY(0.35); }
+      100% { transform: scaleY(1.0); }
+    }
+
+    /* Fireflies / Sparkles Layer */
+    #firefly-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+    }
+
+    .firefly {
+      position: absolute;
+      border-radius: 50%;
+      background: #FFF3B0;
+      box-shadow: 0 0 18px #FFD700;
+      animation: twinkleFloat ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkleFloat {
+      0% { transform: translateY(0) scale(0.5); opacity: 0.3; }
+      100% { transform: translateY(-60px) scale(1.2); opacity: 1; }
+    }
+
+    /* =========================================
+       BEAT 10: FLY AWAY TO MOON (5.8s - 10.836s)
+       ========================================= */
+    #beat10 {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 20%, #3A5088 0%, #172042 54%, #090B17 100%);
+      opacity: 0;
+      z-index: 20;
+      overflow: hidden;
+      animation: beat10FadeIn 0.4s ease-out 5.6s forwards;
+    }
+
+    @keyframes beat10FadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Large Full Moon Target */
+    .moon-target {
+      position: absolute;
+      top: 150px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 470px;
+      height: 470px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, #FFFDF0 0%, #FFEFA8 60%, #E6C76E 100%);
+      border: 8px solid #1A110B;
+      box-shadow: 0 0 130px rgba(255, 240, 170, 0.78);
+      z-index: 2;
+    }
+
+    /* Flying Betaal Silhouette with Smoke Trail */
+    .betaal-fly {
+      position: absolute;
+      bottom: 420px;
+      left: 50%;
+      width: 280px;
+      height: 360px;
+      transform: translateX(-50%) scale(1.1);
+      z-index: 15;
+      animation: flyToMoon 3.8s cubic-bezier(0.25, 0.85, 0.4, 1) 6.0s forwards;
+    }
+
+    @keyframes flyToMoon {
+      0% {
+        transform: translate(-50%, 160px) scale(1.2);
+        opacity: 1;
+      }
+      55% {
+        transform: translate(-45%, -340px) scale(0.75);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -820px) scale(0.38);
+        opacity: 0.92;
+      }
+    }
+
+    /* Speed Lines */
+    .speed-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 12;
+      opacity: 0;
+      animation: showLines 3.2s ease-out 6.1s forwards;
+    }
+
+    @keyframes showLines {
+      0% { opacity: 0; transform: translateY(80px); }
+      30% { opacity: 0.65; }
+      100% { opacity: 0.15; transform: translateY(-180px); }
+    }
+
+    /* Vikramaditya Silhouette Looking Up */
+    .vikram-look-up {
+      position: absolute;
+      bottom: 220px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 480px;
+      height: 520px;
+      z-index: 18;
+    }
+
+    .fly-banner {
+      position: absolute;
+      top: 660px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 820px;
+      text-align: center;
+      font-size: 56px;
+      font-weight: 800;
+      color: #FFD700;
+      text-shadow:
+        -4px -4px 0 #1A110B,
+         4px -4px 0 #1A110B,
+        -4px  4px 0 #1A110B,
+         4px  4px 0 #1A110B,
+         0 10px 24px rgba(0, 0, 0, 0.75);
+      z-index: 30;
+      opacity: 0;
+      animation: fadeUpText 0.55s ease-out 6.2s forwards;
+    }
+
+    @keyframes fadeUpText {
+      from { opacity: 0; transform: translateX(-50%) translateY(30px); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+
+    /* Bottom Subtitle Bar (YouTube Shorts Safe Zone) */
+    .subtitle-bar {
+      position: absolute;
+      bottom: 340px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 820px;
+      background: rgba(26, 17, 11, 0.92);
+      border: 6px solid #D4A017;
+      border-radius: 24px;
+      padding: 18px 32px;
+      text-align: center;
+      font-size: 38px;
+      font-weight: 700;
+      color: #FFF8E7;
+      z-index: 50;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .subtitle-bar .hl {
+      color: #FFD700;
     }
   </style>
 </head>
 <body>
-  <svg id="stage" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <!-- Deep Midnight Indigo Night Sky -->
-      <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#050914"/>
-        <stop offset="55%" stop-color="#101D38"/>
-        <stop offset="100%" stop-color="#221933"/>
-      </linearGradient>
+  <div class="scene-container">
+    <!-- Mithila Border Frame & Corners -->
+    <div class="mithila-frame"></div>
+    <svg class="mithila-corner corner-tl" viewBox="0 0 100 100">
+      <path d="M8,8 L90,8 L90,22 L22,22 L22,90 L8,90 Z" fill="#D4A017" stroke="#1A110B" stroke-width="5"/>
+      <circle cx="38" cy="38" r="14" fill="#C8102E" stroke="#1A110B" stroke-width="4"/>
+      <circle cx="38" cy="38" r="5" fill="#FFD700"/>
+    </svg>
+    <svg class="mithila-corner corner-tr" viewBox="0 0 100 100">
+      <path d="M8,8 L90,8 L90,22 L22,22 L22,90 L8,90 Z" fill="#D4A017" stroke="#1A110B" stroke-width="5"/>
+      <circle cx="38" cy="38" r="14" fill="#C8102E" stroke="#1A110B" stroke-width="4"/>
+      <circle cx="38" cy="38" r="5" fill="#FFD700"/>
+    </svg>
+    <svg class="mithila-corner corner-bl" viewBox="0 0 100 100">
+      <path d="M8,8 L90,8 L90,22 L22,22 L22,90 L8,90 Z" fill="#D4A017" stroke="#1A110B" stroke-width="5"/>
+      <circle cx="38" cy="38" r="14" fill="#C8102E" stroke="#1A110B" stroke-width="4"/>
+      <circle cx="38" cy="38" r="5" fill="#FFD700"/>
+    </svg>
+    <svg class="mithila-corner corner-br" viewBox="0 0 100 100">
+      <path d="M8,8 L90,8 L90,22 L22,22 L22,90 L8,90 Z" fill="#D4A017" stroke="#1A110B" stroke-width="5"/>
+      <circle cx="38" cy="38" r="14" fill="#C8102E" stroke="#1A110B" stroke-width="4"/>
+      <circle cx="38" cy="38" r="5" fill="#FFD700"/>
+    </svg>
 
-      <!-- Golden Divine Aura Behind Rajlaxmi -->
-      <radialGradient id="divineHalo" cx="50%" cy="46%" r="50%">
-        <stop offset="0%" stop-color="#FFF3B0" stop-opacity="0.92"/>
-        <stop offset="42%" stop-color="#FFD166" stop-opacity="0.45"/>
-        <stop offset="78%" stop-color="#F59E0B" stop-opacity="0.16"/>
-        <stop offset="100%" stop-color="#101D38" stop-opacity="0"/>
-      </radialGradient>
+    <!-- =============================================
+         BEAT 9: BETAAL PRAISES VIEWER (0.0s - 5.8s)
+         ============================================= -->
+    <section id="beat9">
+      <div class="full-moon"></div>
 
-      <!-- Rajlaxmi Skin & Royal Crimson-Gold Attire -->
-      <linearGradient id="goddessSkin" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#F7C59F"/>
-        <stop offset="65%" stop-color="#E59A5E"/>
-        <stop offset="100%" stop-color="#B86B35"/>
-      </linearGradient>
+      <svg class="forest-bg" viewBox="0 0 1080 820" preserveAspectRatio="none">
+        <path d="M0,820 L0,540 Q220,460 440,540 T880,500 T1080,560 L1080,820 Z" fill="#0E101D"/>
+        <path d="M0,820 L0,650 Q280,590 540,660 T1080,620 L1080,820 Z" fill="#07080F"/>
+      </svg>
 
-      <linearGradient id="crimsonSaree" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#C81E1E"/>
-        <stop offset="55%" stop-color="#9B1C1C"/>
-        <stop offset="100%" stop-color="#4C0A0A"/>
-      </linearGradient>
+      <div id="firefly-layer"></div>
 
-      <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#FFF099"/>
-        <stop offset="50%" stop-color="#F6C85F"/>
-        <stop offset="100%" stop-color="#B85D19"/>
-      </linearGradient>
+      <div class="winner-badge">
+        <div class="top-txt">वाह! मान गए तेरी तेज़ बुद्धि को 👑</div>
+        <div class="handle-txt">@TitaniumL21_29</div>
+      </div>
 
-      <linearGradient id="fireTearGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#FFF3B0"/>
-        <stop offset="45%" stop-color="#FF9F1C"/>
-        <stop offset="100%" stop-color="#E63946"/>
-      </linearGradient>
-
-      <linearGradient id="goldBorder" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#F6C85F"/>
-        <stop offset="50%" stop-color="#E59838"/>
-        <stop offset="100%" stop-color="#B85D19"/>
-      </linearGradient>
-
-      <clipPath id="frameClip">
-        <rect x="44" y="44" width="992" height="1832" rx="28"/>
-      </clipPath>
-    </defs>
-
-    <g clip-path="url(#frameClip)">
-      <!-- Night Sky Backdrop -->
-      <rect x="0" y="0" width="1080" height="1920" fill="url(#nightSky)"/>
-
-      <!-- Camera Rig (Slow Dramatic Push-In) -->
-      <g id="cameraRig" transform="translate(0,0)">
-        <!-- Massive Palace Gate Background -->
-        <g stroke="#1A110B" stroke-width="10" stroke-linejoin="round">
-          <rect x="44" y="240" width="992" height="1380" fill="#1E1728"/>
-          <!-- Grand Arched Doorway -->
-          <path d="M 190 1540 L 190 760 Q 540 420 890 760 L 890 1540 Z" fill="#0E0A14" stroke="#F6C85F" stroke-width="12"/>
-          <!-- Carved Side Pillars -->
-          <rect x="110" y="680" width="76" height="860" fill="#2D223B"/>
-          <rect x="894" y="680" width="76" height="860" fill="#2D223B"/>
+      <!-- Exact Betaal Character Matched to Screenshot -->
+      <svg class="betaal-wrap" viewBox="0 0 820 980">
+        <!-- Rounded Purple Robe -->
+        <path d="M135,960 Q145,635 320,575 L500,575 Q675,635 685,960 Z"
+              fill="#351B31" stroke="#1A110B" stroke-width="14" stroke-linejoin="round"/>
+        <path d="M210,960 Q220,700 355,630 L465,630 Q600,700 610,960 Z"
+              fill="#47233E" opacity="0.85"/>
+        <!-- Dashed Gold Necklace -->
+        <path d="M285,612 Q410,695 535,612"
+              fill="none" stroke="#FFD700" stroke-width="18" stroke-dasharray="22 14"/>
+        <!-- Neck -->
+        <rect x="366" y="505" width="88" height="82" rx="14"
+              fill="#B8C5D4" stroke="#1A110B" stroke-width="13"/>
+        <!-- Pointed Ears -->
+        <polygon points="268,318 192,292 252,418"
+                 fill="#B8C5D4" stroke="#1A110B" stroke-width="13" stroke-linejoin="round"/>
+        <polygon points="552,318 628,292 568,418"
+                 fill="#B8C5D4" stroke="#1A110B" stroke-width="13" stroke-linejoin="round"/>
+        <!-- Face -->
+        <path d="M262,272 Q262,190 410,190 Q558,190 558,272 L548,402 Q515,525 410,525 Q305,525 272,402 Z"
+              fill="#BCC8D6" stroke="#1A110B" stroke-width="14" stroke-linejoin="round"/>
+        <!-- Swept-Back White/Grey Hair Dome -->
+        <path d="M254,302 Q245,148 410,136 Q575,148 566,302 Q502,248 410,248 Q318,248 254,302 Z"
+              fill="#E8EEF5" stroke="#1A110B" stroke-width="14" stroke-linejoin="round"/>
+        <path d="M268,248 Q335,205 410,205 Q485,205 552,248" fill="none" stroke="#1A110B" stroke-width="8" stroke-linecap="round"/>
+        <!-- Red Tilak -->
+        <path d="M396,246 Q410,236 424,246 L410,308 Z" fill="#C8102E" stroke="#1A110B" stroke-width="5"/>
+        <circle cx="410" cy="274" r="5" fill="#FFD700"/>
+        <!-- Happy Eyebrows & Glowing Yellow-Red Eyes -->
+        <path d="M312,312 Q348,284 384,312" fill="none" stroke="#1A110B" stroke-width="12" stroke-linecap="round"/>
+        <path d="M436,312 Q472,284 508,312" fill="none" stroke="#1A110B" stroke-width="12" stroke-linecap="round"/>
+        <ellipse cx="348" cy="356" rx="36" ry="30" fill="#FFE84D" stroke="#1A110B" stroke-width="10"/>
+        <circle cx="350" cy="356" r="15" fill="#D9261C" stroke="#1A110B" stroke-width="4"/>
+        <circle cx="350" cy="356" r="6" fill="#1A110B"/>
+        <ellipse cx="472" cy="356" rx="36" ry="30" fill="#FFE84D" stroke="#1A110B" stroke-width="10"/>
+        <circle cx="470" cy="356" r="15" fill="#D9261C" stroke="#1A110B" stroke-width="4"/>
+        <circle cx="470" cy="356" r="6" fill="#1A110B"/>
+        <!-- Nose -->
+        <path d="M412,358 L392,414 L424,414" fill="none" stroke="#1A110B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Animated Mouth with Fangs -->
+        <g class="betaal-mouth">
+          <path d="M332,448 Q410,502 488,448 Q410,466 332,448 Z"
+                fill="#2A0A12" stroke="#1A110B" stroke-width="10" stroke-linejoin="round"/>
+          <polygon points="354,452 366,482 378,455" fill="#FFFDF5" stroke="#1A110B" stroke-width="4"/>
+          <polygon points="466,452 454,482 442,455" fill="#FFFDF5" stroke="#1A110B" stroke-width="4"/>
         </g>
+      </svg>
 
-        <!-- Glowing Divine Halo Behind Rajlaxmi -->
-        <circle id="haloOuter" cx="540" cy="830" r="390" fill="url(#divineHalo)"/>
-        <circle cx="540" cy="830" r="245" fill="none" stroke="#FFD166" stroke-width="5" stroke-dasharray="20 14" opacity="0.72"/>
+      <div class="subtitle-bar">
+        तूने मेरा यह <span class="hl">मुश्किल जाल तोड़ दिया!</span>
+      </div>
+    </section>
 
-        <!-- Courtyard Ground -->
-        <path d="M 0 1510 Q 540 1455 1080 1510 L 1080 1920 L 0 1920 Z" fill="#0B0812" stroke="#1A110B" stroke-width="6"/>
+    <!-- =============================================
+         BEAT 10: FLY AWAY TO MOON (5.8s - 10.836s)
+         ============================================= -->
+    <section id="beat10">
+      <div class="moon-target"></div>
 
-        <!-- ==================== RAJLAXMI (DIVINE, SILENT IN SCENE 5) ==================== -->
-        <g id="rajlaxmiGroup" transform="translate(540, 1020)">
-          <!-- Long Flowing Hair (Behind Shoulders & Saree) -->
-          <path d="M -135 -180 C -195 -60, -215 160, -190 360 C -165 440, -125 480, -85 495 L 85 495 C 125 480, 165 440, 190 360 C 215 160, 195 -60, 135 -180 Z" fill="#140D1A" stroke="#1A110B" stroke-width="9"/>
-          <path d="M -150 -40 Q -175 140 -150 320 M 150 -40 Q 175 140 150 320" fill="none" stroke="#2D1F38" stroke-width="5" stroke-linecap="round"/>
+      <!-- Upward Swoosh Speed Lines -->
+      <svg class="speed-lines" viewBox="0 0 1080 1920">
+        <line x1="220" y1="300" x2="220" y2="900" stroke="#A5D8FF" stroke-width="6" stroke-linecap="round"/>
+        <line x1="360" y1="450" x2="360" y2="1100" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+        <line x1="720" y1="380" x2="720" y2="1020" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+        <line x1="860" y1="260" x2="860" y2="860" stroke="#A5D8FF" stroke-width="6" stroke-linecap="round"/>
+      </svg>
 
-          <!-- Flowing Crimson & Gold Pallu / Veil -->
-          <path d="M -210 50 C -265 190, -255 390, -220 510 L 220 510 C 255 390, 265 190, 210 50 Z" fill="url(#crimsonSaree)" stroke="#1A110B" stroke-width="10" stroke-linejoin="round"/>
-          <!-- Golden Border Trim on Saree -->
-          <path d="M -185 110 Q 0 240 185 110" fill="none" stroke="url(#goldTrim)" stroke-width="16" stroke-linecap="round"/>
+      <!-- Flying Betaal Silhouette with Energy Trail -->
+      <svg class="betaal-fly" viewBox="0 0 280 360">
+        <!-- Smoke Trail -->
+        <path d="M140,180 Q95,270 140,350 Q185,270 140,180 Z" fill="#1A110B" opacity="0.65"/>
+        <!-- Spread Wings / Cape -->
+        <path d="M140,130 Q30,70 12,185 Q75,165 110,195 L140,220 L170,195 Q205,165 268,185 Q250,70 140,130 Z"
+              fill="#351B31" stroke="#1A110B" stroke-width="8"/>
+        <!-- Head -->
+        <circle cx="140" cy="112" r="36" fill="#BCC8D6" stroke="#1A110B" stroke-width="8"/>
+        <path d="M108,105 Q140,68 172,105 Z" fill="#E8EEF5" stroke="#1A110B" stroke-width="6"/>
+      </svg>
 
-          <!-- Torso & Arms Folded Gently -->
-          <path d="M -135 90 C -115 45, 115 45, 135 90 L 165 495 L -165 495 Z" fill="url(#crimsonSaree)" stroke="#1A110B" stroke-width="9"/>
-          <!-- Ornate Gold Necklace & Mala -->
-          <path d="M -78 68 Q 0 165 78 68" fill="none" stroke="url(#goldTrim)" stroke-width="12" stroke-linecap="round"/>
-          <path d="M -98 76 Q 0 230 98 76" fill="none" stroke="#FFF3B0" stroke-width="8" stroke-dasharray="14 8" stroke-linecap="round"/>
-          <circle cx="0" cy="148" r="14" fill="#06D6A0" stroke="#1A110B" stroke-width="4"/>
+      <div class="fly-banner">अब मेरी शर्त के अनुसार मैं चला!</div>
 
-          <!-- Neck -->
-          <rect x="-38" y="-22" width="76" height="82" rx="22" fill="url(#goddessSkin)" stroke="#1A110B" stroke-width="8"/>
+      <!-- Vikramaditya Looking Up Silhouette -->
+      <svg class="vikram-look-up" viewBox="0 0 480 520">
+        <path d="M60,520 Q95,280 185,250 L295,250 Q385,280 420,520 Z"
+              fill="#1A110B" stroke="#FFD700" stroke-width="6"/>
+        <circle cx="240" cy="175" r="72" fill="#1A110B" stroke="#FFD700" stroke-width="6"/>
+        <path d="M174,132 L166,68 L210,96 L240,36 L270,96 L314,68 L306,132 Z"
+              fill="#1A110B" stroke="#FFD700" stroke-width="6"/>
+      </svg>
 
-          <!-- Head & Graceful Features -->
-          <g id="headGroup" transform="translate(0, -145)">
-            <!-- Dark Hair Crown & Side Locks -->
-            <path d="M -128 30 C -142 -128, 142 -128, 128 30 C 110 95, -110 95, -128 30 Z" fill="#18121E" stroke="#1A110B" stroke-width="8"/>
-            <!-- Face (Refined Oval Shape) -->
-            <path d="M -86 -82 L 86 -82 C 86 -10, 74 48, 56 82 C 36 116, 18 126, 0 126 C -18 126, -36 116, -56 82 C -74 48, -86 -10, -86 -82 Z" fill="url(#goddessSkin)" stroke="#1A110B" stroke-width="9"/>
-
-            <!-- Soft Cheek Blush -->
-            <ellipse cx="-48" cy="36" rx="16" ry="9" fill="#E63946" opacity="0.22"/>
-            <ellipse cx="48" cy="36" rx="16" ry="9" fill="#E63946" opacity="0.22"/>
-
-            <!-- Golden Jhumkas -->
-            <circle cx="-90" cy="18" r="16" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="4"/>
-            <path d="M -100 32 L -80 32 L -74 52 L -106 52 Z" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="3"/>
-            <circle cx="90" cy="18" r="16" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="4"/>
-            <path d="M 80 32 L 100 32 L 106 52 L 74 52 Z" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="3"/>
-
-            <!-- Royal Golden Mukut & Maang Tikka -->
-            <path d="M -94 -72 L -74 -165 L -32 -125 L 0 -202 L 32 -125 L 74 -165 L 94 -72 Z" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="8" stroke-linejoin="round"/>
-            <rect x="-98" y="-82" width="196" height="22" rx="8" fill="url(#goldTrim)" stroke="#1A110B" stroke-width="6"/>
-            <circle cx="0" cy="-140" r="12" fill="#E63946" stroke="#1A110B" stroke-width="4"/>
-            <line x1="0" y1="-60" x2="0" y2="-44" stroke="#F6C85F" stroke-width="5"/>
-            <circle cx="0" cy="-42" r="7" fill="#FFF3B0" stroke="#1A110B" stroke-width="2.5"/>
-
-            <!-- Sorrowful Bindi -->
-            <circle cx="0" cy="-28" r="9" fill="#E63946" stroke="#1A110B" stroke-width="2.5"/>
-
-            <!-- Arched Graceful Eyebrows -->
-            <path d="M -64 -18 Q -38 -32 -14 -12" fill="none" stroke="#1A110B" stroke-width="6.5" stroke-linecap="round"/>
-            <path d="M 64 -18 Q 38 -32 14 -12" fill="none" stroke="#1A110B" stroke-width="6.5" stroke-linecap="round"/>
-
-            <!-- Luminous Winged Eyes (Shift to fiery glow on pause) -->
-            <path d="M -58 6 Q -36 -14 -16 4" fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round"/>
-            <ellipse id="eyeL" cx="-36" cy="5" rx="18" ry="12" fill="#FFFFFF" stroke="#1A110B" stroke-width="4"/>
-            <circle cx="-36" cy="5" r="7" fill="#1A110B"/>
-            <circle cx="-33" cy="2" r="2.5" fill="#FFFFFF"/>
-
-            <path d="M 58 6 Q 36 -14 16 4" fill="none" stroke="#1A110B" stroke-width="5" stroke-linecap="round"/>
-            <ellipse id="eyeR" cx="36" cy="5" rx="18" ry="12" fill="#FFFFFF" stroke="#1A110B" stroke-width="4"/>
-            <circle cx="36" cy="5" r="7" fill="#1A110B"/>
-            <circle cx="39" cy="2" r="2.5" fill="#FFFFFF"/>
-
-            <!-- Tears turning into Fire Drops -->
-            <g id="tearsGroup">
-              <path id="tearL" d="M -38 20 Q -48 44 -38 56 Q -28 44 -38 20 Z" fill="#72EFDD" stroke="#0E7490" stroke-width="3"/>
-              <path id="tearR" d="M 38 20 Q 28 44 38 56 Q 48 44 38 20 Z" fill="#72EFDD" stroke="#0E7490" stroke-width="3"/>
-            </g>
-
-            <!-- Delicate Nose & Golden Nath (Nose Ring) -->
-            <path d="M 0 2 L -6 38 L 6 42" fill="none" stroke="#8C4A22" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="14" cy="44" r="10" fill="none" stroke="#F6C85F" stroke-width="3.5"/>
-
-            <!-- Soft Sorrowful Lips -->
-            <path d="M -24 68 Q 0 56 24 68 Q 0 78 -24 68 Z" fill="#9B1C1C" stroke="#1A110B" stroke-width="3"/>
-          </g>
-        </g>
-
-        <!-- ==================== ANIMATED PALACE DOORS (OPENING) ==================== -->
-        <g id="doorsGroup" stroke="#1A110B" stroke-width="8" stroke-linejoin="round">
-          <!-- Left Heavy Wooden Door -->
-          <g id="leftDoor">
-            <rect x="190" y="640" width="350" height="900" fill="#3B1E14"/>
-            <rect x="218" y="680" width="294" height="820" fill="none" stroke="#F6C85F" stroke-width="5" opacity="0.7"/>
-            <circle cx="495" cy="1100" r="22" fill="#F6C85F"/>
-          </g>
-          <!-- Right Heavy Wooden Door -->
-          <g id="rightDoor">
-            <rect x="540" y="640" width="350" height="900" fill="#3B1E14"/>
-            <rect x="568" y="680" width="294" height="820" fill="none" stroke="#F6C85F" stroke-width="5" opacity="0.7"/>
-            <circle cx="585" cy="1100" r="22" fill="#F6C85F"/>
-          </g>
-        </g>
-
-        <!-- Rising Fire Embers (Activate after pause) -->
-        <g id="embersGroup"></g>
-      </g>
-
-      <!-- Subtitle Pill (Safe Zone) -->
-      <g transform="translate(540, 275)">
-        <rect x="-425" y="-62" width="850" height="124" rx="28" fill="#1A110B" fill-opacity="0.92" stroke="#F6C85F" stroke-width="6"/>
-        <text x="0" y="14" text-anchor="middle" fill="#FFD166" font-size="42" font-weight="800">आँसू नहीं... दुख की आग!</text>
-      </g>
-    </g>
-
-    <!-- MITHILA FOLK-ART BORDER -->
-    <rect x="20" y="20" width="1040" height="1880" rx="34" fill="none" stroke="url(#goldBorder)" stroke-width="26"/>
-    <rect x="44" y="44" width="992" height="1832" rx="26" fill="none" stroke="#1A110B" stroke-width="10"/>
-    <rect x="33" y="33" width="1014" height="1854" rx="29" fill="none" stroke="#1A110B" stroke-width="5" stroke-dasharray="16 14"/>
-
-    <g fill="#F6C85F" stroke="#1A110B" stroke-width="6">
-      <circle cx="52" cy="52" r="22"/><circle cx="52" cy="52" r="8" fill="#A61C24"/>
-      <circle cx="1028" cy="52" r="22"/><circle cx="1028" cy="52" r="8" fill="#A61C24"/>
-      <circle cx="52" cy="1868" r="22"/><circle cx="52" cy="1868" r="8" fill="#A61C24"/>
-      <circle cx="1028" cy="1868" r="22"/><circle cx="1028" cy="1868" r="8" fill="#A61C24"/>
-    </g>
-  </svg>
+      <div class="subtitle-bar">
+        अब मेरी शर्त के अनुसार <span class="hl">मैं चला!</span>
+      </div>
+    </section>
+  </div>
 
   <script>
-    (function () {
-      const DURATION = 6.279;
-      const startTime = performance.now();
-      const svgNS = "http://www.w3.org/2000/svg";
-
-      const cameraRig = document.getElementById("cameraRig");
-      const haloOuter = document.getElementById("haloOuter");
-      const tearL = document.getElementById("tearL");
-      const tearR = document.getElementById("tearR");
-      const eyeL = document.getElementById("eyeL");
-      const eyeR = document.getElementById("eyeR");
-      const leftDoor = document.getElementById("leftDoor");
-      const rightDoor = document.getElementById("rightDoor");
-      const embersGroup = document.getElementById("embersGroup");
-
-      const embers = [];
-      for (let i = 0; i < 18; i++) {
-        const c = document.createElementNS(svgNS, "circle");
-        const x = 320 + Math.random() * 440;
-        const y = 700 + Math.random() * 520;
-        const r = 3 + Math.random() * 6;
-        c.setAttribute("cx", x);
-        c.setAttribute("cy", y);
-        c.setAttribute("r", r);
-        c.setAttribute("fill", i % 2 === 0 ? "#FF9F1C" : "#FFD166");
-        c.setAttribute("opacity", "0");
-        embersGroup.appendChild(c);
-        embers.push({ el: c, x, y, speed: 65 + Math.random() * 110, phase: Math.random() * Math.PI * 2 });
+    // Generate playful fireflies for Beat 9
+    try {
+      const layer = document.getElementById('firefly-layer');
+      for (let i = 0; i < 24; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'firefly';
+        const size = Math.floor(Math.random() * 12) + 8;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 90 + 5}%`;
+        dot.style.top = `${Math.random() * 60 + 15}%`;
+        dot.style.animationDuration = `${1.4 + Math.random() * 1.6}s`;
+        dot.style.animationDelay = `${Math.random() * 1.2}s`;
+        layer.appendChild(dot);
       }
+    } catch (err) {
+      console.error('Firefly generation error:', err);
+    }
 
-      function tick(now) {
-        const elapsed = ((now - startTime) / 1000) % DURATION;
-        const p = elapsed / DURATION;
-
-        // Slow push-in toward Rajlaxmi's glowing face
-        const scale = 1 + p * 0.11;
-        cameraRig.setAttribute("transform", `translate(${(540 * (1 - scale)).toFixed(1)}, ${(880 * (1 - scale)).toFixed(1)}) scale(${scale.toFixed(3)})`);
-
-        // Palace Gate Opening Animation (0s - 1.6s smooth swing apart)
-        const doorP = Math.min(1, elapsed / 1.6);
-        const easeOut = 1 - Math.pow(1 - doorP, 3);
-        const doorSlide = easeOut * 365;
-        leftDoor.setAttribute("transform", `translate(${(-doorSlide).toFixed(1)}, 0)`);
-        rightDoor.setAttribute("transform", `translate(${doorSlide.toFixed(1)}, 0)`);
-
-        // Gentle divine halo pulse
-        haloOuter.setAttribute("opacity", (0.78 + Math.sin(elapsed * 3) * 0.16).toFixed(2));
-
-        // Transition after 3.4s pause: tears turn from cyan water to drops of fire!
-        const fireMode = elapsed >= 3.4;
-        const fall = ((elapsed * 48) % 68);
-        tearL.setAttribute("transform", `translate(0, ${fall.toFixed(1)})`);
-        tearR.setAttribute("transform", `translate(0, ${fall.toFixed(1)})`);
-
-        if (fireMode) {
-          tearL.setAttribute("fill", "url(#fireTearGrad)");
-          tearL.setAttribute("stroke", "#9B1C1C");
-          tearR.setAttribute("fill", "url(#fireTearGrad)");
-          tearR.setAttribute("stroke", "#9B1C1C");
-          eyeL.setAttribute("fill", "#FFE066");
-          eyeR.setAttribute("fill", "#FFE066");
-
-          for (const e of embers) {
-            const ft = elapsed - 3.4;
-            const ny = e.y - ((ft * e.speed) % 420);
-            const nx = e.x + Math.sin(ft * 3 + e.phase) * 20;
-            e.el.setAttribute("cx", nx.toFixed(1));
-            e.el.setAttribute("cy", ny.toFixed(1));
-            e.el.setAttribute("opacity", (0.45 + Math.sin(ft * 6 + e.phase) * 0.35).toFixed(2));
-          }
-        } else {
-          tearL.setAttribute("fill", "#72EFDD");
-          tearL.setAttribute("stroke", "#0E7490");
-          tearR.setAttribute("fill", "#72EFDD");
-          tearR.setAttribute("stroke", "#0E7490");
-          eyeL.setAttribute("fill", "#FFFFFF");
-          eyeR.setAttribute("fill", "#FFFFFF");
-          for (const e of embers) e.el.setAttribute("opacity", "0");
-        }
-
-        requestAnimationFrame(tick);
-      }
-
-      requestAnimationFrame(tick);
-    })();
+    function fitSceneToViewport() {
+      const container = document.querySelector('.scene-container');
+      if (!container) return;
+      const scale = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
+      container.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', fitSceneToViewport);
+    fitSceneToViewport();
   </script>
 </body>
 </html>

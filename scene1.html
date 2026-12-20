@@ -3,379 +3,717 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scene 1 - Veervar Hook (7.126s)</title>
+  <title>Veervar Ep 5 - Scene 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    /* =========================================
+       BASE & VIEWPORT (1080x1920 Portrait)
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     html, body {
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+      padding: 0;
       overflow: hidden;
-      background: #120709;
+      background-color: #0B0507;
+      font-family: 'Baloo 2', sans-serif;
+      color: #FFF8E7;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: "Noto Sans Devanagari", "Segoe UI", sans-serif;
     }
-    svg#stage {
-      width: 100%;
-      height: 100%;
-      max-width: 100vw;
-      max-height: 100vh;
+
+    .scene-container {
+      width: 1080px;
+      height: 1920px;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      background: #120608;
+      transform-origin: center center;
+    }
+
+    /* =========================================
+       MITHILA GOLD BORDER FRAME (Safe Zone)
+       ========================================= */
+    .mithila-frame {
+      position: absolute;
+      inset: 28px;
+      border: 8px solid #D4A017;
+      border-radius: 26px;
+      pointer-events: none;
+      z-index: 50;
+      box-shadow:
+        inset 0 0 0 6px #1A110B,
+        inset 0 0 0 12px #F4C430,
+        0 0 30px rgba(244, 196, 48, 0.35);
+    }
+
+    .mithila-corner {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      z-index: 51;
+      pointer-events: none;
+    }
+    .corner-tl { top: 20px; left: 20px; }
+    .corner-tr { top: 20px; right: 20px; transform: scaleX(-1); }
+    .corner-bl { bottom: 20px; left: 20px; transform: scaleY(-1); }
+    .corner-br { bottom: 20px; right: 20px; transform: scale(-1, -1); }
+
+    /* =========================================
+       BEAT 1: WINNER SLAM-IN (0.0s - 4.0s)
+       ========================================= */
+    #beat1 {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, #4A0B14 0%, #1C0508 58%, #0C0204 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      animation: beat1FadeOut 0.45s cubic-bezier(0.7, 0, 0.84, 0) 3.65s forwards;
+    }
+
+    /* Electric Gold Flash on entry */
+    .gold-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, #FFF3B0 0%, #FFD700 45%, #FF8C00 100%);
+      opacity: 0;
+      z-index: 30;
+      pointer-events: none;
+      animation: flashBang 0.65s ease-out 0s forwards;
+    }
+
+    @keyframes flashBang {
+      0% { opacity: 0.95; }
+      25% { opacity: 0.7; }
+      100% { opacity: 0; }
+    }
+
+    /* Rotating Sunburst Rays */
+    .sunburst {
+      position: absolute;
+      width: 1700px;
+      height: 1700px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.18;
+      animation: spinRays 18s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes spinRays {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    /* Screen Shake Wrapper for Beat 1 */
+    .shake-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 15;
+      animation: hardShake 0.42s ease-out 0.18s;
+    }
+
+    @keyframes hardShake {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-18px, 14px) rotate(-1.5deg); }
+      30% { transform: translate(16px, -12px) rotate(1.5deg); }
+      45% { transform: translate(-12px, -8px) rotate(-1deg); }
+      60% { transform: translate(10px, 10px) rotate(0.8deg); }
+      80% { transform: translate(-5px, 4px); }
+    }
+
+    /* Royal Crown Badge */
+    .crown-badge {
+      width: 310px;
+      height: 240px;
+      margin-bottom: -18px;
+      z-index: 20;
+      filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 28px rgba(255, 215, 0, 0.65));
+      transform: scale(0) translateY(-180px);
+      animation: crownSlam 0.65s cubic-bezier(0.22, 1.38, 0.36, 1) 0.15s forwards;
+    }
+
+    @keyframes crownSlam {
+      0% { transform: scale(2.4) translateY(-220px) rotate(-12deg); opacity: 0; }
+      60% { transform: scale(0.92) translateY(16px) rotate(3deg); opacity: 1; }
+      100% { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
+    }
+
+    /* Top Banner */
+    .winner-kicker {
+      background: linear-gradient(90deg, #B8860B, #FFD700, #B8860B);
+      color: #1A110B;
+      border: 6px solid #1A110B;
+      border-radius: 50px;
+      padding: 10px 44px;
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 0 #1A110B;
+      transform: scale(0);
+      animation: popIn 0.45s cubic-bezier(0.22, 1.4, 0.36, 1) 0.08s forwards;
+    }
+
+    /* Floating Comment Card */
+    .comment-card {
+      width: 860px;
+      background: #FFF6E0;
+      border: 10px solid #1A110B;
+      border-radius: 36px;
+      padding: 46px 48px 42px;
+      box-shadow:
+        0 20px 0 #1A110B,
+        0 0 60px rgba(255, 215, 0, 0.55);
+      transform: scale(2.2);
+      opacity: 0;
+      animation: cardSlam 0.55s cubic-bezier(0.18, 1.32, 0.32, 1) 0.22s forwards;
+      position: relative;
+    }
+
+    @keyframes cardSlam {
+      0% { transform: scale(2.2) rotate(-4deg); opacity: 0; }
+      65% { transform: scale(0.96) rotate(1deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .comment-header {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+
+    .avatar-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FF9933, #D4A017);
+      border: 6px solid #1A110B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      font-weight: 800;
+      color: #1A110B;
+      box-shadow: 0 6px 0 #1A110B;
+    }
+
+    .handle-name {
+      font-size: 56px;
+      font-weight: 800;
+      color: #1A110B;
+      line-height: 1.05;
+    }
+
+    .verified-tag {
+      display: inline-block;
+      margin-top: 6px;
+      background: #1B873F;
+      color: #FFFFFF;
+      border: 4px solid #1A110B;
+      border-radius: 16px;
+      padding: 2px 18px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .comment-quote {
+      background: #FFE8A3;
+      border: 6px solid #1A110B;
+      border-radius: 24px;
+      padding: 24px 32px;
+      font-size: 54px;
+      font-weight: 800;
+      color: #1A110B;
+      text-align: center;
+      box-shadow: inset 0 -6px 0 rgba(26, 17, 11, 0.14);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes beat1FadeOut {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.12); visibility: hidden; }
+    }
+
+    /* Confetti Container */
+    #confetti-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -40px;
+      border: 2px solid #1A110B;
+      animation: fallConfetti linear forwards;
+    }
+
+    @keyframes fallConfetti {
+      0% { transform: translateY(-40px) rotate(0deg); opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(1980px) rotate(720deg); opacity: 0; }
+    }
+
+    /* =========================================
+       BEAT 2: BETAAL 99% WRONG HOOK (4.0s - 9.78s)
+       ========================================= */
+    #beat2 {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 24%, #2B3A67 0%, #141933 48%, #0B0812 100%);
+      opacity: 0;
+      z-index: 20;
+      overflow: hidden;
+      animation: beat2FadeIn 0.4s ease-out 3.85s forwards;
+    }
+
+    @keyframes beat2FadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .beat2-camera {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 48%;
+      animation: pushIn 5.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) 3.85s forwards;
+    }
+
+    @keyframes pushIn {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.09); }
+    }
+
+    /* Pulsing Crimson Rim Light */
+    .crimson-rim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, transparent 46%, rgba(220, 20, 60, 0.45) 100%);
+      opacity: 0.4;
+      pointer-events: none;
+      animation: rimPulse 1.3s ease-in-out infinite alternate;
+    }
+
+    @keyframes rimPulse {
+      from { opacity: 0.25; }
+      to { opacity: 0.65; }
+    }
+
+    /* Full Moon */
+    .full-moon {
+      position: absolute;
+      top: 130px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, #FFFDF0 0%, #FFEFA8 58%, #E6C76E 100%);
+      border: 8px solid #1A110B;
+      box-shadow: 0 0 90px rgba(255, 239, 168, 0.55);
+      z-index: 2;
+    }
+
+    /* Forest Silhouettes */
+    .forest-bg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 1080px;
+      height: 920px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Betaal SVG Character */
+    .betaal-wrap {
+      position: absolute;
+      bottom: 260px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 780px;
+      height: 920px;
+      z-index: 10;
+      filter: drop-shadow(0 0 28px rgba(255, 45, 85, 0.42));
+      animation: betaalFloat 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes betaalFloat {
+      from { transform: translateX(-50%) translateY(0px); }
+      to { transform: translateX(-50%) translateY(-22px); }
+    }
+
+    /* Lip-sync animation for Betaal */
+    .betaal-mouth {
+      transform-origin: 410px 448px;
+      animation: lipSync 0.34s ease-in-out infinite alternate;
+    }
+
+    @keyframes lipSync {
+      0% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1.0); }
+      100% { transform: scaleY(0.6); }
+    }
+
+    /* Top Hook Caption (YouTube Shorts Safe Zone) */
+    .hook-headline {
+      position: absolute;
+      top: 175px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 820px;
+      text-align: center;
+      z-index: 30;
+      font-size: 54px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #FFF8E7;
+      text-shadow:
+        -4px -4px 0 #1A110B,
+         4px -4px 0 #1A110B,
+        -4px  4px 0 #1A110B,
+         4px  4px 0 #1A110B,
+         0 10px 24px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      animation: popInTop 0.45s cubic-bezier(0.22, 1.3, 0.36, 1) 4.1s forwards;
+    }
+
+    .hook-headline span {
+      color: #FFD700;
+    }
+
+    @keyframes popInTop {
+      from { opacity: 0; transform: translateX(-50%) translateY(-40px) scale(0.85); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    }
+
+    /* 99% WRONG RED STAMP (Slams at 5.7s - Safe Zone) */
+    .stamp-99 {
+      position: absolute;
+      top: 390px;
+      left: 95px;
+      z-index: 35;
+      background: #C8102E;
+      color: #FFF8E7;
+      border: 10px solid #1A110B;
+      border-radius: 26px;
+      padding: 18px 34px;
+      transform: rotate(-10deg) scale(3);
+      opacity: 0;
+      box-shadow: 0 14px 0 #1A110B, 0 0 40px rgba(200, 16, 46, 0.7);
+      animation: stampSlam 0.38s cubic-bezier(0.22, 1.35, 0.36, 1) 5.7s forwards;
+      text-align: center;
+    }
+
+    .stamp-99 .big {
+      font-size: 98px;
+      font-weight: 800;
+      line-height: 0.95;
       display: block;
+    }
+
+    .stamp-99 .sub {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    @keyframes stampSlam {
+      0% { opacity: 0; transform: rotate(-18deg) scale(3.2); }
+      70% { opacity: 1; transform: rotate(-10deg) scale(0.92); }
+      100% { opacity: 1; transform: rotate(-11deg) scale(1); }
+    }
+
+    /* Option D Green Glow Badge (Pops at 6.8s - Safe Zone) */
+    .option-d-badge {
+      position: absolute;
+      top: 410px;
+      right: 145px;
+      z-index: 35;
+      background: linear-gradient(135deg, #1E9E49, #146E32);
+      color: #FFF8E7;
+      border: 8px solid #1A110B;
+      border-radius: 24px;
+      padding: 16px 30px;
+      font-size: 46px;
+      font-weight: 800;
+      transform: rotate(6deg) scale(0);
+      opacity: 0;
+      box-shadow: 0 12px 0 #1A110B, 0 0 36px rgba(46, 204, 113, 0.85);
+      animation: badgePop 0.5s cubic-bezier(0.22, 1.4, 0.36, 1) 6.8s forwards;
+    }
+
+    @keyframes badgePop {
+      0% { opacity: 0; transform: rotate(15deg) scale(0); }
+      100% { opacity: 1; transform: rotate(7deg) scale(1); }
+    }
+
+    /* Bottom Subtitle Bar (YouTube Shorts Safe Zone) */
+    .subtitle-bar {
+      position: absolute;
+      bottom: 340px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 820px;
+      background: rgba(26, 17, 11, 0.9);
+      border: 6px solid #D4A017;
+      border-radius: 24px;
+      padding: 18px 32px;
+      text-align: center;
+      font-size: 40px;
+      font-weight: 700;
+      color: #FFF8E7;
+      z-index: 40;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .subtitle-bar .hl {
+      color: #FFD700;
     }
   </style>
 </head>
 <body>
-  <svg id="stage" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <!-- High-contrast fiery amber-crimson sky so dark silhouettes pop cleanly -->
-      <linearGradient id="crimsonSky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#3A0A14"/>
-        <stop offset="38%" stop-color="#9A1B22"/>
-        <stop offset="72%" stop-color="#E85D04"/>
-        <stop offset="100%" stop-color="#FFD166"/>
-      </linearGradient>
+  <div class="scene-container">
+    <!-- Mithila Border Frame & Corner Motifs -->
+    <div class="mithila-frame"></div>
+    <svg class="mithila-corner corner-tl" viewBox="0 0 100 100">
+      <path d="M8,8 L90,8 L90,22 L22,22 L22,90 L8,90 Z" fill="#D4A017" stroke="#1A110B" stroke-width="5"/>
+      <circle cx="38" cy="38" r="14" fill="#C8102E" stroke="#1A110B" stroke-width="4"/>
+      <circle cx="38" cy="38" r="5" fill="#FFD700"/>
+    </svg>
+    <svg class="mithila-corner corner-tr" viewBox="0 0 100 100">
+      <path d="M8,8 L90,8 L90,22 L22,22 L22,90 L8,90 Z" fill="#D4A017" stroke="#1A110B" stroke-width="5"/>
+      <circle cx="38" cy="38" r="14" fill="#C8102E" stroke="#1A110B" stroke-width="4"/>
+      <circle cx="38" cy="38" r="5" fill="#FFD700"/>
+    </svg>
+    <svg class="mithila-corner corner-bl" viewBox="0 0 100 100">
+      <path d="M8,8 L90,8 L90,22 L22,22 L22,90 L8,90 Z" fill="#D4A017" stroke="#1A110B" stroke-width="5"/>
+      <circle cx="38" cy="38" r="14" fill="#C8102E" stroke="#1A110B" stroke-width="4"/>
+      <circle cx="38" cy="38" r="5" fill="#FFD700"/>
+    </svg>
+    <svg class="mithila-corner corner-br" viewBox="0 0 100 100">
+      <path d="M8,8 L90,8 L90,22 L22,22 L22,90 L8,90 Z" fill="#D4A017" stroke="#1A110B" stroke-width="5"/>
+      <circle cx="38" cy="38" r="14" fill="#C8102E" stroke="#1A110B" stroke-width="4"/>
+      <circle cx="38" cy="38" r="5" fill="#FFD700"/>
+    </svg>
 
-      <radialGradient id="silhouetteHalo" cx="50%" cy="55%" r="52%">
-        <stop offset="0%" stop-color="#FFF3B0" stop-opacity="0.95"/>
-        <stop offset="45%" stop-color="#F48C06" stop-opacity="0.55"/>
-        <stop offset="100%" stop-color="#9A1B22" stop-opacity="0"/>
-      </radialGradient>
+    <!-- =====================================
+         BEAT 1: WINNER SLAM-IN (0.0s - 4.0s)
+         ===================================== -->
+    <section id="beat1">
+      <div class="gold-flash"></div>
 
-      <linearGradient id="forestSky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#09131E"/>
-        <stop offset="55%" stop-color="#162A36"/>
-        <stop offset="100%" stop-color="#223D3C"/>
-      </linearGradient>
-
-      <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#FFF4C2" stop-opacity="0.95"/>
-        <stop offset="45%" stop-color="#F6B93B" stop-opacity="0.45"/>
-        <stop offset="100%" stop-color="#F6B93B" stop-opacity="0"/>
-      </radialGradient>
-
-      <linearGradient id="bladeGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#FFFFFF"/>
-        <stop offset="35%" stop-color="#D9E8F5"/>
-        <stop offset="70%" stop-color="#8AA6C1"/>
-        <stop offset="100%" stop-color="#F5F9FC"/>
-      </linearGradient>
-
-      <linearGradient id="goldBorder" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#F6C85F"/>
-        <stop offset="50%" stop-color="#E59838"/>
-        <stop offset="100%" stop-color="#B85D19"/>
-      </linearGradient>
-
-      <clipPath id="frameClip">
-        <rect x="44" y="44" width="992" height="1832" rx="28"/>
-      </clipPath>
-
-      <clipPath id="swordClip">
-        <path d="M 480 280 C 660 410, 790 610, 815 860 L 755 870 C 715 650, 605 465, 455 335 Z"/>
-      </clipPath>
-    </defs>
-
-    <!-- Main Clipped Stage -->
-    <g clip-path="url(#frameClip)">
-
-      <!-- ==================== PART A: HOOK SILHOUETTE (0s - 4.15s) ==================== -->
-      <g id="partA">
-        <rect x="0" y="0" width="1080" height="1920" fill="url(#crimsonSky)"/>
-
-        <!-- High-contrast fiery halo behind silhouettes -->
-        <circle cx="520" cy="1080" r="560" fill="url(#silhouetteHalo)"/>
-
-        <!-- Blood Moon -->
-        <circle cx="540" cy="610" r="360" fill="url(#moonGlow)" opacity="0.65"/>
-        <circle cx="540" cy="610" r="245" fill="#FFF1BA" stroke="#1A110B" stroke-width="10"/>
-        <circle cx="540" cy="610" r="215" fill="none" stroke="#E85D04" stroke-width="5" stroke-dasharray="18 14" opacity="0.7"/>
-
-        <!-- Folk-Art Radial Speed Lines -->
-        <g id="speedLines" opacity="0.22" stroke="#FFD670" stroke-width="6" stroke-linecap="round">
-          <line x1="540" y1="610" x2="120" y2="140"/>
-          <line x1="540" y1="610" x2="310" y2="60"/>
-          <line x1="540" y1="610" x2="540" y2="20"/>
-          <line x1="540" y1="610" x2="770" y2="60"/>
-          <line x1="540" y1="610" x2="960" y2="140"/>
-          <line x1="540" y1="610" x2="1040" y2="420"/>
-          <line x1="540" y1="610" x2="40" y2="420"/>
+      <!-- Rotating Sunburst Rays -->
+      <svg class="sunburst" viewBox="0 0 1000 1000">
+        <g transform="translate(500,500)">
+          <polygon points="0,0 -90,-600 90,-600" fill="#FFD700" transform="rotate(0)"/>
+          <polygon points="0,0 -90,-600 90,-600" fill="#FFD700" transform="rotate(30)"/>
+          <polygon points="0,0 -90,-600 90,-600" fill="#FFD700" transform="rotate(60)"/>
+          <polygon points="0,0 -90,-600 90,-600" fill="#FFD700" transform="rotate(90)"/>
+          <polygon points="0,0 -90,-600 90,-600" fill="#FFD700" transform="rotate(120)"/>
+          <polygon points="0,0 -90,-600 90,-600" fill="#FFD700" transform="rotate(150)"/>
+          <polygon points="0,0 -90,-600 90,-600" fill="#FFD700" transform="rotate(180)"/>
+          <polygon points="0,0 -90,-600 90,-600" fill="#FFD700" transform="rotate(210)"/>
+          <polygon points="0,0 -90,-600 90,-600" fill="#FFD700" transform="rotate(240)"/>
+          <polygon points="0,0 -90,-600 90,-600" fill="#FFD700" transform="rotate(270)"/>
+          <polygon points="0,0 -90,-600 90,-600" fill="#FFD700" transform="rotate(300)"/>
+          <polygon points="0,0 -90,-600 90,-600" fill="#FFD700" transform="rotate(330)"/>
         </g>
+      </svg>
 
-        <!-- Distant Temple Dome Silhouette (Lighter dusty plum so dark characters separate cleanly) -->
-        <path d="M 0 1320 L 140 1320 L 175 1180 L 220 1120 L 265 1180 L 300 1320 L 780 1320 L 820 1170 L 860 1110 L 900 1170 L 940 1320 L 1080 1320 L 1080 1920 L 0 1920 Z" fill="#6B1D2A" stroke="#3B0D16" stroke-width="8"/>
-        <!-- Trident on temple -->
-        <g stroke="#6B1D2A" stroke-width="8" fill="none" stroke-linecap="round">
-          <line x1="220" y1="1030" x2="220" y2="1120"/>
-          <path d="M 198 1065 Q 220 1095 242 1065"/>
-          <line x1="860" y1="1020" x2="860" y2="1110"/>
-          <path d="M 838 1055 Q 860 1085 882 1055"/>
-        </g>
+      <div id="confetti-layer"></div>
 
-        <!-- Camera Group for Father + Sword + Son Silhouette -->
-        <g id="hookCamera" transform="translate(0,0)">
-          <!-- Raised Sword -->
-          <g id="swordGroup" transform="rotate(-12, 620, 860)">
-            <!-- Blade -->
-            <path d="M 480 280 C 660 410, 790 610, 815 860 L 755 870 C 715 650, 605 465, 455 335 Z" fill="url(#bladeGrad)" stroke="#1A110B" stroke-width="10" stroke-linejoin="round"/>
-            <!-- Animated Glint Sweep -->
-            <g clip-path="url(#swordClip)">
-              <rect id="swordGlint" x="340" y="200" width="90" height="780" fill="#FFFFFF" opacity="0.85" transform="rotate(28, 540, 540)"/>
-            </g>
-            <!-- Hilt -->
-            <path d="M 730 865 L 845 845 L 855 875 L 740 895 Z" fill="#E59838" stroke="#1A110B" stroke-width="8"/>
-            <rect x="775" y="878" width="42" height="105" rx="8" fill="#5B2C16" stroke="#1A110B" stroke-width="8" transform="rotate(-10, 796, 930)"/>
-            <circle cx="804" cy="990" r="22" fill="#E59838" stroke="#1A110B" stroke-width="8"/>
-          </g>
+      <div class="shake-wrap">
+        <div class="winner-kicker">बधाई हो विजेता!</div>
 
-          <!-- Father (Veervar) Silhouette -->
-          <g id="fatherSil" fill="#120709" stroke="#F6C85F" stroke-width="4">
-            <!-- Flowing Cape -->
-            <path d="M 350 930 C 210 1050, 140 1290, 120 1580 L 420 1560 Z"/>
-            <!-- Torso -->
-            <path d="M 355 910 L 585 910 L 620 1480 L 315 1480 Z"/>
-            <!-- Head & Helmet -->
-            <circle cx="475" cy="795" r="78"/>
-            <path d="M 395 785 C 405 700, 545 700, 555 785 L 575 795 L 375 795 Z"/>
-            <path d="M 475 680 L 460 725 L 490 725 Z" fill="#F2B84B"/>
-            <!-- Raised Arm holding sword -->
-            <path d="M 540 945 C 635 900, 710 880, 770 910 L 755 975 C 685 955, 625 975, 555 1020 Z"/>
-          </g>
+        <!-- Royal Crown SVG -->
+        <svg class="crown-badge" viewBox="0 0 320 220">
+          <path d="M26 172 L16 64 L96 116 L160 22 L224 116 L304 64 L294 172 Z"
+                fill="#FFD700" stroke="#1A110B" stroke-width="14" stroke-linejoin="round"/>
+          <path d="M36 168 L284 168 L278 202 L42 202 Z"
+                fill="#D4A017" stroke="#1A110B" stroke-width="12" stroke-linejoin="round"/>
+          <!-- Jewels -->
+          <circle cx="160" cy="46" r="18" fill="#C8102E" stroke="#1A110B" stroke-width="8"/>
+          <circle cx="96" cy="144" r="14" fill="#1E9E49" stroke="#1A110B" stroke-width="7"/>
+          <circle cx="160" cy="144" r="17" fill="#C8102E" stroke="#1A110B" stroke-width="7"/>
+          <circle cx="224" cy="144" r="14" fill="#1E9E49" stroke="#1A110B" stroke-width="7"/>
+          <circle cx="24" cy="54" r="12" fill="#FFF3B0" stroke="#1A110B" stroke-width="6"/>
+          <circle cx="296" cy="54" r="12" fill="#FFF3B0" stroke="#1A110B" stroke-width="6"/>
+        </svg>
 
-          <!-- Glowing rim highlight on Father -->
-          <path d="M 405 775 C 415 710, 535 710, 545 775" fill="none" stroke="#F6C85F" stroke-width="5" opacity="0.75"/>
+        <!-- Comment Card -->
+        <div class="comment-card">
+          <div class="comment-header">
+            <div class="avatar-circle">T</div>
+            <div>
+              <div class="handle-name">@TitaniumL21_29</div>
+              <div class="verified-tag">✔ TOP COMMENT</div>
+            </div>
+          </div>
+          <div class="comment-quote">"Option D king 👑"</div>
+        </div>
+      </div>
+    </section>
 
-          <!-- Son (Beta) Small Silhouette in Foreground -->
-          <g id="sonSil" fill="#0B0406" stroke="#FFE066" stroke-width="5">
-            <circle cx="305" cy="1195" r="54"/>
-            <path d="M 245 1265 C 275 1245, 335 1245, 365 1265 L 395 1545 L 220 1545 Z"/>
-          </g>
+    <!-- ============================================
+         BEAT 2: BETAAL 99% WRONG HOOK (4.0s - 9.78s)
+         ============================================ -->
+    <section id="beat2">
+      <div class="beat2-camera">
+        <div class="full-moon"></div>
 
-          <!-- Ground Mound -->
-          <path d="M 0 1470 Q 540 1380 1080 1470 L 1080 1920 L 0 1920 Z" fill="#1A0B0D"/>
-        </g>
+        <!-- Forest Silhouettes -->
+        <svg class="forest-bg" viewBox="0 0 1080 920" preserveAspectRatio="none">
+          <path d="M0,920 L0,610 Q180,540 360,620 T720,580 T1080,640 L1080,920 Z" fill="#0E101D"/>
+          <path d="M0,920 L0,710 Q240,650 540,730 T1080,680 L1080,920 Z" fill="#07080F"/>
+          <!-- Bare Spooky Tree Branches Left -->
+          <path d="M-20,920 L70,560 L10,410 M70,560 L165,450 M120,680 L230,600" stroke="#07080F" stroke-width="22" fill="none" stroke-linecap="round"/>
+          <!-- Bare Spooky Tree Branches Right -->
+          <path d="M1100,920 L1000,540 L1070,390 M1000,540 L905,435 M950,670 L840,595" stroke="#07080F" stroke-width="22" fill="none" stroke-linecap="round"/>
+        </svg>
 
-        <!-- Hook Title Banner (Safe Zone) -->
-        <g id="hookBanner" transform="translate(540, 295)">
-          <rect x="-390" y="-68" width="780" height="128" rx="22" fill="#1A110B" stroke="#F6C85F" stroke-width="8"/>
-          <text x="0" y="16" text-anchor="middle" fill="#FFD166" font-size="60" font-weight="900">पिता ने बेटे को क्यों मारा?</text>
-        </g>
+        <!-- Betaal Cel-Shaded Folk Art SVG (Matched to Previous Episode) -->
+        <svg class="betaal-wrap" viewBox="0 0 820 980">
+          <!-- Rounded Purple Robe & Shoulders -->
+          <path d="M135,960 Q145,635 320,575 L500,575 Q675,635 685,960 Z"
+                fill="#351B31" stroke="#1A110B" stroke-width="14" stroke-linejoin="round"/>
+          <!-- Inner Robe Shading -->
+          <path d="M210,960 Q220,700 355,630 L465,630 Q600,700 610,960 Z"
+                fill="#47233E" opacity="0.85"/>
 
-        <!-- Rising Embers Container -->
-        <g id="embers"></g>
-      </g>
-
-      <!-- ==================== LIGHTNING FLASH TRANSITION ==================== -->
-      <g id="lightningGroup" opacity="0">
-        <rect x="0" y="0" width="1080" height="1920" fill="#FFFDF2"/>
-        <path d="M 590 0 L 490 420 L 580 460 L 430 980 L 560 1020 L 390 1640" fill="none" stroke="#FFE066" stroke-width="26" stroke-linejoin="round"/>
-      </g>
-
-      <!-- ==================== PART B: BETAAL REVEAL (4.15s - 7.126s) ==================== -->
-      <g id="partB" opacity="0">
-        <rect x="0" y="0" width="1080" height="1920" fill="url(#forestSky)"/>
-
-        <!-- Giant Harvest Moon behind Betaal -->
-        <circle cx="540" cy="640" r="390" fill="url(#moonGlow)"/>
-        <circle cx="540" cy="640" r="260" fill="#FFF1BA" stroke="#1A110B" stroke-width="10"/>
-
-        <!-- Twisted Forest Branches -->
-        <g fill="#0E1B1E" stroke="#1A110B" stroke-width="8">
-          <path d="M 0 1920 L 0 0 L 145 0 C 125 320, 260 510, 140 820 C 90 950, 190 1200, 180 1920 Z"/>
-          <path d="M 1080 1920 L 1080 0 L 935 0 C 955 340, 815 540, 935 860 C 990 1010, 895 1250, 900 1920 Z"/>
-          <path d="M 140 360 Q 340 290 470 350" fill="none" stroke="#0E1B1E" stroke-width="34" stroke-linecap="round"/>
-        </g>
-
-        <!-- Hanging Mist Layers -->
-        <g id="mistGroup" opacity="0.24" fill="#CBE4DE">
-          <ellipse cx="320" cy="1460" rx="440" ry="95"/>
-          <ellipse cx="780" cy="1540" rx="460" ry="110"/>
-        </g>
-
-        <!-- Betaal Character Bust (Speaker Active) -->
-        <g id="betaalGroup" transform="translate(540, 950)">
-          <!-- Floating Aura -->
-          <circle cx="0" cy="-90" r="245" fill="#4ECDC4" opacity="0.16"/>
-
-          <!-- Shoulders / Cloak -->
-          <path d="M -270 370 C -265 180, -145 95, 0 95 C 145 95, 265 180, 270 370 Z" fill="#2A1B2E" stroke="#1A110B" stroke-width="12"/>
-          <path d="M -170 370 C -160 220, -70 155, 0 155 C 70 155, 160 220, 170 370 Z" fill="#46283B" stroke="#1A110B" stroke-width="8"/>
-
-          <!-- Gold Necklace / Rudraksha -->
-          <path d="M -105 140 Q 0 240 105 140" fill="none" stroke="#F6C85F" stroke-width="14" stroke-dasharray="22 10"/>
+          <!-- Dashed Gold Necklace -->
+          <path d="M285,612 Q410,695 535,612"
+                fill="none" stroke="#FFD700" stroke-width="18" stroke-dasharray="22 14" stroke-linecap="butt"/>
 
           <!-- Neck -->
-          <rect x="-52" y="45" width="104" height="100" rx="28" fill="#B8C4CC" stroke="#1A110B" stroke-width="10"/>
+          <rect x="366" y="505" width="88" height="82" rx="14"
+                fill="#B8C5D4" stroke="#1A110B" stroke-width="13"/>
+          <path d="M366,528 Q410,552 454,528" fill="none" stroke="#8C9CAD" stroke-width="10"/>
 
-          <!-- Head -->
-          <ellipse cx="0" cy="-95" rx="158" ry="185" fill="#C7D3DB" stroke="#1A110B" stroke-width="12"/>
+          <!-- Sharp Pointed Ears -->
+          <polygon points="268,318 192,292 252,418"
+                   fill="#B8C5D4" stroke="#1A110B" stroke-width="13" stroke-linejoin="round"/>
+          <polygon points="258,334 218,318 250,384" fill="#9AA9BA"/>
+          <polygon points="552,318 628,292 568,418"
+                   fill="#B8C5D4" stroke="#1A110B" stroke-width="13" stroke-linejoin="round"/>
+          <polygon points="562,334 602,318 570,384" fill="#9AA9BA"/>
 
-          <!-- Pointed Ears -->
-          <path d="M -150 -105 L -225 -155 L -165 -35 Z" fill="#B8C4CC" stroke="#1A110B" stroke-width="10" stroke-linejoin="round"/>
-          <path d="M 150 -105 L 225 -155 L 165 -35 Z" fill="#B8C4CC" stroke="#1A110B" stroke-width="10" stroke-linejoin="round"/>
+          <!-- Face Shape -->
+          <path d="M262,272 Q262,190 410,190 Q558,190 558,272 L548,402 Q515,525 410,525 Q305,525 272,402 Z"
+                fill="#BCC8D6" stroke="#1A110B" stroke-width="14" stroke-linejoin="round"/>
 
-          <!-- Wild Flowing White/Silver Hair -->
-          <path d="M -155 -155 C -195 -270, -90 -330, 0 -305 C 95 -330, 195 -270, 155 -155 C 125 -225, -125 -225, -155 -155 Z" fill="#EAEFF2" stroke="#1A110B" stroke-width="10"/>
-          <path d="M -140 -220 Q -70 -285 0 -255 Q 70 -285 140 -220" fill="none" stroke="#1A110B" stroke-width="6"/>
+          <!-- Swept-Back White/Grey Hair Dome -->
+          <path d="M254,302 Q245,148 410,136 Q575,148 566,302 Q502,248 410,248 Q318,248 254,302 Z"
+                fill="#E8EEF5" stroke="#1A110B" stroke-width="14" stroke-linejoin="round"/>
+          <!-- Hair Line Curves -->
+          <path d="M268,248 Q335,205 410,205 Q485,205 552,248" fill="none" stroke="#1A110B" stroke-width="8" stroke-linecap="round"/>
+          <path d="M286,198 Q350,168 410,168 Q470,168 534,198" fill="none" stroke="#1A110B" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
 
-          <!-- Forehead Tilak -->
-          <path d="M -26 -205 L 0 -150 L 26 -205" fill="none" stroke="#D62828" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="0" cy="-168" r="10" fill="#F6C85F" stroke="#1A110B" stroke-width="4"/>
+          <!-- Red Tilak -->
+          <path d="M396,246 Q410,236 424,246 L410,308 Z" fill="#C8102E" stroke="#1A110B" stroke-width="5"/>
+          <circle cx="410" cy="274" r="5" fill="#FFD700"/>
 
-          <!-- Fierce Eyebrows -->
-          <path d="M -108 -135 Q -62 -162 -22 -128" fill="none" stroke="#1A110B" stroke-width="14" stroke-linecap="round"/>
-          <path d="M 108 -135 Q 62 -162 22 -128" fill="none" stroke="#1A110B" stroke-width="14" stroke-linecap="round"/>
+          <!-- Eyebrows -->
+          <path d="M312,316 Q348,292 384,316" fill="none" stroke="#1A110B" stroke-width="12" stroke-linecap="round"/>
+          <path d="M436,316 Q472,292 508,316" fill="none" stroke="#1A110B" stroke-width="12" stroke-linecap="round"/>
 
-          <!-- Glowing Eyes -->
-          <g id="betaalEyes">
-            <ellipse cx="-62" cy="-98" rx="34" ry="26" fill="#FFE066" stroke="#1A110B" stroke-width="8"/>
-            <ellipse cx="62" cy="-98" rx="34" ry="26" fill="#FFE066" stroke="#1A110B" stroke-width="8"/>
-            <circle cx="-62" cy="-98" r="11" fill="#D62828"/>
-            <circle cx="62" cy="-98" r="11" fill="#D62828"/>
-            <circle cx="-58" cy="-103" r="4" fill="#FFFFFF"/>
-            <circle cx="66" cy="-103" r="4" fill="#FFFFFF"/>
+          <!-- Round Yellow Eyes with Red Ring -->
+          <ellipse cx="348" cy="356" rx="36" ry="30" fill="#FFE84D" stroke="#1A110B" stroke-width="10"/>
+          <circle cx="350" cy="356" r="15" fill="#D9261C" stroke="#1A110B" stroke-width="4"/>
+          <circle cx="350" cy="356" r="6" fill="#1A110B"/>
+          <circle cx="342" cy="348" r="4" fill="#FFFFFF"/>
+
+          <ellipse cx="472" cy="356" rx="36" ry="30" fill="#FFE84D" stroke="#1A110B" stroke-width="10"/>
+          <circle cx="470" cy="356" r="15" fill="#D9261C" stroke="#1A110B" stroke-width="4"/>
+          <circle cx="470" cy="356" r="6" fill="#1A110B"/>
+          <circle cx="462" cy="348" r="4" fill="#FFFFFF"/>
+
+          <!-- Simple Angular Nose -->
+          <path d="M412,358 L392,414 L424,414" fill="none" stroke="#1A110B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Animated Grinning Mouth with Sharp Fangs (Lip-Sync) -->
+          <g class="betaal-mouth">
+            <path d="M332,448 Q410,502 488,448 Q410,466 332,448 Z"
+                  fill="#2A0A12" stroke="#1A110B" stroke-width="10" stroke-linejoin="round"/>
+            <polygon points="354,452 366,482 378,455" fill="#FFFDF5" stroke="#1A110B" stroke-width="4"/>
+            <polygon points="466,452 454,482 442,455" fill="#FFFDF5" stroke="#1A110B" stroke-width="4"/>
           </g>
+        </svg>
 
-          <!-- Nose -->
-          <path d="M 0 -92 L -16 -38 L 16 -38" fill="none" stroke="#1A110B" stroke-width="8" stroke-linejoin="round"/>
+        <div class="crimson-rim"></div>
+      </div>
 
-          <!-- Animated Lip-Sync Mouth -->
-          <g id="betaalMouth" transform="translate(0, 14)">
-            <path id="mouthOuter" d="M -78 -14 Q 0 38 78 -14 Q 0 6 -78 -14 Z" fill="#3B0B14" stroke="#1A110B" stroke-width="8" stroke-linejoin="round"/>
-            <!-- Fangs -->
-            <polygon points="-44,-6 -34,14 -24,-3" fill="#FFFDF7"/>
-            <polygon points="44,-6 34,14 24,-3" fill="#FFFDF7"/>
-          </g>
-        </g>
+      <!-- Beat 2 Overlays -->
+      <div class="hook-headline">एक ही बार में <span>वह रहस्य</span> पकड़ लिया...</div>
 
-        <!-- Vikram Shoulder Hint at Bottom Foreground -->
-        <path d="M 0 1920 L 0 1560 Q 190 1445 360 1580 L 460 1920 Z" fill="#1E1410" stroke="#1A110B" stroke-width="10"/>
-        <path d="M 620 1920 L 720 1580 Q 890 1445 1080 1560 L 1080 1920 Z" fill="#1E1410" stroke="#1A110B" stroke-width="10"/>
+      <div class="stamp-99">
+        <span class="big">99%</span>
+        <span class="sub">गलत जवाब ❌</span>
+      </div>
 
-        <!-- Subtitle Pill (Safe Zone) -->
-        <g transform="translate(540, 1345)">
-          <rect x="-350" y="-44" width="700" height="88" rx="44" fill="#1A110B" fill-opacity="0.88" stroke="#F6C85F" stroke-width="5"/>
-          <text x="0" y="14" text-anchor="middle" fill="#FFF4D2" font-size="40" font-weight="800">सुन विक्रम... असली राज़!</text>
-        </g>
-      </g>
-    </g>
+      <div class="option-d-badge">Option D ✅</div>
 
-    <!-- ==================== MITHILA FOLK-ART BORDER ==================== -->
-    <rect x="20" y="20" width="1040" height="1880" rx="34" fill="none" stroke="url(#goldBorder)" stroke-width="26"/>
-    <rect x="44" y="44" width="992" height="1832" rx="26" fill="none" stroke="#1A110B" stroke-width="10"/>
-    <rect x="33" y="33" width="1014" height="1854" rx="29" fill="none" stroke="#1A110B" stroke-width="5" stroke-dasharray="16 14"/>
-
-    <!-- Corner Rosettes -->
-    <g fill="#F6C85F" stroke="#1A110B" stroke-width="6">
-      <circle cx="52" cy="52" r="22"/><circle cx="52" cy="52" r="8" fill="#A61C24"/>
-      <circle cx="1028" cy="52" r="22"/><circle cx="1028" cy="52" r="8" fill="#A61C24"/>
-      <circle cx="52" cy="1868" r="22"/><circle cx="52" cy="1868" r="8" fill="#A61C24"/>
-      <circle cx="1028" cy="1868" r="22"/><circle cx="1028" cy="1868" r="8" fill="#A61C24"/>
-    </g>
-  </svg>
+      <div class="subtitle-bar">
+        जिसे सुनकर <span class="hl">99% लोग गलत जवाब</span> दे रहे हैं!
+      </div>
+    </section>
+  </div>
 
   <script>
-    (function () {
-      const DURATION = 7.126; // Exact Scene 1 duration in seconds
-      const startTime = performance.now();
+    // Generate celebratory golden confetti for Beat 1
+    try {
+      const layer = document.getElementById('confetti-layer');
+      const colors = ['#FFD700', '#FFF3B0', '#FF8C42', '#D4A017', '#FFFFFF'];
+      const count = 48;
 
-      const partA = document.getElementById("partA");
-      const partB = document.getElementById("partB");
-      const lightning = document.getElementById("lightningGroup");
-      const hookCamera = document.getElementById("hookCamera");
-      const swordGroup = document.getElementById("swordGroup");
-      const swordGlint = document.getElementById("swordGlint");
-      const speedLines = document.getElementById("speedLines");
-      const embersContainer = document.getElementById("embers");
-      const betaalGroup = document.getElementById("betaalGroup");
-      const mouthOuter = document.getElementById("mouthOuter");
-      const mistGroup = document.getElementById("mistGroup");
-      const hookBanner = document.getElementById("hookBanner");
-
-      // Create floating embers for Part A
-      const embers = [];
-      const svgNS = "http://www.w3.org/2000/svg";
-      for (let i = 0; i < 24; i++) {
-        const c = document.createElementNS(svgNS, "circle");
-        const x = 60 + Math.random() * 960;
-        const y = 300 + Math.random() * 1550;
-        const r = 3 + Math.random() * 7;
-        const speed = 70 + Math.random() * 140;
-        const drift = (Math.random() - 0.5) * 40;
-        c.setAttribute("cx", x);
-        c.setAttribute("cy", y);
-        c.setAttribute("r", r);
-        c.setAttribute("fill", i % 2 === 0 ? "#FFD166" : "#FF6B35");
-        c.setAttribute("opacity", (0.45 + Math.random() * 0.5).toFixed(2));
-        embersContainer.appendChild(c);
-        embers.push({ el: c, x, y, speed, drift, phase: Math.random() * Math.PI * 2 });
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        const size = Math.floor(Math.random() * 18) + 12;
+        piece.style.width = `${size}px`;
+        piece.style.height = `${Math.floor(size * 0.55)}px`;
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDuration = `${2.1 + Math.random() * 1.9}s`;
+        piece.style.animationDelay = `${Math.random() * 0.9}s`;
+        layer.appendChild(piece);
       }
+    } catch (err) {
+      console.error('Confetti generation error:', err);
+    }
 
-      function tick(now) {
-        const elapsed = ((now - startTime) / 1000) % DURATION;
-
-        if (elapsed < 4.15) {
-          // Part A Active
-          partA.setAttribute("opacity", "1");
-          partB.setAttribute("opacity", "0");
-
-          // Subtle dramatic push-in
-          const p = elapsed / 4.15;
-          const scale = 1 + p * 0.065;
-          hookCamera.setAttribute("transform", `translate(${540 * (1 - scale)}, ${980 * (1 - scale)}) scale(${scale})`);
-
-          // Sword anticipation raise & shimmer
-          const angle = -12 + Math.sin(elapsed * 2.2) * 3.5 + (elapsed > 1.8 && elapsed < 2.2 ? -6 : 0);
-          swordGroup.setAttribute("transform", `rotate(${angle.toFixed(2)}, 620, 860)`);
-
-          const glintX = 240 + ((elapsed * 420) % 720);
-          swordGlint.setAttribute("x", glintX.toFixed(1));
-
-          // Banner pop-in
-          const bScale = elapsed < 0.25 ? 0.65 + (elapsed / 0.25) * 0.35 : 1 + Math.sin(elapsed * 5) * 0.015;
-          hookBanner.setAttribute("transform", `translate(540, 295) scale(${bScale.toFixed(3)})`);
-
-          // Speed lines pulse
-          speedLines.setAttribute("opacity", (0.18 + Math.sin(elapsed * 12) * 0.08).toFixed(2));
-
-          // Embers drift upward
-          for (const e of embers) {
-            const ny = 1860 - ((1860 - e.y + elapsed * e.speed) % 1560);
-            const nx = e.x + Math.sin(elapsed * 2 + e.phase) * e.drift;
-            e.el.setAttribute("cx", nx.toFixed(1));
-            e.el.setAttribute("cy", ny.toFixed(1));
-          }
-        } else {
-          // Part B Active (Betaal Reveal)
-          partA.setAttribute("opacity", "0");
-          partB.setAttribute("opacity", "1");
-
-          const bt = elapsed - 4.15;
-          const bobY = Math.sin(bt * 3.1) * 16;
-          const scaleB = bt < 0.35 ? 1.12 - (bt / 0.35) * 0.12 : 1.0 + Math.sin(bt * 1.4) * 0.018;
-          betaalGroup.setAttribute("transform", `translate(540, ${(950 + bobY).toFixed(1)}) scale(${scaleB.toFixed(3)})`);
-
-          // Gentle mist drift
-          mistGroup.setAttribute("transform", `translate(${(Math.sin(bt * 0.9) * 35).toFixed(1)}, 0)`);
-
-          // Speaker-only lip sync for Betaal ("लेकिन क्यों? सुन विक्रम!")
-          const openAmt = 14 + Math.abs(Math.sin(bt * 15)) * 42;
-          mouthOuter.setAttribute("d", `M -78 -14 Q 0 ${openAmt.toFixed(1)} 78 -14 Q 0 6 -78 -14 Z`);
-        }
-
-        // Lightning flash right around 4.02s - 4.30s
-        if (elapsed >= 4.02 && elapsed <= 4.30) {
-          const flash = elapsed < 4.15 ? (elapsed - 4.02) / 0.13 : 1 - (elapsed - 4.15) / 0.15;
-          lightning.setAttribute("opacity", Math.max(0, Math.min(1, flash)).toFixed(2));
-        } else {
-          lightning.setAttribute("opacity", "0");
-        }
-
-        requestAnimationFrame(tick);
-      }
-
-      requestAnimationFrame(tick);
-    })();
+    // Auto-scale 1080x1920 canvas to fit any preview screen while keeping exact 1:1 on 1080x1920 render
+    function fitSceneToViewport() {
+      const container = document.querySelector('.scene-container');
+      if (!container) return;
+      const scale = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
+      container.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', fitSceneToViewport);
+    fitSceneToViewport();
   </script>
 </body>
 </html>

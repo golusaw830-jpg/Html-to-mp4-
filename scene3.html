@@ -3,246 +3,478 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scene 3 - Raja Commands Veervar (3.633s)</title>
+  <title>Veervar Ep 5 - Scene 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    /* =========================================
+       BASE & VIEWPORT (1080x1920 Portrait)
+       ========================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     html, body {
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+      padding: 0;
       overflow: hidden;
-      background: #140905;
+      background-color: #0B0507;
+      font-family: 'Baloo 2', sans-serif;
+      color: #FFF8E7;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: "Noto Sans Devanagari", "Segoe UI", sans-serif;
     }
-    svg#stage {
-      width: 100%;
-      height: 100%;
-      max-width: 100vw;
-      max-height: 100vh;
-      display: block;
+
+    .scene-container {
+      width: 1080px;
+      height: 1920px;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      background: #120608;
+      transform-origin: center center;
+    }
+
+    /* =========================================
+       MITHILA GOLD BORDER FRAME
+       ========================================= */
+    .mithila-frame {
+      position: absolute;
+      inset: 28px;
+      border: 8px solid #D4A017;
+      border-radius: 26px;
+      pointer-events: none;
+      z-index: 60;
+      box-shadow:
+        inset 0 0 0 6px #1A110B,
+        inset 0 0 0 12px #F4C430,
+        0 0 30px rgba(244, 196, 48, 0.35);
+    }
+
+    .mithila-corner {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      z-index: 61;
+      pointer-events: none;
+    }
+    .corner-tl { top: 20px; left: 20px; }
+    .corner-tr { top: 20px; right: 20px; transform: scaleX(-1); }
+    .corner-bl { bottom: 20px; left: 20px; transform: scaleY(-1); }
+    .corner-br { bottom: 20px; right: 20px; transform: scale(-1, -1); }
+
+    /* =========================================
+       BEAT 5: MITHILA TRIPTYCH (0.0s - 3.7s)
+       ========================================= */
+    #beat5 {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, #F2DFB6 0%, #D9B982 62%, #A67B43 100%);
+      z-index: 10;
+      overflow: hidden;
+      animation: beat5Exit 0.42s ease-in 3.5s forwards;
+    }
+
+    @keyframes beat5Exit {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.06); visibility: hidden; }
+    }
+
+    /* Warm Diya-Light Flicker */
+    .diya-flicker {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 60%, rgba(255, 190, 60, 0.32) 0%, transparent 65%);
+      pointer-events: none;
+      animation: flickerGlow 0.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes flickerGlow {
+      from { opacity: 0.45; }
+      to { opacity: 0.95; }
+    }
+
+    /* Top Caption (YouTube Shorts Safe Zone) */
+    .top-caption {
+      position: absolute;
+      top: 175px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 820px;
+      text-align: center;
+      font-size: 54px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #FFF8E7;
+      text-shadow:
+        -4px -4px 0 #1A110B,
+         4px -4px 0 #1A110B,
+        -4px  4px 0 #1A110B,
+         4px  4px 0 #1A110B,
+         0 10px 24px rgba(0, 0, 0, 0.7);
+      z-index: 30;
+      animation: slideDownIn 0.45s cubic-bezier(0.22, 1.3, 0.36, 1) 0.1s both;
+    }
+
+    .top-caption span {
+      color: #FFD700;
+    }
+
+    @keyframes slideDownIn {
+      from { opacity: 0; transform: translateX(-50%) translateY(-40px) scale(0.9); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    }
+
+    /* Horizontal Parallax Triptych Container */
+    .triptych-row {
+      position: absolute;
+      top: 390px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 880px;
+      display: flex;
+      justify-content: space-between;
+      gap: 22px;
+      z-index: 15;
+      animation: gentlePan 3.6s ease-in-out forwards;
+    }
+
+    @keyframes gentlePan {
+      0% { transform: translateX(-53%) scale(0.97); }
+      100% { transform: translateX(-47%) scale(1.02); }
+    }
+
+    .panel-card {
+      flex: 1;
+      height: 620px;
+      background: #FFF6E0;
+      border: 9px solid #1A110B;
+      border-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 10px 18px;
+      box-shadow: 0 14px 0 #1A110B, 0 0 28px rgba(26, 17, 11, 0.25);
+    }
+
+    .panel-card.center {
+      transform: translateY(-28px);
+      background: #FFE8B5;
+    }
+
+    .panel-label {
+      background: #1A110B;
+      color: #FFD700;
+      padding: 6px 22px;
+      border-radius: 14px;
+      font-size: 32px;
+      font-weight: 800;
+    }
+
+    /* Glowing "फर्ज़" Stamp */
+    .farz-stamp {
+      position: absolute;
+      top: 980px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-6deg) scale(2.8);
+      opacity: 0;
+      background: #C8102E;
+      color: #FFF8E7;
+      border: 10px solid #1A110B;
+      border-radius: 26px;
+      padding: 12px 54px;
+      font-size: 72px;
+      font-weight: 800;
+      box-shadow: 0 12px 0 #1A110B, 0 0 42px rgba(200, 16, 46, 0.65);
+      z-index: 25;
+      animation: stampSlam 0.38s cubic-bezier(0.22, 1.38, 0.36, 1) 1.35s forwards;
+    }
+
+    @keyframes stampSlam {
+      0% { opacity: 0; transform: translateX(-50%) rotate(-14deg) scale(2.8); }
+      70% { opacity: 1; transform: translateX(-50%) rotate(-5deg) scale(0.92); }
+      100% { opacity: 1; transform: translateX(-50%) rotate(-6deg) scale(1); }
+    }
+
+    /* =========================================
+       BEAT 6: NO DEBT TWIST (3.7s - 7.06s)
+       ========================================= */
+    #beat6 {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, #1E2C4F 0%, #0E1528 58%, #070912 100%);
+      opacity: 0;
+      z-index: 20;
+      overflow: hidden;
+      animation: beat6FadeIn 0.35s ease-out 3.55s forwards;
+    }
+
+    @keyframes beat6FadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .lightning-bolt {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 420px;
+      height: 780px;
+      z-index: 5;
+      opacity: 0;
+      animation: flashLightning 0.55s ease-out 3.7s forwards;
+    }
+
+    @keyframes flashLightning {
+      0% { opacity: 0; }
+      20% { opacity: 1; }
+      45% { opacity: 0.25; }
+      70% { opacity: 0.9; }
+      100% { opacity: 0.15; }
+    }
+
+    .no-debt-badge {
+      position: absolute;
+      top: 180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 820px;
+      text-align: center;
+      background: #1A110B;
+      color: #FFD700;
+      border: 8px solid #FFD700;
+      border-radius: 28px;
+      padding: 16px 32px;
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.15;
+      box-shadow: 0 12px 0 rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.55);
+      z-index: 30;
+      opacity: 0;
+      animation: popInBadge 0.45s cubic-bezier(0.22, 1.38, 0.36, 1) 3.75s forwards;
+    }
+
+    @keyframes popInBadge {
+      0% { opacity: 0; transform: translateX(-50%) scale(0.45); }
+      100% { opacity: 1; transform: translateX(-50%) scale(1); }
+    }
+
+    /* Raja Shudraka Close-up */
+    .shudraka-wrap {
+      position: absolute;
+      bottom: 240px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 720px;
+      height: 1080px;
+      z-index: 12;
+      filter: drop-shadow(0 0 32px rgba(255, 215, 0, 0.4));
+      animation: punchInKing 3.4s cubic-bezier(0.22, 1, 0.36, 1) 3.55s forwards;
+    }
+
+    @keyframes punchInKing {
+      0% { transform: translateX(-50%) scale(0.88); }
+      100% { transform: translateX(-50%) scale(1.06); }
+    }
+
+    /* Shattering Broken Chains */
+    .chain-left {
+      position: absolute;
+      top: 760px;
+      left: 110px;
+      width: 220px;
+      height: 140px;
+      z-index: 18;
+      animation: breakLeft 1.2s cubic-bezier(0.16, 1, 0.3, 1) 4.15s forwards;
+    }
+
+    .chain-right {
+      position: absolute;
+      top: 760px;
+      right: 110px;
+      width: 220px;
+      height: 140px;
+      z-index: 18;
+      animation: breakRight 1.2s cubic-bezier(0.16, 1, 0.3, 1) 4.15s forwards;
+    }
+
+    @keyframes breakLeft {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate(-180px, -110px) rotate(-38deg); opacity: 0.2; }
+    }
+
+    @keyframes breakRight {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate(180px, -110px) rotate(38deg); opacity: 0.2; }
+    }
+
+    /* Bottom Subtitle Bar (YouTube Shorts Safe Zone) */
+    .subtitle-bar {
+      position: absolute;
+      bottom: 340px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 820px;
+      background: rgba(26, 17, 11, 0.92);
+      border: 6px solid #D4A017;
+      border-radius: 24px;
+      padding: 18px 32px;
+      text-align: center;
+      font-size: 38px;
+      font-weight: 700;
+      color: #FFF8E7;
+      z-index: 50;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .subtitle-bar .hl {
+      color: #FFD700;
     }
   </style>
 </head>
 <body>
-  <svg id="stage" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <!-- Warm Royal Palace Chamber Gradient -->
-      <linearGradient id="chamberBg" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#1E0E0A"/>
-        <stop offset="48%" stop-color="#3B1A12"/>
-        <stop offset="100%" stop-color="#1A0B08"/>
-      </linearGradient>
+  <div class="scene-container">
+    <!-- Mithila Border Frame & Corners -->
+    <div class="mithila-frame"></div>
+    <svg class="mithila-corner corner-tl" viewBox="0 0 100 100">
+      <path d="M8,8 L90,8 L90,22 L22,22 L22,90 L8,90 Z" fill="#D4A017" stroke="#1A110B" stroke-width="5"/>
+      <circle cx="38" cy="38" r="14" fill="#C8102E" stroke="#1A110B" stroke-width="4"/>
+      <circle cx="38" cy="38" r="5" fill="#FFD700"/>
+    </svg>
+    <svg class="mithila-corner corner-tr" viewBox="0 0 100 100">
+      <path d="M8,8 L90,8 L90,22 L22,22 L22,90 L8,90 Z" fill="#D4A017" stroke="#1A110B" stroke-width="5"/>
+      <circle cx="38" cy="38" r="14" fill="#C8102E" stroke="#1A110B" stroke-width="4"/>
+      <circle cx="38" cy="38" r="5" fill="#FFD700"/>
+    </svg>
+    <svg class="mithila-corner corner-bl" viewBox="0 0 100 100">
+      <path d="M8,8 L90,8 L90,22 L22,22 L22,90 L8,90 Z" fill="#D4A017" stroke="#1A110B" stroke-width="5"/>
+      <circle cx="38" cy="38" r="14" fill="#C8102E" stroke="#1A110B" stroke-width="4"/>
+      <circle cx="38" cy="38" r="5" fill="#FFD700"/>
+    </svg>
+    <svg class="mithila-corner corner-br" viewBox="0 0 100 100">
+      <path d="M8,8 L90,8 L90,22 L22,22 L22,90 L8,90 Z" fill="#D4A017" stroke="#1A110B" stroke-width="5"/>
+      <circle cx="38" cy="38" r="14" fill="#C8102E" stroke="#1A110B" stroke-width="4"/>
+      <circle cx="38" cy="38" r="5" fill="#FFD700"/>
+    </svg>
 
-      <!-- Flickering Torchlight Glow -->
-      <radialGradient id="torchGlow" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#FFF3B0" stop-opacity="0.9"/>
-        <stop offset="45%" stop-color="#F59E0B" stop-opacity="0.42"/>
-        <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
-      </radialGradient>
+    <!-- =====================================
+         BEAT 5: MITHILA TRIPTYCH (0.0s - 3.7s)
+         ===================================== -->
+    <section id="beat5">
+      <div class="diya-flicker"></div>
 
-      <linearGradient id="goldCrown" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#FFF099"/>
-        <stop offset="50%" stop-color="#F6C85F"/>
-        <stop offset="100%" stop-color="#B85D19"/>
-      </linearGradient>
+      <div class="top-caption">मालिक का <span>नमक और फर्ज़</span>!</div>
 
-      <linearGradient id="rajaSkin" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#E59A5E"/>
-        <stop offset="100%" stop-color="#A85D2A"/>
-      </linearGradient>
+      <div class="triptych-row">
+        <!-- Panel 1: Veervar -->
+        <div class="panel-card">
+          <svg viewBox="0 0 220 380" width="210" height="440">
+            <path d="M25,380 Q40,210 110,195 Q180,210 195,380 Z" fill="#9E1B1B" stroke="#1A110B" stroke-width="10"/>
+            <circle cx="110" cy="128" r="58" fill="#E5AA70" stroke="#1A110B" stroke-width="10"/>
+            <path d="M55,112 Q110,48 165,112 Z" fill="#FF8C42" stroke="#1A110B" stroke-width="9"/>
+            <!-- Joined Hands (Namaste) -->
+            <path d="M86,258 L110,198 L134,258 Z" fill="#E5AA70" stroke="#1A110B" stroke-width="8"/>
+          </svg>
+          <div class="panel-label">वीरवर</div>
+        </div>
 
-      <linearGradient id="royalRobe" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#9B1C1C"/>
-        <stop offset="100%" stop-color="#4C0A0A"/>
-      </linearGradient>
+        <!-- Panel 2: Maa -->
+        <div class="panel-card center">
+          <svg viewBox="0 0 220 380" width="210" height="440">
+            <path d="M25,380 Q40,210 110,195 Q180,210 195,380 Z" fill="#D4A017" stroke="#1A110B" stroke-width="10"/>
+            <circle cx="110" cy="128" r="58" fill="#E5AA70" stroke="#1A110B" stroke-width="10"/>
+            <circle cx="110" cy="96" r="10" fill="#C8102E"/>
+            <path d="M86,258 L110,198 L134,258 Z" fill="#E5AA70" stroke="#1A110B" stroke-width="8"/>
+          </svg>
+          <div class="panel-label">माँ</div>
+        </div>
 
-      <linearGradient id="nightWindow" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#091326"/>
-        <stop offset="100%" stop-color="#1E3A5F"/>
-      </linearGradient>
+        <!-- Panel 3: Beta -->
+        <div class="panel-card">
+          <svg viewBox="0 0 220 380" width="210" height="440">
+            <path d="M35,380 Q50,235 110,220 Q170,235 185,380 Z" fill="#1E9E49" stroke="#1A110B" stroke-width="10"/>
+            <circle cx="110" cy="154" r="52" fill="#E5AA70" stroke="#1A110B" stroke-width="10"/>
+            <path d="M88,274 L110,222 L132,274 Z" fill="#E5AA70" stroke="#1A110B" stroke-width="8"/>
+          </svg>
+          <div class="panel-label">बेटा</div>
+        </div>
+      </div>
 
-      <linearGradient id="goldBorder" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#F6C85F"/>
-        <stop offset="50%" stop-color="#E59838"/>
-        <stop offset="100%" stop-color="#B85D19"/>
-      </linearGradient>
+      <div class="farz-stamp">फर्ज़</div>
 
-      <clipPath id="frameClip">
-        <rect x="44" y="44" width="992" height="1832" rx="28"/>
-      </clipPath>
-    </defs>
+      <div class="subtitle-bar">
+        वह अपने <span class="hl">मालिक का नमक और फर्ज़</span> निभा रहे थे...
+      </div>
+    </section>
 
-    <g clip-path="url(#frameClip)">
-      <!-- Background Chamber Wall -->
-      <rect x="0" y="0" width="1080" height="1920" fill="url(#chamberBg)"/>
+    <!-- =====================================
+         BEAT 6: NO DEBT TWIST (3.7s - 7.06s)
+         ===================================== -->
+    <section id="beat6">
+      <!-- Lightning Crack Behind Crown -->
+      <svg class="lightning-bolt" viewBox="0 0 420 780">
+        <polygon points="240,0 130,300 220,300 120,680 310,260 210,260 310,0"
+                 fill="#FFE066" stroke="#FFFFFF" stroke-width="8"/>
+      </svg>
 
-      <!-- Camera Rig for Subtle Dramatic Push-In -->
-      <g id="cameraRig" transform="translate(0,0)">
-        <!-- Tall Arched Palace Balcony Window showing Midnight Sky -->
-        <path d="M 330 220 Q 540 80 750 220 L 750 960 L 330 960 Z" fill="url(#nightWindow)" stroke="#1A110B" stroke-width="10"/>
-        <circle cx="635" cy="315" r="56" fill="#FFFBEB" opacity="0.9"/>
-        <!-- Ornate Stone Lattice / Curtain Edges -->
-        <path d="M 330 220 C 400 320, 415 580, 330 960 Z" fill="#7F1D1D" stroke="#1A110B" stroke-width="6"/>
-        <path d="M 750 220 C 680 320, 665 580, 750 960 Z" fill="#7F1D1D" stroke="#1A110B" stroke-width="6"/>
+      <div class="no-debt-badge">NO DEBT • कोई कर्ज़ नहीं!</div>
 
-        <!-- Carved Sandstone Pillars -->
-        <g fill="#4A251B" stroke="#1A110B" stroke-width="8">
-          <rect x="90" y="44" width="110" height="1450"/>
-          <rect x="880" y="44" width="110" height="1450"/>
-          <rect x="75" y="420" width="140" height="36" rx="8" fill="#E59838"/>
-          <rect x="865" y="420" width="140" height="36" rx="8" fill="#E59838"/>
-        </g>
+      <!-- Raja Shudraka SVG -->
+      <svg class="shudraka-wrap" viewBox="0 0 720 1080">
+        <path d="M60,1060 Q85,640 245,565 L475,565 Q635,640 660,1060 Z"
+              fill="#6A1B2E" stroke="#1A110B" stroke-width="14"/>
+        <path d="M235,605 Q360,715 485,605" fill="none" stroke="#FFD700" stroke-width="20" stroke-dasharray="24 12"/>
+        <rect x="316" y="485" width="88" height="86" rx="14" fill="#D99B66" stroke="#1A110B" stroke-width="12"/>
+        <path d="M222,250 Q222,168 360,168 Q498,168 498,250 L488,395 Q455,505 360,505 Q265,505 232,395 Z"
+              fill="#E5AA70" stroke="#1A110B" stroke-width="13"/>
+        <!-- Crown -->
+        <path d="M202,235 L194,116 L278,164 L360,36 L442,164 L526,116 L518,235 Z"
+              fill="#FFD700" stroke="#1A110B" stroke-width="13" stroke-linejoin="round"/>
+        <circle cx="360" cy="128" r="20" fill="#C8102E" stroke="#1A110B" stroke-width="7"/>
+        <!-- Eyes & Tilak -->
+        <path d="M346,264 Q360,252 374,264 L360,312 Z" fill="#C8102E" stroke="#1A110B" stroke-width="4"/>
+        <ellipse cx="300" cy="345" rx="24" ry="16" fill="#FFFDF5" stroke="#1A110B" stroke-width="7"/>
+        <circle cx="300" cy="345" r="8" fill="#1A110B"/>
+        <ellipse cx="420" cy="345" rx="24" ry="16" fill="#FFFDF5" stroke="#1A110B" stroke-width="7"/>
+        <circle cx="420" cy="345" r="8" fill="#1A110B"/>
+        <!-- Mustache -->
+        <path d="M360,408 Q312,392 276,426 Q320,432 360,416 Q400,432 444,426 Q408,392 360,408 Z" fill="#1A110B"/>
+      </svg>
 
-        <!-- Wall Torches (Mashaal) -->
-        <g id="leftTorch">
-          <circle cx="245" cy="630" r="170" fill="url(#torchGlow)" class="glowPulse"/>
-          <rect x="234" y="655" width="22" height="120" fill="#5B2C16" stroke="#1A110B" stroke-width="5"/>
-          <path id="flameL" d="M 245 590 C 272 622, 268 655, 245 660 C 222 655, 218 622, 245 590 Z" fill="#FF9F1C" stroke="#1A110B" stroke-width="4"/>
-          <ellipse cx="245" cy="636" rx="10" ry="18" fill="#FFF3B0"/>
-        </g>
+      <!-- Breaking Chains -->
+      <svg class="chain-left" viewBox="0 0 220 140">
+        <rect x="20" y="45" width="90" height="44" rx="22" fill="none" stroke="#B0BEC5" stroke-width="16"/>
+        <rect x="95" y="45" width="90" height="44" rx="22" fill="none" stroke="#FFD700" stroke-width="16" stroke-dasharray="60 40"/>
+      </svg>
+      <svg class="chain-right" viewBox="0 0 220 140">
+        <rect x="110" y="45" width="90" height="44" rx="22" fill="none" stroke="#B0BEC5" stroke-width="16"/>
+        <rect x="35" y="45" width="90" height="44" rx="22" fill="none" stroke="#FFD700" stroke-width="16" stroke-dasharray="60 40"/>
+      </svg>
 
-        <g id="rightTorch">
-          <circle cx="835" cy="630" r="170" fill="url(#torchGlow)" class="glowPulse"/>
-          <rect x="824" y="655" width="22" height="120" fill="#5B2C16" stroke="#1A110B" stroke-width="5"/>
-          <path id="flameR" d="M 835 590 C 862 622, 858 655, 835 660 C 812 655, 808 622, 835 590 Z" fill="#FF9F1C" stroke="#1A110B" stroke-width="4"/>
-          <ellipse cx="835" cy="636" rx="10" ry="18" fill="#FFF3B0"/>
-        </g>
-
-        <!-- Royal Throne Steps -->
-        <path d="M 160 1280 L 920 1280 L 1020 1560 L 60 1560 Z" fill="#5A1C1C" stroke="#1A110B" stroke-width="8"/>
-        <rect x="190" y="1220" width="700" height="62" rx="10" fill="#7F1D1D" stroke="#F6C85F" stroke-width="6"/>
-
-        <!-- Ornate Golden Throne Backrest -->
-        <path d="M 330 780 Q 540 620 750 780 L 790 1230 L 290 1230 Z" fill="url(#goldCrown)" stroke="#1A110B" stroke-width="10"/>
-        <path d="M 365 815 Q 540 690 715 815 L 745 1195 L 335 1195 Z" fill="#7F1D1D" stroke="#1A110B" stroke-width="6"/>
-
-        <!-- ==================== RAJA SHUDRAKA (SPEAKER ACTIVE) ==================== -->
-        <g id="rajaGroup" transform="translate(540, 880)">
-          <!-- Torso & Royal Cape -->
-          <path d="M -185 370 C -175 180, -110 95, 0 95 C 110 95, 175 180, 185 370 Z" fill="url(#royalRobe)" stroke="#1A110B" stroke-width="10"/>
-          <path d="M -95 115 L 0 280 L 95 115" fill="none" stroke="url(#goldCrown)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="0" cy="215" r="20" fill="#06D6A0" stroke="#1A110B" stroke-width="5"/>
-
-          <!-- Pointing / Commanding Right Arm -->
-          <g id="rajaArm">
-            <path d="M 145 145 C 235 150, 295 110, 355 75 L 370 115 C 295 170, 230 220, 145 215 Z" fill="url(#rajaSkin)" stroke="#1A110B" stroke-width="8"/>
-            <rect x="290" y="92" width="38" height="44" rx="8" transform="rotate(-24 309 114)" fill="url(#goldCrown)" stroke="#1A110B" stroke-width="5"/>
-            <!-- Pointing Finger -->
-            <path d="M 355 75 L 410 42" stroke="url(#rajaSkin)" stroke-width="22" stroke-linecap="round"/>
-            <path d="M 355 75 L 410 42" stroke="#1A110B" stroke-width="5" stroke-linecap="round"/>
-          </g>
-
-          <!-- Neck -->
-          <rect x="-42" y="25" width="84" height="80" rx="20" fill="url(#rajaSkin)" stroke="#1A110B" stroke-width="8"/>
-
-          <!-- Head -->
-          <path d="M -88 -130 L 88 -130 L 80 0 C 74 52, 34 80, 0 80 C -34 80, -74 52, -80 0 Z" fill="url(#rajaSkin)" stroke="#1A110B" stroke-width="9"/>
-
-          <!-- Ears & Kundals -->
-          <circle cx="-88" cy="-15" r="18" fill="url(#goldCrown)" stroke="#1A110B" stroke-width="5"/>
-          <circle cx="88" cy="-15" r="18" fill="url(#goldCrown)" stroke="#1A110B" stroke-width="5"/>
-
-          <!-- Tilak -->
-          <path d="M -8 -108 L 8 -108 L 4 -68 L -4 -68 Z" fill="#E63946"/>
-          <circle cx="0" cy="-58" r="5" fill="#FFD166"/>
-
-          <!-- Startled / Commanding Eyebrows -->
-          <path d="M -66 -54 Q -42 -68 -16 -50" fill="none" stroke="#1A110B" stroke-width="9" stroke-linecap="round"/>
-          <path d="M 66 -54 Q 42 -68 16 -50" fill="none" stroke="#1A110B" stroke-width="9" stroke-linecap="round"/>
-
-          <!-- Eyes -->
-          <ellipse cx="-38" cy="-32" rx="18" ry="12" fill="#FFFFFF" stroke="#1A110B" stroke-width="4"/>
-          <circle cx="-35" cy="-32" r="7" fill="#1A110B"/>
-          <ellipse cx="38" cy="-32" rx="18" ry="12" fill="#FFFFFF" stroke="#1A110B" stroke-width="4"/>
-          <circle cx="41" cy="-32" r="7" fill="#1A110B"/>
-
-          <!-- Nose -->
-          <path d="M 0 -34 L -8 6 L 8 10" fill="none" stroke="#6E3512" stroke-width="5" stroke-linecap="round"/>
-
-          <!-- Royal Mustache -->
-          <path d="M -46 28 Q -22 14 0 24 Q 22 14 46 28 Q 24 34 0 28 Q -24 34 -46 28 Z" fill="#1A110B"/>
-
-          <!-- Animated Lip-Sync Mouth -->
-          <g id="rajaMouth" transform="translate(0, 44)">
-            <ellipse id="mouthShape" cx="0" cy="0" rx="26" ry="8" fill="#4A0A0A" stroke="#1A110B" stroke-width="4"/>
-          </g>
-
-          <!-- Ornate Golden Mukut -->
-          <path d="M -98 -118 L -82 -215 L -38 -175 L 0 -255 L 38 -175 L 82 -215 L 98 -118 Z" fill="url(#goldCrown)" stroke="#1A110B" stroke-width="8" stroke-linejoin="round"/>
-          <rect x="-102" y="-130" width="204" height="24" rx="8" fill="url(#goldCrown)" stroke="#1A110B" stroke-width="6"/>
-          <circle cx="0" cy="-185" r="14" fill="#E63946" stroke="#1A110B" stroke-width="4"/>
-        </g>
-
-        <!-- Over-the-Shoulder Foreground: Veervar Back Silhouette (Silent) -->
-        <g id="veervarFg" fill="#160E0C" stroke="#1A110B" stroke-width="10">
-          <path d="M 0 1920 L 0 1440 C 120 1350, 290 1350, 395 1470 L 445 1920 Z"/>
-          <!-- Soldier Helmet Back -->
-          <circle cx="215" cy="1265" r="95"/>
-          <path d="M 115 1265 C 125 1150, 305 1150, 315 1265 Z" fill="#2A1C16"/>
-          <path d="M 215 1130 L 195 1180 L 235 1180 Z" fill="#E59838"/>
-        </g>
-      </g>
-
-      <!-- Subtitle Pill (Safe Zone) -->
-      <g transform="translate(540, 265)">
-        <rect x="-425" y="-62" width="850" height="124" rx="28" fill="#1A110B" fill-opacity="0.92" stroke="#F6C85F" stroke-width="6"/>
-        <text x="0" y="14" text-anchor="middle" fill="#FFD166" font-size="44" font-weight="800">वीरवर! बाहर जाकर देखो...</text>
-      </g>
-    </g>
-
-    <!-- MITHILA FOLK-ART BORDER -->
-    <rect x="20" y="20" width="1040" height="1880" rx="34" fill="none" stroke="url(#goldBorder)" stroke-width="26"/>
-    <rect x="44" y="44" width="992" height="1832" rx="26" fill="none" stroke="#1A110B" stroke-width="10"/>
-    <rect x="33" y="33" width="1014" height="1854" rx="29" fill="none" stroke="#1A110B" stroke-width="5" stroke-dasharray="16 14"/>
-
-    <g fill="#F6C85F" stroke="#1A110B" stroke-width="6">
-      <circle cx="52" cy="52" r="22"/><circle cx="52" cy="52" r="8" fill="#A61C24"/>
-      <circle cx="1028" cy="52" r="22"/><circle cx="1028" cy="52" r="8" fill="#A61C24"/>
-      <circle cx="52" cy="1868" r="22"/><circle cx="52" cy="1868" r="8" fill="#A61C24"/>
-      <circle cx="1028" cy="1868" r="22"/><circle cx="1028" cy="1868" r="8" fill="#A61C24"/>
-    </g>
-  </svg>
+      <div class="subtitle-bar">
+        पर उस राजा का तो <span class="hl">कोई कर्ज़ भी नहीं था!</span>
+      </div>
+    </section>
+  </div>
 
   <script>
-    (function () {
-      const DURATION = 3.633;
-      const startTime = performance.now();
-
-      const cameraRig = document.getElementById("cameraRig");
-      const mouthShape = document.getElementById("mouthShape");
-      const rajaArm = document.getElementById("rajaArm");
-      const flameL = document.getElementById("flameL");
-      const flameR = document.getElementById("flameR");
-
-      function tick(now) {
-        const elapsed = ((now - startTime) / 1000) % DURATION;
-        const p = elapsed / DURATION;
-
-        // Subtle dramatic push-in toward Raja
-        const scale = 1 + p * 0.065;
-        cameraRig.setAttribute("transform", `translate(${(540 * (1 - scale)).toFixed(1)}, ${(900 * (1 - scale)).toFixed(1)}) scale(${scale.toFixed(3)})`);
-
-        // Commanding arm gesture
-        const armRot = Math.sin(elapsed * 4.5) * 4;
-        rajaArm.setAttribute("transform", `rotate(${armRot.toFixed(2)}, 145, 165)`);
-
-        // Flickering torch flames
-        const fL = 1 + Math.sin(elapsed * 18) * 0.14;
-        const fR = 1 + Math.cos(elapsed * 16) * 0.14;
-        flameL.setAttribute("transform", `translate(245, 655) scale(1, ${fL.toFixed(2)}) translate(-245, -655)`);
-        flameR.setAttribute("transform", `translate(835, 655) scale(1, ${fR.toFixed(2)}) translate(-835, -655)`);
-
-        // Active speaker lip-sync for Raja
-        const ry = 6 + Math.abs(Math.sin(elapsed * 17)) * 16;
-        mouthShape.setAttribute("ry", ry.toFixed(1));
-
-        requestAnimationFrame(tick);
-      }
-
-      requestAnimationFrame(tick);
-    })();
+    function fitSceneToViewport() {
+      const container = document.querySelector('.scene-container');
+      if (!container) return;
+      const scale = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
+      container.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', fitSceneToViewport);
+    fitSceneToViewport();
   </script>
 </body>
 </html>
